@@ -62,7 +62,7 @@ const SvgMattePPcFill = forwardRef(
           strokeWidth={0.2}
           d="M26.561 6.498v1.468h-8.139V6.498zM22.492 3.16a.943.943 0 1 1-.001 1.886.943.943 0 0 1 0-1.885ZM22.492 9.415a.943.943 0 1 1 0 1.886.943.943 0 0 1 0-1.886Z"
         />
-        <mask id="MatteP\xE5PcFill_svg__a" fill="#fff">
+        <mask id="MattePåPcFill_svg__a" fill="#fff">
           <path d="M14.088 11.567h2.807v1.403h-2.807v2.805h-1.403V12.97H9.879v-1.403h2.806V8.761h1.403z" />
         </mask>
         <path
@@ -72,7 +72,7 @@ const SvgMattePPcFill = forwardRef(
         <path
           fill="#303030"
           d="M14.088 11.567h-.2v.2h.2zm2.807 0h.2v-.2h-.2zm0 1.403v.2h.2v-.2zm-2.807 0v-.2h-.2v.2zm0 2.805v.2h.2v-.2zm-1.403 0h-.2v.2h.2zm0-2.805h.2v-.2h-.2zm-2.806 0h-.2v.2h.2zm0-1.403v-.2h-.2v.2zm2.806 0v.2h.2v-.2zm0-2.806v-.2h-.2v.2zm1.403 0h.2v-.2h-.2zm0 2.806v.2h2.807v-.4h-2.807zm2.807 0h-.2v1.403h.4v-1.403zm0 1.403v-.2h-2.807v.4h2.807zm-2.807 0h-.2v2.805h.4V12.97zm0 2.805v-.2h-1.403v.4h1.403zm-1.403 0h.2V12.97h-.4v2.805zm0-2.805v-.2H9.879v.4h2.806zm-2.806 0h.2v-1.403h-.4v1.403zm0-1.403v.2h2.806v-.4H9.879zm2.806 0h.2V8.761h-.4v2.806zm0-2.806v.2h1.403v-.4h-1.403zm1.403 0h-.2v2.806h.4V8.761z"
-          mask="url(#MatteP\xE5PcFill_svg__a)"
+          mask="url(#MattePåPcFill_svg__a)"
         />
         <path
           fill="#BED5E8"

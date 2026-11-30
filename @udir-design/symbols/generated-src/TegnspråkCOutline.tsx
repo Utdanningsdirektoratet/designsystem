@@ -34,7 +34,7 @@ const SvgTegnsprkCOutline = forwardRef(
         ref={ref}
         {...props}
       >
-        <g clipPath="url(#Tegnspr\xE5kCOutline_svg__a)">
+        <g clipPath="url(#TegnspråkCOutline_svg__a)">
           <path
             stroke="#303030"
             strokeLinecap="round"
@@ -43,7 +43,7 @@ const SvgTegnsprkCOutline = forwardRef(
           />
         </g>
         <defs>
-          <clipPath id="Tegnspr\xE5kCOutline_svg__a">
+          <clipPath id="TegnspråkCOutline_svg__a">
             <path fill="#fff" d="M0 0h39.715v42H0z" />
           </clipPath>
         </defs>

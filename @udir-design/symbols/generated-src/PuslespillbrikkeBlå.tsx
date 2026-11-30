@@ -34,7 +34,7 @@ const SvgPuslespillbrikkeBl = forwardRef(
         ref={ref}
         {...props}
       >
-        <g clipPath="url(#PuslespillbrikkeBl\xE5_svg__a)">
+        <g clipPath="url(#PuslespillbrikkeBlå_svg__a)">
           <path
             fill="#BED5E8"
             stroke="#303030"
@@ -44,7 +44,7 @@ const SvgPuslespillbrikkeBl = forwardRef(
           />
         </g>
         <defs>
-          <clipPath id="PuslespillbrikkeBl\xE5_svg__a">
+          <clipPath id="PuslespillbrikkeBlå_svg__a">
             <path fill="#fff" d="M0 0h42v41.937H0z" />
           </clipPath>
         </defs>

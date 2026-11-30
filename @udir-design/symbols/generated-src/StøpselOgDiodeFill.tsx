@@ -38,7 +38,7 @@ const SvgStpselOgDiodeFill = forwardRef(
           stroke="#303030"
           strokeMiterlimit={10}
           strokeWidth={0.4}
-          clipPath="url(#St\xF8pselOgDiodeFill_svg__a)"
+          clipPath="url(#StøpselOgDiodeFill_svg__a)"
         >
           <path
             fill="#76C69D"
@@ -63,7 +63,7 @@ const SvgStpselOgDiodeFill = forwardRef(
           />
         </g>
         <defs>
-          <clipPath id="St\xF8pselOgDiodeFill_svg__a">
+          <clipPath id="StøpselOgDiodeFill_svg__a">
             <path fill="#fff" d="M0 0h33.95v42H0z" />
           </clipPath>
         </defs>

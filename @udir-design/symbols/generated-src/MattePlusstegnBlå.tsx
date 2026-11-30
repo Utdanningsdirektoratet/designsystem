@@ -34,14 +34,14 @@ const SvgMattePlusstegnBl = forwardRef(
         ref={ref}
         {...props}
       >
-        <mask id="MattePlusstegnBl\xE5_svg__a" fill="#fff">
+        <mask id="MattePlusstegnBlå_svg__a" fill="#fff">
           <path d="M25 17h16v8H25v16h-8V25H1v-8h16V1h8z" />
         </mask>
         <path fill="#BED5E8" d="M25 17h16v8H25v16h-8V25H1v-8h16V1h8z" />
         <path
           fill="#303030"
           d="M25 17h-.4v.4h.4zm16 0h.4v-.4H41zm0 8v.4h.4V25zm-16 0v-.4h-.4v.4zm0 16v.4h.4V41zm-8 0h-.4v.4h.4zm0-16h.4v-.4H17zM1 25H.6v.4H1zm0-8v-.4H.6v.4zm16 0v.4h.4V17zm0-16V.6h-.4V1zm8 0h.4V.6H25zm0 16v.4h16v-.8H25zm16 0h-.4v8h.8v-8zm0 8v-.4H25v.8h16zm-16 0h-.4v16h.8V25zm0 16v-.4h-8v.8h8zm-8 0h.4V25h-.8v16zm0-16v-.4H1v.8h16zM1 25h.4v-8H.6v8zm0-8v.4h16v-.8H1zm16 0h.4V1h-.8v16zm0-16v.4h8V.6h-8zm8 0h-.4v16h.8V1z"
-          mask="url(#MattePlusstegnBl\xE5_svg__a)"
+          mask="url(#MattePlusstegnBlå_svg__a)"
         />
       </svg>
     );

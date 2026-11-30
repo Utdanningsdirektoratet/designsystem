@@ -34,11 +34,7 @@ const SvgPrveFill = forwardRef(
         ref={ref}
         {...props}
       >
-        <g
-          stroke="#303030"
-          strokeWidth={0.4}
-          clipPath="url(#Pr\xF8veFill_svg__a)"
-        >
+        <g stroke="#303030" strokeWidth={0.4} clipPath="url(#PrøveFill_svg__a)">
           <path
             fill="#5BA27E"
             d="M11.808 6.135s-.646-1.493-1.215-2.678c-.568-1.185.117-2.423 1.52-2.456s2.034.745 2.564 2.013c.528 1.268 1.17 2.79 1.17 2.79z"
@@ -67,7 +63,7 @@ const SvgPrveFill = forwardRef(
           />
         </g>
         <defs>
-          <clipPath id="Pr\xF8veFill_svg__a">
+          <clipPath id="PrøveFill_svg__a">
             <path fill="#fff" d="M0 0h42v41.672H0z" />
           </clipPath>
         </defs>

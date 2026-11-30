@@ -37,7 +37,7 @@ const SvgVitnemlFill = forwardRef(
         <g
           stroke="#303030"
           strokeWidth={0.4}
-          clipPath="url(#Vitnem\xE5lFill_svg__a)"
+          clipPath="url(#VitnemålFill_svg__a)"
         >
           <path
             fill="#F2E8DA"
@@ -69,7 +69,7 @@ const SvgVitnemlFill = forwardRef(
           />
         </g>
         <defs>
-          <clipPath id="Vitnem\xE5lFill_svg__a">
+          <clipPath id="VitnemålFill_svg__a">
             <path fill="#fff" d="M0 0h42v39.945H0z" />
           </clipPath>
         </defs>
