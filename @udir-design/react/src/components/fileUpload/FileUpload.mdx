@@ -251,6 +251,8 @@ Brukeren kan åpne en fil på to måter: ved å klikke på filnavnet når du har
 
 Sett `href` på `FileUpload.Item` når filen ligger på en adresse brukeren kan åpne direkte i nettleseren, for eksempel en fil som allerede er lastet opp. Da er filnavnet en vanlig lenke, og brukeren kan åpne den i en ny fane, kopiere adressen eller lagre filen. Det er serveren og nettleseren, ikke komponenten, som bestemmer om filen blir vist i nettleseren eller lastet ned.
 
+Bruker du en lenke, kan du også sette `target` og `rel`. Uten `target` åpnes lenken i samme fane. Sett `target="_blank"` bare når brukeren ellers kan miste innhold, for eksempel når hen er midt i et skjema som ikke lagrer det som er fylt ut. Se [mønsteret for merking av lenker](/docs/patterns-merking-av-lenker--docs#unngå-at-lenker-blir-åpnet-i-ny-fane). `target` virker bare for filer nettleseren viser selv, som PDF-er og bilder. En fil som blir lastet ned, åpner ingen ny fane. `rel` kan for eksempel være `noreferrer`, slik at serveren filen ligger på, ikke får vite adressen til siden med lenken.
+
 Bruk `FileUpload.DownloadButton` i `actions` når
 
 - brukeren nettopp har lagt ved filen, og den bare finnes som et `File`-objekt i nettleseren. Da sender du objektet til <Link href="./typedoc/functions/utilities_file_alpha.downloadFile.html" target="_none">`downloadFile`</Link>.
