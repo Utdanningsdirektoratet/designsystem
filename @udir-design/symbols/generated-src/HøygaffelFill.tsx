@@ -38,7 +38,7 @@ const SvgHygaffelFill = forwardRef(
           stroke="#303030"
           strokeMiterlimit={10}
           strokeWidth={0.4}
-          clipPath="url(#H\xF8ygaffelFill_svg__a)"
+          clipPath="url(#HøygaffelFill_svg__a)"
         >
           <path
             fill="#C4C4C4"
@@ -54,7 +54,7 @@ const SvgHygaffelFill = forwardRef(
           />
         </g>
         <defs>
-          <clipPath id="H\xF8ygaffelFill_svg__a">
+          <clipPath id="HøygaffelFill_svg__a">
             <path fill="#fff" d="M0 0h14.532v42H0z" />
           </clipPath>
         </defs>

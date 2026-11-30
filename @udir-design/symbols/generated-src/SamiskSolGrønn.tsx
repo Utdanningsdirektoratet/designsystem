@@ -34,7 +34,7 @@ const SvgSamiskSolGrnn = forwardRef(
         ref={ref}
         {...props}
       >
-        <g clipPath="url(#SamiskSolGr\xF8nn_svg__a)">
+        <g clipPath="url(#SamiskSolGrønn_svg__a)">
           <path
             fill="#76C69D"
             fillRule="evenodd"
@@ -47,7 +47,7 @@ const SvgSamiskSolGrnn = forwardRef(
           />
         </g>
         <defs>
-          <clipPath id="SamiskSolGr\xF8nn_svg__a">
+          <clipPath id="SamiskSolGrønn_svg__a">
             <path fill="#fff" d="M0 0h42v34.072H0z" />
           </clipPath>
         </defs>

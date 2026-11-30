@@ -38,7 +38,7 @@ const SvgHusBl = forwardRef(
           stroke="#303030"
           strokeMiterlimit={10}
           strokeWidth={0.4}
-          clipPath="url(#HusBl\xE5_svg__a)"
+          clipPath="url(#HusBlå_svg__a)"
         >
           <path fill="#BED5E8" d="M39.505 9.943H2.492v19.02h37.013z" />
           <path fill="#303030" d="M41 9.935H1l5.973-6.044h28.052z" />
@@ -49,7 +49,7 @@ const SvgHusBl = forwardRef(
           <path d="M22.113 16.447v6.725M31.29 16.447v6.725M28.856 19.81h4.869M19.679 19.81h4.869" />
         </g>
         <defs>
-          <clipPath id="HusBl\xE5_svg__a">
+          <clipPath id="HusBlå_svg__a">
             <path fill="#fff" d="M0 0h42v29.964H0z" />
           </clipPath>
         </defs>

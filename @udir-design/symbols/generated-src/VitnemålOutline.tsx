@@ -37,7 +37,7 @@ const SvgVitnemlOutline = forwardRef(
         <g
           stroke="#303030"
           strokeWidth={0.4}
-          clipPath="url(#Vitnem\xE5lOutline_svg__a)"
+          clipPath="url(#VitnemålOutline_svg__a)"
         >
           <path
             strokeLinecap="round"
@@ -52,7 +52,7 @@ const SvgVitnemlOutline = forwardRef(
           <path d="M16.094 6.736a4.069 4.069 0 1 0 0 8.137 4.069 4.069 0 1 0 0-8.137Z" />
         </g>
         <defs>
-          <clipPath id="Vitnem\xE5lOutline_svg__a">
+          <clipPath id="VitnemålOutline_svg__a">
             <path fill="#fff" d="M0 0h42v39.945H0z" />
           </clipPath>
         </defs>
