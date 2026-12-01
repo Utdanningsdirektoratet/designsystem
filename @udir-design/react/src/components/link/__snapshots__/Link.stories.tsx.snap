@@ -27,8 +27,8 @@ exports[`File 1`] = `
 `;
 
 exports[`Focused 1`] = `
-<a href="https://udir.no/">
-  Gå til udir.no
+<a href="https://www.udir.no/laring-og-trivsel/lareplanverket/">
+  Læreplaner for grunnskolen
 </a>
 `;
 
@@ -45,14 +45,14 @@ exports[`In Text 1`] = `
 exports[`Long Link 1`] = `
 <p>
   <a href="/">
-    Dette er en lenke som brekker over flere linjer
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit
   </a>
 </p>
 `;
 
 exports[`Preview 1`] = `
-<a href="https://udir.no/">
-  Gå til udir.no
+<a href="https://www.udir.no/laring-og-trivsel/lareplanverket/">
+  Læreplaner for grunnskolen
 </a>
 `;
 
@@ -77,7 +77,7 @@ exports[`With Icon 1`] = `
     </path>
   </svg>
   <span>
-    Kontakt oss
+    Send spørsmål til post@udir.no
   </span>
 </a>
 `;
