@@ -304,8 +304,8 @@
     position: sticky;
     inset-block-start: 0;
     transition:
-      transform 200ms ease,
-      box-shadow 200ms ease;
+      transform var(--uds-header-transition),
+      box-shadow var(--uds-header-transition);
   }
   &[data-scroll-direction='down']:not(:has([popover]:popover-open)) {
     transform: translateY(calc(-1 * var(--udsc-header-height)));
@@ -416,5 +416,27 @@ html:has(:not(.uds-demo-banner) > .uds-header[data-scroll-direction]) {
 html:has(.uds-demo-banner > .uds-header[data-scroll-direction]) {
   --uds-scroll-padding-top: calc(
     1.5lh + var(--ds-size-4) + var(--udsc-header-height)
+  );
+}
+
+/* Lets sticky page content lie just below Header, and move with it when it hides or shows */
+:where(:root) {
+  --uds-header-offset: 0px;
+  --uds-header-transition: 200ms ease;
+}
+/* The demo banner stays visible when Header hides */
+html:has(:where(.uds-demo-banner > .uds-header[data-scroll-direction])) {
+  --uds-header-offset: var(--udsc-demo-banner-height);
+}
+html:has(.uds-header[data-scroll-direction='up']),
+html:has(.uds-header[data-scroll-direction] [popover]:popover-open) {
+  --uds-header-offset: var(--udsc-header-height);
+}
+html:has(.uds-demo-banner > .uds-header[data-scroll-direction='up']),
+html:has(
+  .uds-demo-banner > .uds-header[data-scroll-direction] [popover]:popover-open
+) {
+  --uds-header-offset: calc(
+    var(--udsc-header-height) + var(--udsc-demo-banner-height)
   );
 }

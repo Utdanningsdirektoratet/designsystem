@@ -10,72 +10,72 @@ type ScrollDirection = {
 export function useScrollDirection(): ScrollDirection {
   const [dir, setDir] = useState<Dir>('up');
   const [isAtTop, setIsAtTop] = useState(true);
+  // A ref, not a local, so it stays in sync with `dir` when the effect re-runs (StrictMode, HMR)
   const dirRef = useRef<Dir>('up');
-  const topRef = useRef(true);
-  const raf = useRef<number | null>(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-
     const START_AT = 64; // buffer near top (px)
-    const TOL = 8; // jitter tolerance (px)
-    const REVEAL_VEL = 0.05; // (~50 px/s)
-    const HIDE_VEL = 0.05; // (~50 px/s)
+    const HIDE_TOL = 8; // jitter tolerance (px)
+    // Slow scrolling up, e.g. to re-read, keeps the Header hidden over sticky content
+    const REVEAL_SPEED = 0.6; // (px/ms)
+    const REVEAL_TOL = 48; // (px)
+    const SPEED_WINDOW = 100; // (ms)
+    const FRAME = 16; // (ms)
 
-    let lastY = window.scrollY;
-    let lastT = performance.now();
+    // The furthest position reached in the current direction. Measuring from it, rather than from
+    // the previous frame, adds up slow scrolling of a few pixels per frame.
+    let anchorY = window.scrollY;
+    let samples = [{ t: performance.now(), y: anchorY }];
+    let frame: number | null = null;
+
+    /** Upward scroll speed (px/ms) over the last `SPEED_WINDOW` ms. */
+    const scrollSpeedUp = (now: number, y: number) => {
+      const last = samples[samples.length - 1];
+      // Ticks only run while scrolling, so after a pause the movement started at most a frame ago
+      if (now - last.t > SPEED_WINDOW) {
+        samples = [{ t: now - FRAME, y: last.y }];
+      }
+      samples.push({ t: now, y });
+      samples = samples.filter((s) => now - s.t <= SPEED_WINDOW);
+      return (samples[0].y - y) / Math.max(FRAME, now - samples[0].t);
+    };
 
     const tick = () => {
-      raf.current = null;
+      frame = null;
       const now = performance.now();
       const y = window.scrollY;
-      const dy = y - lastY;
-      const dt = Math.max(1, now - lastT); // ms
-      const v = Math.abs(dy) / dt; // px/ms
+      const upSpeed = scrollSpeedUp(now, y);
 
-      lastY = y;
-      lastT = now;
+      setIsAtTop(y <= 0);
 
-      // top state
-      const atTop = y <= 0;
-      if (atTop !== topRef.current) {
-        topRef.current = atTop;
-        setIsAtTop(atTop);
-      }
-
-      // keep visible near the top
       if (y <= START_AT) {
-        if (dirRef.current !== 'up') {
-          dirRef.current = 'up';
-          setDir('up');
+        anchorY = y;
+        dirRef.current = 'up';
+      } else if (dirRef.current === 'up') {
+        anchorY = Math.min(anchorY, y);
+        if (y - anchorY >= HIDE_TOL) {
+          anchorY = y;
+          dirRef.current = 'down';
         }
-        return;
+      } else {
+        anchorY = Math.max(anchorY, y);
+        if (anchorY - y >= REVEAL_TOL && upSpeed >= REVEAL_SPEED) {
+          anchorY = y;
+          dirRef.current = 'up';
+        }
       }
-
-      if (Math.abs(dy) < TOL) return;
-
-      // block slow reveals
-      if (dy < 0 && v < REVEAL_VEL) return;
-      // block slow hides
-      if (dy > 0 && v < HIDE_VEL) return;
-
-      const next: Dir = dy > 0 ? 'down' : 'up';
-      if (next !== dirRef.current) {
-        dirRef.current = next;
-        setDir(next);
-      }
+      setDir(dirRef.current);
     };
 
     const onScroll = () => {
-      if (raf.current != null) return;
-      raf.current = requestAnimationFrame(tick);
+      frame ??= requestAnimationFrame(tick);
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
     tick();
     return () => {
       window.removeEventListener('scroll', onScroll);
-      if (raf.current != null) cancelAnimationFrame(raf.current);
+      if (frame != null) cancelAnimationFrame(frame);
     };
   }, []);
 
