@@ -211,6 +211,22 @@ Foreldreelementet får automatisk `overflow: visible`. Sørg for at dette ikke b
   of={HeaderStories.AutoHideSticky}
 />
 
+#### Sticky innhold under Header
+
+Har siden eget innhold som er sticky øverst, for eksempel tabelloverskrifter, kan det legge seg rett under `Header` og følge med når den skjules og vises. Bruk `--uds-header-offset` som `top`. Variabelen er høyden på `Header` når den vises, og `0` når den er skjult eller ikke er sticky. Med `DemoBanner` er høyden på banneret med. Bruk `--uds-header-transition` for å få samme varighet og easing som `Header`:
+
+```css
+.min-sticky-tabell th {
+  top: var(--uds-header-offset);
+  transition: top var(--uds-header-transition);
+}
+```
+
+<Canvas
+  story={{ inline: false, height: '700px' }}
+  of={HeaderStories.AutoHideStickyWithStickyContent}
+/>
+
 ### Udir.no
 
 Udir.no er den eneste tjenesten som bruker hovedlogo i `Header`. Andre tjenester bruker logosymbol og tjenestenavn.

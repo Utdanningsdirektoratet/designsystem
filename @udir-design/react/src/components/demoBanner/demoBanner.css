@@ -4,6 +4,10 @@
   --udsc-demo-banner-text: 'Dette er en demo';
 }
 
+:root {
+  --udsc-demo-banner-height: calc(1lh + (var(--ds-size-2) * 2));
+}
+
 [lang|='nn' i] {
   --udsc-demo-banner-text: 'Dette er ein demo';
 }
@@ -27,7 +31,7 @@
   }
 
   > .uds-header {
-    margin-block-end: calc(1lh + (var(--ds-size-2) * 2));
+    margin-block-end: var(--udsc-demo-banner-height);
 
     &::after {
       margin-inline-start: calc(-1 * var(--udsc-header-padding));

@@ -8,6 +8,7 @@ import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Avatar } from 'src/components/avatar';
 import { Badge } from 'src/components/badge';
 import { Button } from 'src/components/button';
+import { DemoBanner } from 'src/components/demoBanner';
 import { Divider } from 'src/components/divider';
 import { Dropdown } from 'src/components/dropdown';
 import { Link } from 'src/components/link';
@@ -1220,70 +1221,94 @@ function ScrollStatus() {
   );
 }
 
+const stickyContentParameters = {
+  customStyles: {
+    overflow: 'visible',
+  },
+  css: css`
+    .header-sticky-content-main {
+      padding: var(--ds-size-10) var(--ds-size-6);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .header-sticky-content-main thead > tr > :is(th, td) {
+      top: var(--uds-header-offset);
+      transition: top var(--uds-header-transition);
+    }
+    .header-sticky-content-status {
+      position: fixed;
+      inset-block-end: var(--ds-size-4);
+      inset-inline-end: var(--ds-size-4);
+      z-index: 10;
+      font-variant-numeric: tabular-nums;
+    }
+  `,
+};
+
+function StickyContentMain() {
+  return (
+    <main className="header-sticky-content-main">
+      <Prose>
+        <Heading level={1} data-size="lg">
+          Innsendte søknader per uke
+        </Heading>
+        <Paragraph>
+          Tabellen viser hvor mange søknader om godkjenning av utenlandsk
+          utdanning som ble sendt inn og godkjent hver uke i 2026. Tallene
+          oppdateres hver natt. Søknader som fortsatt er til behandling, er ikke
+          med i kolonnen for godkjente.
+        </Paragraph>
+      </Prose>
+      <Table stickyHeader zebra>
+        <Table.Head>
+          <Table.Row>
+            <Table.HeaderCell>Uke</Table.HeaderCell>
+            <Table.HeaderCell>Innsendt</Table.HeaderCell>
+            <Table.HeaderCell>Godkjent</Table.HeaderCell>
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          {stickyContentRows.map((row) => (
+            <Table.Row key={row.week}>
+              <Table.Cell>Uke {row.week}</Table.Cell>
+              <Table.Cell>{row.submitted}</Table.Cell>
+              <Table.Cell>{row.approved}</Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    </main>
+  );
+}
+
 /**
  * Shows how `Header` behaves on a page with its own sticky content. It hides after a short scroll
  * down, and only comes back on a fast scroll up, so scrolling up slowly to re-read doesn't cover
- * the table header.
+ * the table header. The table header uses `--uds-header-offset` to lie just below `Header`.
  */
 export const AutoHideStickyWithStickyContent = meta.story({
-  parameters: {
-    customStyles: {
-      overflow: 'visible',
-    },
-    css: css`
-      .header-sticky-content-main {
-        padding: var(--ds-size-10) var(--ds-size-6);
-        max-width: 800px;
-        margin: 0 auto;
-      }
-      .header-sticky-content-status {
-        position: fixed;
-        inset-block-end: var(--ds-size-4);
-        inset-inline-end: var(--ds-size-4);
-        z-index: 10;
-        font-variant-numeric: tabular-nums;
-      }
-    `,
-  },
-  render(args) {
-    return (
-      <>
-        <Header {...args} />
-        <main className="header-sticky-content-main">
-          <Prose>
-            <Heading level={1} data-size="lg">
-              Innsendte søknader per uke
-            </Heading>
-            <Paragraph>
-              Scroll sakte nedover, for eksempel med piltast ned. Headeren
-              skjules etter noen få piksler, og tabelloverskriften blir liggende
-              øverst. Scroller du sakte oppover, forblir headeren skjult. Scroll
-              raskt oppover, så vises den igjen.
-            </Paragraph>
-          </Prose>
-          <Table stickyHeader zebra>
-            <Table.Head>
-              <Table.Row>
-                <Table.HeaderCell>Uke</Table.HeaderCell>
-                <Table.HeaderCell>Innsendt</Table.HeaderCell>
-                <Table.HeaderCell>Godkjent</Table.HeaderCell>
-              </Table.Row>
-            </Table.Head>
-            <Table.Body>
-              {stickyContentRows.map((row) => (
-                <Table.Row key={row.week}>
-                  <Table.Cell>Uke {row.week}</Table.Cell>
-                  <Table.Cell>{row.submitted}</Table.Cell>
-                  <Table.Cell>{row.approved}</Table.Cell>
-                </Table.Row>
-              ))}
-            </Table.Body>
-          </Table>
-        </main>
+  parameters: stickyContentParameters,
+  render: (args) => (
+    <>
+      <Header {...args} />
+      <StickyContentMain />
+      <ScrollStatus />
+    </>
+  ),
+});
+
+/** `AutoHideStickyWithStickyContent` inside `DemoBanner`. */
+export const AutoHideStickyWithStickyContentAndDemoBanner = meta.story({
+  parameters: stickyContentParameters,
+  render: (args) => (
+    <DemoBanner>
+      <Header {...args} />
+      <div>
+        <StickyContentMain />
         <ScrollStatus />
-      </>
-    );
-  },
+      </div>
+    </DemoBanner>
+  ),
 });
 
 const linksUdirNo = [
