@@ -80,13 +80,14 @@ Ikonet kan lett misforstås og gi en dårlig brukeropplevelse. Mange tolker det 
 
 Både interne og eksterne lenker bør åpnes i samme fane. Da sikrer vi en forutsigbar brukeropplevelse fordi brukerens egne lenkeinnstillinger i nettleseren videreføres. Flere bruker Tilbake-knappen i nettleseren hvis lenken ikke førte dit de trodde, men det fungerer ofte ikke når lenken ble åpnet i en ny fane.
 
-Det finnes noen unntak der det kan være hensiktsmessig å åpne lenken i en ny fane. Det kan for eksempel være:
+Det finnes likevel noen unntak, der lenken bør åpnes i ny fane:
 
-- Når brukeren er midt i en prosess, for eksempel ved utfylling av et skjema.
-- Når lenken leder fra en innlogget side til en åpen side.
-- Når brukeren har behov for å sammenligne innhold på to sider.
+- Hvis systemet må logge ut brukeren når det navigeres til en annen side, og det er hensiktsmessig å unngå utlogging.
+- Når brukeren er midt i en prosess og risikerer å miste innhold ved å klikke på lenken. Ny fane bør vurderes hvis systemet ikke klarer å lagre brukerens inndata.
 
-Bruk i så fall `target="_blank"` på `Link`-elementet, og informerer brukeren om at lenken åpnes i en ny fane, f.eks. ved å legge til «(åpnes i ny fane)» i lenketeksten.
+Bruk i så fall `target="_blank"` på `Link`-elementet, og informer brukeren om at lenken åpnes i en ny fane, f.eks. ved å legge til «(åpnes i ny fane)» i lenketeksten.
+
+Les mer i [mønsteret for merking av lenker](/docs/patterns-merking-av-lenker--docs#unngå-at-lenker-blir-åpnet-i-ny-fane).
 
 #### Unngå å åpne lenker i et nytt vindu
 
