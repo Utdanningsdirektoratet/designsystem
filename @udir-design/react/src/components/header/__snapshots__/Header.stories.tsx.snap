@@ -409,6 +409,511 @@ exports[`Auto Hide Sticky Test 1`] = `
 </div>
 `;
 
+exports[`Auto Hide Sticky With Sticky Content 1`] = `
+<div data-size="auto">
+  <header
+    data-scroll-direction="up"
+    data-top="true"
+  >
+    <div>
+      <a href="/">
+        <div>
+          <img
+            alt="Utdanningsdirektoratet"
+            role="img"
+            src="data:image/svg+xml,%3c?xml%20version=&#x27;1.0&#x27;%20encoding=&#x27;UTF-8&#x27;?%3e%3csvg%20id=&#x27;Layer_1&#x27;%20data-name=&#x27;Layer%201&#x27;%20xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%20viewBox=&#x27;0%200%2024%2024&#x27;%3e%3cdefs%3e%3cstyle%3e%20.cls-1%20{%20fill:%20%23303030;%20}%20.cls-2%20{%20fill:%20%23fff;%20}%20.cls-3%20{%20fill:%20%2376c69d;%20}%20%3c/style%3e%3c/defs%3e%3ccircle%20class=&#x27;cls-3&#x27;%20cx=&#x27;12&#x27;%20cy=&#x27;12&#x27;%20r=&#x27;12&#x27;/%3e%3cg%3e%3cpath%20class=&#x27;cls-2&#x27;%20d=&#x27;M18.26,4.55v9.25c0,2.22-1.8,4.02-4.02,4.02-.4,0-.78-.06-1.14-.16.42-.64.67-1.4.67-2.22V6.18l4.49-1.63Z&#x27;/%3e%3cpath%20class=&#x27;cls-1&#x27;%20d=&#x27;M13.11,17.65c-.72,1.08-1.95,1.8-3.35,1.8-2.22,0-4.02-1.8-4.02-4.02V6.81l4.49-1.63v8.62c0,1.82,1.21,3.36,2.88,3.85Z&#x27;/%3e%3c/g%3e%3c/svg%3e"
+          >
+          <img
+            alt="Utdanningsdirektoratet"
+            role="img"
+            src="data:image/svg+xml,%3c?xml%20version=&#x27;1.0&#x27;%20encoding=&#x27;UTF-8&#x27;?%3e%3csvg%20id=&#x27;Layer_1&#x27;%20data-name=&#x27;Layer%201&#x27;%20xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%20viewBox=&#x27;0%200%2024%2024&#x27;%3e%3cdefs%3e%3cstyle%3e%20.cls-1%20{%20fill:%20%23303030;%20}%20.cls-2%20{%20fill:%20%23fff;%20}%20.cls-3%20{%20fill:%20%2376c69d;%20}%20%3c/style%3e%3c/defs%3e%3ccircle%20class=&#x27;cls-2&#x27;%20cx=&#x27;12&#x27;%20cy=&#x27;12&#x27;%20r=&#x27;12&#x27;/%3e%3cg%3e%3cpath%20class=&#x27;cls-3&#x27;%20d=&#x27;M18.26,4.55v9.25c0,2.22-1.8,4.02-4.02,4.02-.4,0-.78-.06-1.14-.16.42-.64.67-1.4.67-2.22V6.18l4.49-1.63Z&#x27;/%3e%3cpath%20class=&#x27;cls-1&#x27;%20d=&#x27;M13.11,17.65c-.72,1.08-1.95,1.8-3.35,1.8-2.22,0-4.02-1.8-4.02-4.02V6.81l4.49-1.63v8.62c0,1.82,1.21,3.36,2.88,3.85Z&#x27;/%3e%3c/g%3e%3c/svg%3e"
+          >
+        </div>
+        <span data-size="xs">
+          Tjenestenavn
+        </span>
+      </a>
+    </div>
+  </header>
+  <main>
+    <div>
+      <h1 data-size="lg">
+        Innsendte søknader per uke
+      </h1>
+      <p>
+        Scroll sakte nedover, for eksempel med piltast ned. Headeren skjules etter noen få piksler, og tabelloverskriften blir liggende øverst. Scroller du sakte oppover, forblir headeren skjult. Scroll raskt oppover, så vises den igjen.
+      </p>
+    </div>
+    <table
+      data-sticky-header="true"
+      data-zebra="true"
+    >
+      <thead>
+        <tr>
+          <th>
+            Uke
+          </th>
+          <th>
+            Innsendt
+          </th>
+          <th>
+            Godkjent
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Uke 1
+          </td>
+          <td>
+            120
+          </td>
+          <td>
+            80
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 2
+          </td>
+          <td>
+            157
+          </td>
+          <td>
+            133
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 3
+          </td>
+          <td>
+            194
+          </td>
+          <td>
+            116
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 4
+          </td>
+          <td>
+            141
+          </td>
+          <td>
+            99
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 5
+          </td>
+          <td>
+            178
+          </td>
+          <td>
+            82
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 6
+          </td>
+          <td>
+            125
+          </td>
+          <td>
+            135
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 7
+          </td>
+          <td>
+            162
+          </td>
+          <td>
+            118
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 8
+          </td>
+          <td>
+            199
+          </td>
+          <td>
+            101
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 9
+          </td>
+          <td>
+            146
+          </td>
+          <td>
+            84
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 10
+          </td>
+          <td>
+            183
+          </td>
+          <td>
+            137
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 11
+          </td>
+          <td>
+            130
+          </td>
+          <td>
+            120
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 12
+          </td>
+          <td>
+            167
+          </td>
+          <td>
+            103
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 13
+          </td>
+          <td>
+            204
+          </td>
+          <td>
+            86
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 14
+          </td>
+          <td>
+            151
+          </td>
+          <td>
+            139
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 15
+          </td>
+          <td>
+            188
+          </td>
+          <td>
+            122
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 16
+          </td>
+          <td>
+            135
+          </td>
+          <td>
+            105
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 17
+          </td>
+          <td>
+            172
+          </td>
+          <td>
+            88
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 18
+          </td>
+          <td>
+            209
+          </td>
+          <td>
+            141
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 19
+          </td>
+          <td>
+            156
+          </td>
+          <td>
+            124
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 20
+          </td>
+          <td>
+            193
+          </td>
+          <td>
+            107
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 21
+          </td>
+          <td>
+            140
+          </td>
+          <td>
+            90
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 22
+          </td>
+          <td>
+            177
+          </td>
+          <td>
+            143
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 23
+          </td>
+          <td>
+            124
+          </td>
+          <td>
+            126
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 24
+          </td>
+          <td>
+            161
+          </td>
+          <td>
+            109
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 25
+          </td>
+          <td>
+            198
+          </td>
+          <td>
+            92
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 26
+          </td>
+          <td>
+            145
+          </td>
+          <td>
+            145
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 27
+          </td>
+          <td>
+            182
+          </td>
+          <td>
+            128
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 28
+          </td>
+          <td>
+            129
+          </td>
+          <td>
+            111
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 29
+          </td>
+          <td>
+            166
+          </td>
+          <td>
+            94
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 30
+          </td>
+          <td>
+            203
+          </td>
+          <td>
+            147
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 31
+          </td>
+          <td>
+            150
+          </td>
+          <td>
+            130
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 32
+          </td>
+          <td>
+            187
+          </td>
+          <td>
+            113
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 33
+          </td>
+          <td>
+            134
+          </td>
+          <td>
+            96
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 34
+          </td>
+          <td>
+            171
+          </td>
+          <td>
+            149
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 35
+          </td>
+          <td>
+            208
+          </td>
+          <td>
+            132
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 36
+          </td>
+          <td>
+            155
+          </td>
+          <td>
+            115
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 37
+          </td>
+          <td>
+            192
+          </td>
+          <td>
+            98
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 38
+          </td>
+          <td>
+            139
+          </td>
+          <td>
+            81
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 39
+          </td>
+          <td>
+            176
+          </td>
+          <td>
+            134
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Uke 40
+          </td>
+          <td>
+            123
+          </td>
+          <td>
+            117
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+  <span
+    data-color="neutral"
+    aria-hidden="true"
+  >
+    Header vises · opp 0.00 px/ms
+  </span>
+</div>
+`;
+
 exports[`Long Application Name 1`] = `
 <div data-size="auto">
   <header
