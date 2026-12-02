@@ -1,0 +1,126 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as EditPrefilledAnswersStories from './EndreForhandsutfylteSvar.stories';
+
+<Meta of={EditPrefilledAnswersStories} />
+
+{/* `<ds-field>` (@digdir/designsystemet-web) watches its content and adds the id of every visible `data-field` element to `aria-describedby` on the field. A conditionally rendered `Field.Description` is therefore connected and disconnected automatically, also when it is nested inside a wrapper element. */}
+
+# Endre forhåndsutfylte svar
+
+Noen skjemaer er fylt ut på forhånd, for eksempel med opplysninger vi allerede har om brukeren eller svar fra en tidligere innsending. Når brukeren endrer et slikt svar, viser vi hva svaret var før. Da ser brukeren hva som er endret, og kan sammenligne det nye svaret med det gamle før de lagrer.
+
+## Når bør man følge bruksmønsteret?
+
+Bruk mønsteret når
+
+- skjemaet er fylt ut med svar brukeren eller andre har gitt tidligere
+- det er viktig at brukeren ser hva som blir endret før de lagrer eller sender inn
+- brukeren skal se over og oppdatere opplysninger, for eksempel kontaktopplysninger
+
+## Eksempler
+
+### Tekst ved siden av feltet
+
+Eksempelet bruker [`Input`](/docs/components-input--docs) for tekstfelt og avkrysningsbokser, i tillegg til [`Suggestion`](/docs/components-suggestion--docs), [`Select`](/docs/components-select--docs), [`Radio`](/docs/components-radio--docs) og [`Textarea`](/docs/components-textarea--docs). Byen er allerede endret fra Bergen til Oslo. Prøv å velge Bergen igjen for å se at teksten forsvinner, eller endre et annet svar.
+
+<Canvas of={EditPrefilledAnswersStories.ShowChanges} />
+
+### Tekst under feltet
+
+Når det ikke er plass ved siden av feltet legger teksten seg under. Eksempelet bruker samme kode som eksempelet over, i en smalere beholder.
+
+<Canvas of={EditPrefilledAnswersStories.TextBelowField} sourceState="none" />
+
+## Retningslinjer
+
+### Tekst
+
+- Skriv «Endret fra:» etterfulgt av det opprinnelige svaret, for eksempel «Endret fra: Bergen».
+- Var feltet tomt fra før, skriv «Endret fra: tomt felt».
+- For radioknapper skriver du det opprinnelige alternativet, for eksempel «Endret fra: E-post».
+- For avkrysningsbokser skriver du bare «Endret». Boksen har bare to tilstander, så den viser selv hva den er endret til.
+- Vis teksten med en gang svaret er endret, og fjern den hvis brukeren endrer svaret tilbake.
+
+### Plassering
+
+- Plasser teksten til høyre for feltet. For avkrysningsbokser står den til høyre for ledeteksten.
+- For radioknapper står én tekst under hele gruppen, siden gruppen bare har ett svar.
+- Når det ikke er plass, legger teksten seg under feltet.
+- Bruk samme tekststørrelse i alle feltene.
+
+## Tilgjengelighet
+
+- Koble teksten til feltet med ved å bruke `Field.Description`, slik at skjermlesere leser den opp sammen med feltet når brukeren navigerer dit.
+- Ikke varsle om teksten med en gang den dukker opp, for eksempel med `aria-live`. Brukeren har nettopp endret svaret selv, og et varsel midt i skrivingen vil være forstyrrende.
+- Ikke marker endrede felt bare med farge eller ikon. Teksten gjør endringen tydelig for alle, også for dem som ikke ser farger.
+
+## Kode
+
+Bruk en ekstra `Field.Description` for teksten. [`Field`](/docs/components-field--docs) kobler automatisk alle beskrivelser til feltet med `aria-describedby`, også når de vises eller fjernes underveis og når de ligger inne i et annet element. Du trenger derfor ikke å sette `aria-describedby` selv.
+
+```tsx
+<Field>
+  <Label>By</Label>
+  <div className="change-row">
+    <Input value={city} onChange={…} />
+    {city !== originalCity && (
+      <Field.Description>Endret fra: {originalCity}</Field.Description>
+    )}
+  </div>
+</Field>
+```
+
+`flex-wrap: wrap` gjør at teksten legger seg under feltet når den ikke får plass ved siden av.
+
+```css
+.change-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+```
+
+- Feltet kan fortsatt ha en vanlig hjelpetekst, slik e-postfeltet i eksempelet har. En eventuell [`ValidationMessage`](/docs/components-typography--docs#validationmessage) kommer først i `aria-describedby`, deretter hjelpeteksten og til slutt «Endret fra».
+- Ikke sett `aria-describedby` på feltet selv. `Field` følger ikke med på endringer i attributtet, så koblingen til beskrivelser og feilmeldinger kan forsvinne når React oppdaterer det.
+
+### Avkrysningsbokser
+
+Hver avkrysningsboks er et eget svar og får sin egen [`Field`](/docs/components-field--docs). Bruk samme klasse som over, men legg [`Label`](/docs/components-typography--docs#label) og `Field.Description` i raden, slik at teksten står til høyre for ledeteksten.
+
+```tsx
+<Field>
+  <Input type="checkbox" checked={isChecked} onChange={…} />
+  <div className="change-row">
+    <Label>Nyhetsbrev</Label>
+    {isChecked !== wasChecked && (
+      <Field.Description className="checkbox-change-notice">Endret</Field.Description>
+    )}
+  </div>
+</Field>
+```
+
+Beskrivelser i avkrysningsbokser er mindre som standard. Sett `font-size: inherit` på teksten, slik at den blir like stor som i de andre feltene.
+
+```css
+.checkbox-change-notice {
+  font-size: inherit;
+}
+```
+
+### Radioknapper
+
+Teksten gjelder hele gruppen, så den kobles til [`Fieldset`](/docs/components-fieldset--docs) og ikke til hver [`Radio`](/docs/components-radio--docs). `Fieldset` kobler bare beskrivelser som står rett etter `Fieldset.Legend`, og ikke beskrivelser som legges til etter at siden er lastet. Gi derfor teksten en `id`, og sett `aria-describedby` på `Fieldset` når teksten vises. En vanlig hjelpetekst rett etter `Fieldset.Legend` fungerer som før.
+
+### Hvorfor ikke `Textfield` og `Checkbox`?
+
+[`Textfield`](/docs/components-textfield--docs) og [`Checkbox`](/docs/components-checkbox--docs) har én `description`, og komponenten bestemmer hvor den står: mellom ledeteksten og feltet i `Textfield`, og under ledeteksten i `Checkbox`. Der skal ikke endringsteksten stå. Vi setter derfor sammen feltene med [`Field`](/docs/components-field--docs), [`Label`](/docs/components-typography--docs#label) og [`Input`](/docs/components-input--docs), slik at endringsteksten kan stå ved siden av feltet og hjelpeteksten der den pleier.
+
+## Komponenter
+
+- [`Field`](/docs/components-field--docs) kobler ledetekst, beskrivelser og felt sammen.
+- [`Fieldset`](/docs/components-fieldset--docs) grupperer radioknapper og avkrysningsbokser.
+- [`Input`](/docs/components-input--docs) brukes for tekstfelt og avkrysningsbokser.
+- [`Radio`](/docs/components-radio--docs) brukes for radioknapper.
+- [`Suggestion`](/docs/components-suggestion--docs) brukes for felt med forslag.
+- [`Select`](/docs/components-select--docs) brukes for nedtrekkslister.
+- [`Textarea`](/docs/components-textarea--docs) brukes for lengre tekst.
