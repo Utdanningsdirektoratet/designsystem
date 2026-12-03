@@ -18,12 +18,12 @@ const meta = preview.meta({
   },
 });
 
-const udirLink = 'https://udir.no/';
+const udirLink = 'https://www.udir.no/laring-og-trivsel/lareplanverket/';
 
 export const Preview = meta.story({
   args: {
     href: udirLink,
-    children: 'Gå til udir.no',
+    children: 'Læreplaner for grunnskolen',
   },
 });
 
@@ -46,7 +46,7 @@ export const WithIcon = meta.story({
   render: (args) => (
     <Link {...args}>
       <EnvelopeClosedIcon aria-hidden />
-      <span>Kontakt oss</span>
+      <span>Send spørsmål til post@udir.no</span>
     </Link>
   ),
 });
@@ -58,7 +58,7 @@ export const LongLink = meta.story({
   render: (args) => (
     <Paragraph>
       <Link href="/" {...args}>
-        Dette er en lenke som brekker over flere linjer
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit
       </Link>
     </Paragraph>
   ),
