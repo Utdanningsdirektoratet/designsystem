@@ -49,18 +49,18 @@ catalog:
   "@digdir/designsystemet-types": 1.23.0
   "@digdir/designsystemet-web": 1.23.0
   "@figma/rest-api-spec": ^0.47.0
-  "@hookform/resolvers": ^7.0.9
+  "@hookform/resolvers": ^7.0.12
   "@navikt/aksel-icons": 8.21.0
   "@pagefind/component-ui": ^1.6.0
-  "@radix-ui/react-slot": ^1.5.0
-  "@storybook/addon-a11y": ^10.6.9
-  "@storybook/addon-docs": ^10.6.9
-  "@storybook/addon-vitest": ^10.6.9
+  "@radix-ui/react-slot": ^1.5.1
+  "@storybook/addon-a11y": ^10.6.10
+  "@storybook/addon-docs": ^10.6.10
+  "@storybook/addon-vitest": ^10.6.10
   "@storybook/icons": ^2.2.0
-  "@storybook/react-vite": ^10.6.9
+  "@storybook/react-vite": ^10.6.10
   "@svgr/cli": 8.1.0
   "@svgr/core": ^8.1.0
-  "@tanstack/react-virtual": ^3.14.28
+  "@tanstack/react-virtual": ^3.14.32
   "@testing-library/react": ^16.3.3
   "@tokens-studio/sd-transforms": ^2.0.3
   "@types/diffable-html": ^5.0.2
@@ -73,7 +73,7 @@ catalog:
   "@typescript/native": npm:typescript@^7.0.2
   "@u-elements/u-details": ^1.0.0
   "@u-elements/u-progress": ^1.1.1
-  "@vitejs/plugin-react": ^6.3.0
+  "@vitejs/plugin-react": ^6.3.1
   "@vitest/browser": ^5.1.2
   "@vitest/browser-playwright": ^5.1.2
   "@vitest/coverage-v8": ^5.1.2
@@ -82,11 +82,11 @@ catalog:
   axe-core: ^4.14.1
   axe-playwright: ^2.2.2
   camelcase: ^10.0.0
-  chromatic: ^18.15.3
+  chromatic: ^18.17.0
   clsx: ^2.1.1
   cssnano: ^9.9.0
   diffable-html: ^6.0.1
-  eslint-plugin-storybook: ^10.6.9
+  eslint-plugin-storybook: ^10.6.10
   fuse.js: ^7.5.0
   github-slugger: ^2.0.0
   hast-util-from-html: ^2.1.0
@@ -98,9 +98,9 @@ catalog:
   js-yaml: ^5.5.0
   jsdom: ^29.1.1
   mdast-util-to-hast: ^13.2.2
-  next: ^16.4.6
+  next: ^16.5.0
   pagefind: ^1.6.0
-  playwright: ^1.65.1
+  playwright: ^1.65.2
   postcss: ^8.5.34
   postcss-cli: ^12.0.0
   postcss-easy-import: ^4.0.0
@@ -108,13 +108,13 @@ catalog:
   postcss-nesting: ^14.0.3
   postcss-svgo: ^9.1.0
   oxfmt: 0.79.0
-  prettier: ^3.10.1
+  prettier: ^3.10.2
   ramda: ^0.32.0
   react: ^19.3.1
   react-dom: ^19.3.1
   react-dropzone: ^20.2.1
   react-hook-form: ^7.92.0
-  react-style-stringify: ^1.2.0
+  react-style-stringify: ^1.2.1
   remark-gfm: ^4.0.1
   remark-parse: ^11.0.0
   remark-stringify: ^11.0.0
@@ -122,11 +122,11 @@ catalog:
   sass: ^1.108.2
   sharp: ^0.35.6
   shx: ^0.4.0
-  storybook: ^10.6.9
-  storybook-addon-pseudo-states: ^10.6.9
+  storybook: ^10.6.10
+  storybook-addon-pseudo-states: ^10.6.10
   style-dictionary: ^5.8.0
   svgo: ^4.1.0
-  tsdown: ^0.23.7
+  tsdown: ^0.23.8
   tslib: ^2.9.1
   tsx: ^4.23.15
   type-fest: ^5.10.0
@@ -135,7 +135,7 @@ catalog:
   unified: ^11.0.5
   unist-util-remove: ^4.0.0
   unist-util-visit: ^5.2.0
-  vite: ^8.4.0
+  vite: ^8.4.1
   vitest: ^5.1.2
   yargs: ^18.2.0
   zod: ^4.6.7
@@ -149,7 +149,7 @@ catalog:
   conventional-changelog-writer: ^9.3.0
   dpdm: ^4.3.0
   unplugin-dts: ^1.1.2
-  oxlint: ^1.95.0
+  oxlint: ^1.96.0
   oxlint-tsgolint: ^7.0.2009
   react-router: ^8.5.3
   express: ^5.3.0
@@ -160,7 +160,7 @@ catalog:
   micromark-extension-gfm: ^3.0.0
   "@types/proper-lockfile": ^4.1.4
   proper-lockfile: ^4.1.2
-  "@azure/msal-browser": ^5.30.0
+  "@azure/msal-browser": ^5.31.0
 
 catalogMode: strict
 
