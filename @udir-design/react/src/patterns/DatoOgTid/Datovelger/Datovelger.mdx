@@ -1,0 +1,90 @@
+import { Meta, Canvas, Source } from '@storybook/addon-docs/blocks';
+import { CodeToggle, CssToggle } from '.storybook/docs/components';
+import datePickerCss from './datepicker.css?raw';
+import datePickerParts from './docs/DatePickerParts.tsx?raw';
+import * as DatovelgerStories from './Datovelger.stories';
+
+<Meta of={DatovelgerStories} />
+
+{/* Denne siden finnes ikke hos Digdir. Den utfyller bruksmønsteret for dato og tid med Udirs anbefaling om react-datepicker som siste utvei. */}
+
+# Datovelger
+
+Vi tilbyr ikke egne komponenter for dato og tid. [Bruksmønsteret for dato og tid](/docs/patterns-dato-og-tid--docs) dekker de fleste behov med tekstfelt, nettleserens innebygde støtte (`type="date"` og `type="time"`) og ferdige valg. Bruk en tredjepartskomponent som [react-datepicker](https://www.npmjs.com/package/react-datepicker) bare når ingen av dem gjør det.
+
+## Når en datovelger er riktig
+
+`type="date"` kan bare begrense perioden med `min` og `max`. Kalenderen kan ikke vise noe om de enkelte dagene. En datovelger er riktig når brukeren skal velge én bestemt dato i en lengre periode, og kalenderen må vise noe om dagene. Når det er så mange datoer, fungerer ikke `Radio` eller `Select` godt.
+
+### Enkelte dager kan ikke velges
+
+Noen dager i perioden kan ikke velges. Det kan være helger, helligdager eller dager som allerede er opptatt. Bruk `excludeDates` for enkeltdager og `filterDate` for regler, for eksempel «bare hverdager».
+
+I eksempelet under skal skolen velge dato for en muntlig utsatt eksamen. Helger, skolens planleggingsdag og dager med skriftlig eksamen kan ikke velges.
+
+<Canvas of={DatovelgerStories.UtsattEksamen} />
+
+### Dager med ekstra informasjon
+
+Alle dagene kan velges, men brukerne bør se hva som allerede skjer, før de velger. Bruk `holidays` til å markere dagene. Navnet blir vist når brukeren holder musepekeren over eller går til dagen med tastaturet, og skjermlesere leser det som beskrivelse av dagen.
+
+I eksempelet under skal læreren velge dato for en heldagsprøve. Dagene der klassen allerede har en prøve, er markert, så det blir enklere å spre prøvene.
+
+<Canvas of={DatovelgerStories.Heldagsprove} />
+
+### Andre tilfeller
+
+- **En periode som ikke kan inneholde opptatte dager**, for eksempel et utlån av utstyr. Med `selectsRange` og `excludeDates` ser brukeren hindringen før hen velger, ikke først når valideringen slår til.
+- **Valg av uke gjennom et helt skoleår**, for eksempel uke for utplassering. `type="week"` virker ikke i Firefox, og en `Select` med mange uker viser ikke hvilke datoer hver uke dekker. Bruk `showWeekPicker` og `showWeekNumbers`. Er det bare noen få uker å velge mellom, holder det med en `Select`, som i [dato fra et forhåndsdefinert utvalg](/docs/patterns-dato-og-tid--docs#dato-fra-et-forhåndsdefinert-utvalg).
+
+At Chrome sender `change` når brukeren blar mellom måneder, er ikke en grunn til å bruke en datovelger. Valider heller når brukeren forlater feltet, som beskrevet under [konkret dato i nær fremtid eller fortid](/docs/patterns-dato-og-tid--docs#konkret-dato-i-nær-fremtid-eller-fortid).
+
+## Når du bruker en datovelger
+
+- Skriv reglene i beskrivelsen til feltet. Brukere som ikke ser kalenderen, må også få vite hvilke dager som ikke kan velges eller er markert.
+- Ikke bruk bare farge til å markere dager. Bruk også en form, for eksempel en prikk, og forklar markeringen i beskrivelsen.
+- La brukeren skrive datoen. Hvis datoen ikke kan velges, forklar hvorfor og hva brukeren kan gjøre i stedet.
+- Bekreft valgt dato i klartekst, med ukedag og måned skrevet med bokstaver. Hvis dagen er markert, si hva som skjer den dagen.
+- Bruk norske tekster overalt, også de som bare skjermlesere hører. Sett `locale={nb}` fra `date-fns/locale/nb`, og gi dagene norske ledetekster med `chooseDayAriaLabelPrefix` og `disabledDayAriaLabelPrefix`.
+- Vis kalenderen utenfor `Field` med `portalId`. Ellers ser hele feltet deaktivert ut når kalenderen viser dager som ikke kan velges.
+
+## Tilpasning til designsystemet
+
+En tredjepartskomponent må tilpasses designsystemet, slik at den følger de samme designprinsippene og retningslinjene for tilgjengelighet som resten av systemet. «Show code» under eksemplene viser bare selve komponenten. Dette trenger du i tillegg:
+
+**1. Installer pakkene.** Eksemplene bruker `react-datepicker` og `date-fns`.
+
+<Source code="pnpm add react-datepicker date-fns" language="bash" />
+
+**2. Kopier hjelpekomponentene** til en egen fil, for eksempel `DatePickerParts.tsx`. `CustomHeader` bruker knapper og ikoner fra designsystemet til å bla mellom måneder, med norske ledetekster. `CustomContainer` gir kalenderen det norske navnet «Velg dato» for skjermlesere. react-datepicker kaller den «Choose Date», og det kan ikke endres med en prop.
+
+<CodeToggle
+  code={datePickerParts.replaceAll(
+    /'(\.\.\/)+components\/\w+'/g,
+    "'@udir-design/react'",
+  )}
+  language="tsx"
+  label="hjelpekomponentene"
+/>
+
+<br />
+
+**3. Kopier CSS-en** til en egen fil, for eksempel `datepicker.css`. Den tilpasser kalenderen til designsystemet med tokens fra `@udir-design/css`.
+
+<CssToggle code={datePickerCss} />
+
+<br />
+
+**4. Kopier eksempelet som passer best** med «Show code». Importene er ikke med der, så legg til disse øverst i fila:
+
+<Source
+  code={`import { format, isSameDay, isValid, isWeekend, isWithinInterval, parse } from 'date-fns';
+import { nb } from 'date-fns/locale/nb';
+import { type SyntheticEvent, useState } from 'react';
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
+import { Field, Input, Label, Paragraph, ValidationMessage } from '@udir-design/react';
+import { CustomContainer, CustomHeader } from './DatePickerParts';
+import './datepicker.css';`}
+  language="tsx"
+/>
