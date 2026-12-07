@@ -1,0 +1,71 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Heldagsprøve 1`] = `
+<ds-field style="<removed>">
+  <label for="<generated>">
+    Dato for heldagsprøve i norsk
+  </label>
+  <div
+    data-field="description"
+    id="<generated>"
+  >
+    Velg en hverdag mellom 4. januar og 12. februar 2027. På dager med prikk har klassen allerede prøve: 13. januar (matematikk), 21. januar (engelsk), 26. januar (naturfag) og 3. februar (samfunnskunnskap).
+  </div>
+  <div>
+    <div>
+      <input
+        placeholder="dd.mm.åååå"
+        type="text"
+        value="14.01.2027"
+        id="<generated>"
+        aria-describedby="<generated>"
+        style="<removed>"
+      >
+    </div>
+  </div>
+  <p
+    data-size="sm"
+    aria-live="polite"
+  >
+    Valgt dato: torsdag 14. januar 2027.
+  </p>
+</ds-field>
+`;
+
+exports[`Utsatt Eksamen 1`] = `
+<ds-field style="<removed>">
+  <label for="<generated>">
+    Dato for muntlig utsatt eksamen
+  </label>
+  <div
+    data-field="description"
+    id="<generated>"
+  >
+    Velg en hverdag mellom 4. januar og 12. februar 2027. Disse dagene kan ikke velges: 4. januar (planleggingsdag) og 12., 14., 19. og 21. januar (skriftlig eksamen).
+  </div>
+  <div>
+    <div>
+      <input
+        placeholder="dd.mm.åååå"
+        type="text"
+        value="14.01.2027"
+        id="<generated>"
+        aria-describedby="<generated> <generated>"
+        aria-invalid="true"
+        style="<removed>"
+      >
+    </div>
+  </div>
+  <p
+    data-field="validation"
+    id="<generated>"
+  >
+    14. januar kan ikke velges (skriftlig eksamen). Velg en annen dag.
+  </p>
+  <p
+    data-size="sm"
+    aria-live="polite"
+  >
+  </p>
+</ds-field>
+`;
