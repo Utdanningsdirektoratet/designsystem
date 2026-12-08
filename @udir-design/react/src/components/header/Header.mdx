@@ -213,7 +213,7 @@ Foreldreelementet får automatisk `overflow: visible`. Sørg for at dette ikke b
 
 #### Sticky innhold under Header
 
-Har siden eget innhold som er sticky øverst, for eksempel tabelloverskrifter, kan det legge seg rett under `Header` og følge med når den skjules og vises. Bruk `--uds-header-offset` som `top`. Variabelen er høyden på `Header` når den vises, og `0` når den er skjult eller ikke er sticky. Med `DemoBanner` er høyden på banneret med. Bruk `--uds-header-transition` for å få samme varighet og easing som `Header`:
+Har tjenesten eget innhold som skal være sticky øverst på skjermen, kan det legge seg rett under `Header` og følge med når den skjules og vises. Dette kan for eksempel gjelde tabelloverskrifter i en lang tabell som bruker sidens scrollområde, som alternativ til [`stickyHeader` på `Table`](/docs/components-table--docs#sticky-header) som kun fester overskriften i tabellens eget scrollområde. Bruk `--uds-header-offset` som `top`. Variabelen er høyden på `Header` når den vises, og `0` når den er skjult eller ikke er sticky. Med `DemoBanner` er høyden på banneret med. Bruk `--uds-header-transition` for å få samme varighet og easing som `Header`:
 
 ```css
 .min-sticky-tabell th {
