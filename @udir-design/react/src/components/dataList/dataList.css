@@ -52,6 +52,10 @@
   > :not(.uds-data-list__row, .uds-data-list__aside) {
     grid-column: 1;
     margin-inline-end: var(--ds-size-4);
+    /* Centres the leading element on the first row */
+    display: flex;
+    align-items: center;
+    min-height: var(--ds-size-8);
   }
 
   > .uds-data-list__aside {
