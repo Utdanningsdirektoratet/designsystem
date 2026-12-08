@@ -30,7 +30,9 @@ Komponenten er basert på [anchor HTML-elementet](https://developer.mozilla.org/
 ```tsx
 import { Link } from '@udir-design/react';
 
-<Link href="https://udir.no/">Gå til udir.no</Link>;
+<Link href="https://www.udir.no/laring-og-trivsel/lareplanverket/">
+  Læreplaner for grunnskolen
+</Link>;
 ```
 
 ## Eksempler
@@ -44,8 +46,9 @@ En lenke brukes ofte som en del av en tekst. Teksten som omfattes av lenken bør
 ### Med ikon
 
 Ikonet legges på venstre side. Dette er et funksjonelt ikon som forteller brukerne hva lenken leder dem til.
-Ikonet burde være skjult fra skjermleser, ved å legge på `aria-hidden`.
+Det ikonet viser, bør også stå i lenketeksten, slik som e-postadressen i eksempelet under. Da skjuler du ikonet for skjermlesere med `aria-hidden`, så de ikke leser opp det samme to ganger.
 Plasser teksten i `<span>` for å få anbefalt mellomrom uten understrek mellom ikon og tekst.
+Viser ikonet noe som ikke står i lenketeksten, må du gi ikonet en alternativ tekst med `aria-label`.
 
 <Canvas of={LinkStories.WithIcon} />
 
@@ -72,7 +75,7 @@ Når du lenker til en ekstern side utenfor Udir, bør du alltid sette `rel="nore
 
 ### Ikke bruk ikon for ekstern lenke
 
-Ikonet kan lett misforstås og gi en dårlig brukeropplevelse. Mange tolker det som «åpnes i ny fane», mens andre tror det betyr «ekstern side». I stedet anbefaler vi alltid å bruke tekst for å forklare hva lenken leder til. På den måten blir funksjonen tydelig både for brukere og for skjermleserverktøy. [Les mer utfyllende om merking av lenker på designsystemet.no](https://www.designsystemet.no/no/patterns/external-links).
+Ikonet kan lett misforstås og gi en dårlig brukeropplevelse. Mange tolker det som «åpnes i ny fane», mens andre tror det betyr «ekstern side». I stedet anbefaler vi alltid å bruke tekst for å forklare hva lenken leder til. På den måten blir funksjonen tydelig både for brukere og for skjermleserverktøy. Les mer i [mønsteret for merking av lenker](/docs/patterns-merking-av-lenker--docs#unngå-ekstern-lenke-ikon).
 
 <LinkExExternalLinkIcon />
 
@@ -94,7 +97,14 @@ Når lenker åpnes i et nytt vindu, mister brukeren enda mer av konteksten enn v
 
 ### Lenke til filer
 
-Du må informere brukere når lenken leder til et dokument (PDF, Excel, osv.). Det er i tillegg god praksis å informere brukeren om dokumentets størrelse. Det enkleste er å skrive informasjonen i selv lenken. Inkluder gjerne også et ikon.
+Gjør det tydelig at lenken peker til en fil:
+
+- Skriv filtypen i lenketeksten, som i eksempelet [Åpne fil](#åpne-fil). Et ikon kan støtte teksten, men ikke vis filtypen med bare et ikon.
+- Vis gjerne filstørrelsen i lenketeksten også, særlig når filen er stor. Da kan brukeren vurdere om det passer å laste ned filen nå, for eksempel med mobildata, dårlig nettforbindelse eller lite lagringsplass.
+
+Skal filen lastes ned i stedet for å åpnes i nettleseren, setter du `download` med et filnavn som viser filtypen, for eksempel `download="årsrapport.docx"`. De fleste nettlesere viser likevel PDF-filer i nettleseren, uansett om `download` er satt. Det avhenger også av brukerens innstillinger.
+
+Les mer i [mønsteret for merking av lenker](/docs/patterns-merking-av-lenker--docs#lenke-til-filer).
 
 ### Besøkte lenker
 
@@ -111,8 +121,11 @@ Følg disse retningslinjene for å lage gode og selvforklarende lenker:
 - Skriv korte lenketekster. Ikke prøv å gjenskape informasjon på siden du lenker til, bare si hva innholdet dreier seg om.
 - Start lenketeksten med den mest relevante informasjonen. Det gjør det lettere for brukerne å skanne teksten og finne det de leter etter.
 - Pass på at du ikke har flere lenker med lik lenketekst på samme side, med mindre de lenker til samme sted.
+- Unngå ordet “lenke” i lenketeksten. Skjermlesere sier allerede at det er en lenke, så de ville sagt det to ganger.
 
-Vi bruker aldri lenketekster som “Klikk her”, “Se her” og “Les mer”. Det er fordi brukerne ofte skanner teksten og leter etter veier videre. Når brukerne kan lese et meningsbærende innhold i lenketeksten, finner de raskt det innholdet de leter etter.
+Vi bruker aldri “Gå til”, “Klikk her” eller “Se her” i lenketeksten. Det er fordi brukerne ofte skanner teksten og leter etter veier videre. Når brukerne kan lese et meningsbærende innhold i lenketeksten, finner de raskt det innholdet de leter etter.
+
+“Les mer” kan stå i en lenketekst når resten av teksten sier hva brukeren kan lese mer om, for eksempel “Les mer om klage på eksamen”. Bruk det aldri alene som lenketekst.
 
 ## Tilgjengelighet
 
