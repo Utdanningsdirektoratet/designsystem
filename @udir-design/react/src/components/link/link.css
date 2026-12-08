@@ -4,6 +4,9 @@
   --dsc-link-color--hover: var(--ds-color-text-subtle);
   --dsc-link-color: var(--ds-color-text-default);
 
+  /* Digdir gives visited links the unvisited color since v1.12.0. Use the theme's visited color */
+  --dsc-link-color--visited: var(--ds-link-color-visited);
+
   /* Focus style: use sharp corners on the outline, and remove text underline */
   --dsc-link-border-radius: 0;
   &:focus-visible {

@@ -1,5 +1,7 @@
 import { EnvelopeClosedIcon, FilePdfFillIcon } from '@udir-design/icons';
 import preview from '.storybook/preview';
+import { css } from '.storybook/utils/css';
+import { Label } from 'src/components/typography/label';
 import { Paragraph } from 'src/components/typography/paragraph';
 import { Link } from './Link';
 
@@ -83,4 +85,40 @@ export const Focused = meta.story({
       focusVisible: true,
     },
   },
+});
+
+export const PseudoStates = meta.story({
+  args: Preview.input.args,
+  parameters: {
+    pseudo: {
+      hover: ['.hover'],
+      active: ['.active'],
+      focusVisible: ['.focusVisible'],
+      visited: ['.visited'],
+    },
+    css: css`
+      .link-example-main {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        gap: var(--ds-size-4);
+        align-items: center;
+      }
+    `,
+  },
+  render: (args) => (
+    <div className="link-example-main">
+      <Label data-size="sm">Default</Label>
+      <Link {...args} />
+      <Label data-size="sm">Hover</Label>
+      <Link {...args} className="hover" />
+      <Label data-size="sm">Pressed</Label>
+      <Link {...args} className="hover active" />
+      <Label data-size="sm">Focused</Label>
+      <Link {...args} className="focusVisible" />
+      <Label data-size="sm">Visited</Label>
+      <Link {...args} className="visited" />
+      <Label data-size="sm">Visited and hover</Label>
+      <Link {...args} className="visited hover" />
+    </div>
+  ),
 });
