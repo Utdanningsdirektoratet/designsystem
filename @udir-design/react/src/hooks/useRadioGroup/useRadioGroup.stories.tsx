@@ -13,11 +13,7 @@ import { ValidationMessage } from 'src/components/typography/validationMessage/V
 import { useRadioGroup as fakeUseRadioGroup } from './docs/FakeUseRadioGroup';
 import { type UseRadioGroupProps, useRadioGroup } from './useRadioGroup';
 
-const meta = preview.meta<
-  UseRadioGroupProps,
-  DecoratorType,
-  Partial<UseRadioGroupProps>
->({
+const meta = preview.meta<UseRadioGroupProps, DecoratorType>({
   title: 'Hooks/useRadioGroup',
   component: fakeUseRadioGroup,
   tags: ['digdir'],

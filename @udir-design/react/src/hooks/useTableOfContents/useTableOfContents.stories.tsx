@@ -12,11 +12,7 @@ import {
   type useTableOfContentsProps,
 } from './useTableOfContents';
 
-const meta = preview.meta<
-  useTableOfContentsProps,
-  DecoratorType,
-  useTableOfContentsProps
->({
+const meta = preview.meta<useTableOfContentsProps, DecoratorType>({
   title: 'Hooks/useTableOfContents',
   tags: ['udir'],
   parameters: {

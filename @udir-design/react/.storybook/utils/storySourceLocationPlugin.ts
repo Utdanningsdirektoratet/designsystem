@@ -1,4 +1,4 @@
-import { loadCsf } from 'storybook/internal/csf-tools';
+import { generateUid, loadCsf } from 'storybook/internal/csf-tools';
 import type { Plugin } from 'vite';
 
 /**
@@ -15,17 +15,14 @@ export function addStorySourceLocations(
     fileName,
     makeTitle: (title) => title || 'Story',
   }).parse();
-  // These AST fields are internal to Storybook; cover them with runtime tests
-  // so upgrades cannot silently invalidate the generated annotations.
-  const scope = Object.values(csf._storyPaths)[0]?.scope;
-  if (!scope) return code;
   // Collision-free local name for the `isStory` import added at the end of the file.
-  const isStory = scope.generateUidIdentifier('udirIsStory').name;
+  const isStory = generateUid(csf.editor.scopes, 'udirIsStory');
+  // These CsfFile fields are internal to Storybook; cover them with runtime tests
+  // so upgrades cannot silently invalidate the generated annotations.
   // For each story: the expression for its annotations object (factory stories
   // keep it on `.input`) paired with its line range from the original source.
   const entries = Object.keys(csf._storyExports).flatMap((exportName) => {
-    const node = csf._storyPaths[exportName]?.node;
-    const location = node?.loc;
+    const location = csf._loc(csf._storyStatements[exportName])?.loc;
     if (!location) return [];
     return [
       `[${isStory}(${exportName}) ? ${exportName}.input : ${exportName}, ${JSON.stringify({ startLine: location.start.line, endLine: location.end.line })}]`,
@@ -34,7 +31,7 @@ export function addStorySourceLocations(
   if (!entries.length) return code;
   // The factory parser does not classify alias exports as stories. Collect all
   // local named exports (not just stories) to detect shared references.
-  const exports = csf._ast.program.body.flatMap((statement) => {
+  const exports = csf.program.body.flatMap((statement) => {
     if (statement.type !== 'ExportNamedDeclaration' || statement.source)
       return [];
     if (statement.declaration?.type === 'VariableDeclaration') {
@@ -46,7 +43,7 @@ export function addStorySourceLocations(
       return statement.declaration.id ? [statement.declaration.id.name] : [];
     }
     return statement.specifiers.flatMap((specifier) =>
-      specifier.type === 'ExportSpecifier' &&
+      specifier.local.type === 'Identifier' &&
       statement.exportKind !== 'type' &&
       specifier.exportKind !== 'type'
         ? [specifier.local.name]

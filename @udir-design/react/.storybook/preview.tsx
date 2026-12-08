@@ -46,22 +46,6 @@ export default definePreview({
   argTypesEnhancers: [argTypesEnhancer],
 
   parameters: {
-    options: {
-      storySort: {
-        order: [
-          'Introduksjon',
-          'design-tokens',
-          ['Oversikt', '*'],
-          'iconsandsymbols',
-          ['Retningslinjer', 'Ikoner'],
-          'demo',
-          'patterns',
-          ['Introduksjon'],
-          'components',
-        ],
-      },
-    },
-
     htmlLang: 'nb',
     docs: docsParameters,
 

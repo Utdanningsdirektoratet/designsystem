@@ -6,7 +6,11 @@ import {
   StorybookIcon,
 } from '@storybook/icons';
 import React from 'react';
-import { ActionList, Button, WithTooltip } from 'storybook/internal/components';
+import {
+  ActionList,
+  Button,
+  PopoverProvider,
+} from 'storybook/internal/components';
 import type { PreviewAddon } from 'storybook/internal/csf';
 import type { API_LeafEntry } from 'storybook/internal/types';
 import {
@@ -77,9 +81,7 @@ function SourceCodeTool() {
       )
     : [];
 
-  const hasLinks = sourceLinks.length > 0;
-
-  const overlay = hasLinks ? (
+  const overlay = (
     <ActionList>
       {sourceLinks.map((link) => (
         <ActionList.Item key={link.href}>
@@ -95,26 +97,24 @@ function SourceCodeTool() {
         </ActionList.Item>
       ))}
     </ActionList>
-  ) : (
-    'Unable to resolve source code for this page'
   );
 
   return (
-    <WithTooltip
-      trigger="click"
-      closeOnOutsideClick
+    <PopoverProvider
+      ariaLabel="Source code links"
       placement="bottom-start"
-      tooltip={overlay}
+      padding={0}
+      popover={overlay}
     >
       <Button
         title="See source code"
         key={TOOL_ID}
-        disabled={!hasLinks}
+        disabled={sourceLinks.length === 0}
         ariaLabel={false}
       >
         <GithubIcon /> <span>See source code</span>
       </Button>
-    </WithTooltip>
+    </PopoverProvider>
   );
 }
 

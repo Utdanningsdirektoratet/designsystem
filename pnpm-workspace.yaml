@@ -53,16 +53,17 @@ catalog:
   "@navikt/aksel-icons": 8.21.0
   "@pagefind/component-ui": ^1.6.0
   "@radix-ui/react-slot": ^1.5.1
-  "@storybook/addon-a11y": ^10.6.10
-  "@storybook/addon-docs": ^10.6.10
-  "@storybook/addon-vitest": ^10.6.10
+  "@storybook/addon-a11y": ^11.0.2
+  "@storybook/addon-docs": ^11.0.2
+  "@storybook/addon-vitest": ^11.0.2
   "@storybook/icons": ^2.2.0
-  "@storybook/react-vite": ^10.6.10
+  "@storybook/react-vite": ^11.0.2
   "@svgr/cli": 8.1.0
   "@svgr/core": ^8.1.0
   "@tanstack/react-virtual": ^3.14.32
   "@testing-library/react": ^16.3.3
   "@tokens-studio/sd-transforms": ^2.0.3
+  "@types/babel__core": ^7.20.5
   "@types/diffable-html": ^5.0.2
   "@types/mdast": ^4.0.4
   "@types/node": ^26.6.11
@@ -86,7 +87,7 @@ catalog:
   clsx: ^2.1.1
   cssnano: ^9.9.0
   diffable-html: ^6.0.1
-  eslint-plugin-storybook: ^10.6.10
+  eslint-plugin-storybook: ^11.0.2
   fuse.js: ^7.5.0
   github-slugger: ^2.0.0
   hast-util-from-html: ^2.1.0
@@ -122,8 +123,8 @@ catalog:
   sass: ^1.108.2
   sharp: ^0.35.6
   shx: ^0.4.0
-  storybook: ^10.6.10
-  storybook-addon-pseudo-states: ^10.6.10
+  storybook: ^11.0.2
+  storybook-addon-pseudo-states: ^11.0.2
   style-dictionary: ^5.8.0
   svgo: ^4.1.0
   tsdown: ^0.23.8
@@ -161,6 +162,7 @@ catalog:
   "@types/proper-lockfile": ^4.1.4
   proper-lockfile: ^4.1.2
   "@azure/msal-browser": ^5.31.0
+  "@testing-library/dom": ^10.4.2
 
 catalogMode: strict
 

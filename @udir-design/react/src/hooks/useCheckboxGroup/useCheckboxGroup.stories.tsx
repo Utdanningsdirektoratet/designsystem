@@ -16,11 +16,7 @@ import {
   useCheckboxGroup,
 } from './useCheckboxGroup';
 
-const meta = preview.meta<
-  UseCheckboxGroupProps,
-  DecoratorType,
-  Partial<UseCheckboxGroupProps>
->({
+const meta = preview.meta<UseCheckboxGroupProps, DecoratorType>({
   title: 'Hooks/useCheckboxGroup',
   component: fakeUseCheckboxGroup,
   tags: ['digdir'],

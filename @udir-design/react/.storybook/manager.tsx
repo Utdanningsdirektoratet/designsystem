@@ -9,22 +9,24 @@ import customTheme from './docs/customTheme';
 import { getRootCategory, getTierBadge } from './utils/sidebarLabels';
 import { isSidebarEntryVisible } from './utils/sidebarVisibility';
 
+addons.register('udir-sidebar-filter', (api) => {
+  void api.setFilter('udir-production-docs-only', (entry) =>
+    isSidebarEntryVisible(entry, process.env.NODE_ENV === 'production'),
+  );
+});
+
 addons.setConfig({
   theme: customTheme,
   sidebar: {
-    filters: {
-      'udir-production-docs-only': (entry) =>
-        isSidebarEntryVisible(entry, process.env.NODE_ENV === 'production'),
-    },
     renderLabel(item) {
       if (item.type === 'root') {
         const category = getRootCategory(item.id);
         if (category) {
           return (
-            <>
+            <span className="uds-sb-label">
               <SidebarIcon name={category.icon} />
-              {category.label}
-            </>
+              <span className="uds-sb-label-text">{category.label}</span>
+            </span>
           );
         }
       }
@@ -95,8 +97,8 @@ function RenderWithTagBadge({
   const badge = getTierBadge(item.tags);
   if (badge && item.type !== 'story') {
     return (
-      <>
-        <span>{children ?? item.name}</span>
+      <span className="uds-sb-label">
+        <span className="uds-sb-label-text">{children ?? item.name}</span>
         <span
           className="ds-tag storybook-tag-badge"
           data-size="custom"
@@ -105,7 +107,7 @@ function RenderWithTagBadge({
         >
           {badge.text}
         </span>
-      </>
+      </span>
     );
   } else {
     return children ?? item.name;

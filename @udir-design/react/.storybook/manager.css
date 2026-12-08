@@ -7,12 +7,43 @@
 @import '@udir-design/icons/css/token.css';
 @import '@udir-design/icons/css/wrench.css';
 
+/*
+ * Storybook puts the label in a block that truncates its text, so the icon and the badge need a
+ * flex row of their own.
+ */
+.uds-sb-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.uds-sb-label-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .storybook-tag-badge {
   --ds-size-mode-font-size: 0.85;
   margin-left: auto;
-  margin-right: 34px;
+  margin-right: 6px;
   min-height: 18px;
   flex-shrink: 0;
+}
+
+/*
+ * `storybook dev` adds a context menu to each item, which it shows on hover and focus next to the
+ * label and which would push the badge to the left. Leave room for it to the right of the badge,
+ * and lay it over that room instead. Static builds have no context menu.
+ */
+.sidebar-item:has([data-testid='context-menu']) .storybook-tag-badge {
+  margin-right: 34px;
+}
+
+.sidebar-item:has(.storybook-tag-badge)
+  span:has(> [data-testid='context-menu']) {
+  position: absolute;
+  right: 2px;
 }
 
 .sidebar-subheading-icon {

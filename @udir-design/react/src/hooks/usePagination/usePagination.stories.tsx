@@ -4,11 +4,7 @@ import type { DecoratorType } from '.storybook/types';
 import { Pagination } from 'src/components/pagination';
 import { type UsePaginationProps, usePagination } from './usePagination';
 
-const meta = preview.meta<
-  UsePaginationProps,
-  DecoratorType,
-  Partial<UsePaginationProps>
->({
+const meta = preview.meta<UsePaginationProps, DecoratorType>({
   title: 'Hooks/usePagination',
   tags: ['digdir'],
   parameters: {

@@ -1,4 +1,6 @@
 import { execSync } from 'node:child_process';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineMain } from '@storybook/react-vite/node';
 import remarkGfm from 'remark-gfm';
 import type { Plugin, UserConfig } from 'vite';
@@ -6,27 +8,30 @@ import { servePagefindIndexPlugin } from './search/servePagefindIndex.js';
 import { createTierIndexers } from './utils/createTierIndexers.js';
 import { storySourceLocationPlugin } from './utils/storySourceLocationPlugin.js';
 
-/** Keep in sync with the React.HTMLAttributes augmentation in src/html.ts */
-const GLOBAL_HTML_ATTRIBUTES = new Set([
-  'popover',
-  'popovertarget',
-  'focusgroup',
-  'focusgroupstart',
-]);
-
-const isFromDependency = (fileName: string) =>
-  fileName.includes('node_modules');
-const isFromAllowedDependency = (fileName: string) =>
-  ['@digdir', '@udir-design'].some((org) => fileName.includes(org));
-
 export default defineMain({
   stories: ['../src/**/*.@(mdx|stories.@(js|jsx|ts|tsx))'],
-  addons: [
-    '@storybook/addon-a11y',
-    'storybook-addon-pseudo-states',
-    '@storybook/addon-vitest',
+  storySorts: [
     {
-      name: '@storybook/addon-docs',
+      order: [
+        'Introduksjon',
+        'design-tokens',
+        ['Oversikt', '*'],
+        'iconsandsymbols',
+        ['Retningslinjer', 'Ikoner'],
+        'demo',
+        'patterns',
+        ['Introduksjon'],
+        'components',
+      ],
+    },
+  ],
+
+  addons: [
+    getAbsolutePath('@storybook/addon-a11y'),
+    getAbsolutePath('storybook-addon-pseudo-states'),
+    getAbsolutePath('@storybook/addon-vitest'),
+    {
+      name: getAbsolutePath('@storybook/addon-docs'),
       options: {
         mdxPluginOptions: {
           mdxCompileOptions: {
@@ -38,7 +43,7 @@ export default defineMain({
   ],
 
   framework: {
-    name: '@storybook/react-vite',
+    name: getAbsolutePath('@storybook/react-vite'),
     options: {
       builder: {
         viteConfigPath: 'vite.config.ts',
@@ -116,48 +121,8 @@ export default defineMain({
     // Configure stories with the 'snapshot' tag to only be visible in development.
     // In production, they will be picked up by snapshot tests etc but not be visible.
     snapshot: {
-      excludeFromDocsStories: false,
-      excludeFromSidebar: process.env.NODE_ENV !== 'development',
-    },
-  },
-
-  typescript: {
-    reactDocgen: 'react-docgen-typescript',
-    reactDocgenTypescriptOptions: {
-      include: ['src/**/*.{ts,tsx}'],
-      setDisplayName: false,
-      propFilter: (prop) => {
-        // Remove global HTML attributes that end up on every component, since they
-        // are not part of any component's own API. They come from two augmentations
-        // of React.HTMLAttributes: @digdir/designsystemet-react declares popovertarget
-        // in suggestion-input.tsx, and src/html.ts declares the rest. Both are always
-        // loaded. Document these in prose instead, see Dropdown.mdx and utilities/focusgroup.mdx.
-        if (GLOBAL_HTML_ATTRIBUTES.has(prop.name)) {
-          return false;
-        }
-
-        // Filter out third-party props from node_modules except @digdir packages.
-        // Unlike the default logic, this checks all declaration locations and allows
-        // props if they have been defined locally or in @digdir/* packages, even if
-        // they are also defined in a non-allow location (other packages)
-        const filesToCheck = [
-          prop.parent?.fileName ?? [],
-          prop.declarations?.map((x) => x.fileName) ?? [],
-        ].flat();
-        const isPropFromAllowedLocation = filesToCheck.some(
-          (fileName) =>
-            isFromAllowedDependency(fileName) || !isFromDependency(fileName),
-        );
-        return isPropFromAllowedLocation;
-      },
-      tsconfigPath: 'tsconfig.docgen.json',
-      // Required for unions like Size, Color etc from @digdir to generate options in Storybook controls
-      shouldExtractLiteralValuesFromEnum: true,
-      // Removes "undefined" as an option in Storybook controls for optional properties
-      shouldRemoveUndefinedFromOptional: true,
-      // Keep JSDoc tags in the description. Storybook only finds `@deprecated` there, and
-      // otherwise leaves deprecated props unmarked in the props table.
-      shouldIncludePropTagMap: false,
+      hideFromAutodocs: false,
+      hideFromSidebar: process.env.NODE_ENV !== 'development',
     },
   },
 });
@@ -176,4 +141,12 @@ function fixStorybookMockerEntryPlugin(): Plugin {
       return html.replace(`"${entryPath}"`, `".${entryPath}"`);
     },
   };
+}
+
+/**
+ * This function is used to resolve the absolute path of a package.
+ * It is needed in projects that are set up within a monorepo.
+ */
+function getAbsolutePath(value: string): string {
+  return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)));
 }

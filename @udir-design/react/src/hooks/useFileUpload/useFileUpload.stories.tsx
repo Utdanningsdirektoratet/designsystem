@@ -14,11 +14,7 @@ import { focusFormField } from 'src/utilities/form/focus';
 import type { UseFileUploadProps } from './useFileUpload';
 import { useFileUpload } from './useFileUpload';
 
-const meta = preview.meta<
-  UseFileUploadProps,
-  DecoratorType,
-  Partial<UseFileUploadProps>
->({
+const meta = preview.meta<UseFileUploadProps, DecoratorType>({
   title: 'Hooks/useFileUpload',
   tags: ['udir'],
   parameters: {

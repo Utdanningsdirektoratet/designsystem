@@ -5,11 +5,7 @@ import { FormNavigation } from 'src/components/formNavigation';
 import type { UseFormNavigationProps } from './useFormNavigation';
 import { useFormNavigation } from './useFormNavigation';
 
-const meta = preview.meta<
-  UseFormNavigationProps,
-  DecoratorType,
-  Partial<UseFormNavigationProps>
->({
+const meta = preview.meta<UseFormNavigationProps, DecoratorType>({
   title: 'Hooks/useFormNavigation',
   tags: ['udir'],
   parameters: {
