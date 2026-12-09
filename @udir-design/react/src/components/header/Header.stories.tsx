@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { BriefcaseIcon, LanguageIcon, LeaveIcon } from '@udir-design/icons';
 import { withResponsiveDataSize } from '.storybook/decorators/withResponsiveDataSize';
@@ -8,11 +8,13 @@ import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Avatar } from 'src/components/avatar';
 import { Badge } from 'src/components/badge';
 import { Button } from 'src/components/button';
+import { DemoBanner } from 'src/components/demoBanner';
 import { Divider } from 'src/components/divider';
 import { Dropdown } from 'src/components/dropdown';
 import { Link } from 'src/components/link';
 import { List } from 'src/components/list';
 import { Search } from 'src/components/search';
+import { Table } from 'src/components/table';
 import { Tag } from 'src/components/tag';
 import { Heading } from 'src/components/typography/heading';
 import { Paragraph } from 'src/components/typography/paragraph';
@@ -1100,6 +1102,53 @@ export const AutoHideSticky_Test = meta.story({
     const canvas = within(canvasElement);
     const menuButton = canvas.getByRole('button');
     const menu = canvas.getByTestId('header-menu');
+    const header = canvasElement.querySelector('header');
+    const nextFrame = () =>
+      new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    const pause = () => new Promise((resolve) => setTimeout(resolve, 500));
+    const scrollPerFrame = async (frames: number, pxPerFrame: number) => {
+      for (let i = 0; i < frames; i++) {
+        window.scrollBy({ top: pxPerFrame, behavior: 'instant' });
+        await nextFrame();
+      }
+    };
+    const expectDirection = (dir: 'up' | 'down') =>
+      waitFor(() =>
+        expect(header).toHaveAttribute('data-scroll-direction', dir),
+      );
+
+    await step('Hides when scrolling down slowly', async () => {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      await scrollPerFrame(100, 5);
+      await expect(window.scrollY).toBe(500);
+      await expectDirection('down');
+    });
+
+    await step('Stays hidden when scrolling up slowly', async () => {
+      await scrollPerFrame(40, -3);
+      await pause();
+      await expectDirection('down');
+    });
+
+    await step('Reveals when scrolling up fast', async () => {
+      await scrollPerFrame(4, -30);
+      await expectDirection('up');
+    });
+
+    await step('Hides when jumping down after a pause', async () => {
+      await pause();
+      await scrollPerFrame(1, 40);
+      await expectDirection('down');
+    });
+
+    await step('Reveals when jumping up after a pause', async () => {
+      await pause();
+      await scrollPerFrame(1, -100);
+      await expect(window.scrollY).toBe(200);
+      await expectDirection('up');
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
 
     await step('Tabing through menu works as expected', async () => {
       await expect(menu).not.toBeVisible();
@@ -1126,6 +1175,140 @@ export const AutoHideSticky_Test = meta.story({
       await expect(menu).toBeVisible();
     });
   },
+});
+
+const stickyContentRows = Array.from({ length: 40 }, (_, i) => ({
+  week: i + 1,
+  submitted: 120 + ((i * 37) % 90),
+  approved: 80 + ((i * 53) % 70),
+}));
+
+/** Shows whether `Header` is hidden, and the upward scroll speed over the last 100 ms. */
+function ScrollStatus() {
+  const [status, setStatus] = useState({ hidden: false, upSpeed: 0 });
+
+  useEffect(() => {
+    let samples: { t: number; y: number }[] = [];
+    let frame = 0;
+    const update = () => {
+      const now = performance.now();
+      samples = [...samples, { t: now, y: window.scrollY }].filter(
+        (s) => now - s.t <= 100,
+      );
+      const oldest = samples[0];
+      const upSpeed =
+        (oldest.y - window.scrollY) / Math.max(16, now - oldest.t);
+      const hidden =
+        document
+          .querySelector('.uds-header')
+          ?.getAttribute('data-scroll-direction') === 'down';
+      setStatus({ hidden, upSpeed: Math.max(0, upSpeed) });
+      frame = requestAnimationFrame(update);
+    };
+    frame = requestAnimationFrame(update);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  return (
+    <Tag
+      className="header-sticky-content-status"
+      data-color="neutral"
+      aria-hidden
+    >
+      {status.hidden ? 'Header skjult' : 'Header vises'} · opp{' '}
+      {status.upSpeed.toFixed(2)} px/ms
+    </Tag>
+  );
+}
+
+const stickyContentParameters = {
+  customStyles: {
+    overflow: 'visible',
+  },
+  css: css`
+    .header-sticky-content-main {
+      padding: var(--ds-size-10) var(--ds-size-6);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .header-sticky-content-main thead > tr > :is(th, td) {
+      top: var(--uds-header-offset);
+      transition: top var(--uds-header-transition);
+    }
+    .header-sticky-content-status {
+      position: fixed;
+      inset-block-end: var(--ds-size-4);
+      inset-inline-end: var(--ds-size-4);
+      z-index: 10;
+      font-variant-numeric: tabular-nums;
+    }
+  `,
+};
+
+function StickyContentMain() {
+  return (
+    <main className="header-sticky-content-main">
+      <Prose>
+        <Heading level={1} data-size="lg">
+          Innsendte søknader per uke
+        </Heading>
+        <Paragraph>
+          Tabellen viser hvor mange søknader om godkjenning av utenlandsk
+          utdanning som ble sendt inn og godkjent hver uke i 2026. Tallene
+          oppdateres hver natt. Søknader som fortsatt er til behandling, er ikke
+          med i kolonnen for godkjente.
+        </Paragraph>
+      </Prose>
+      <Table stickyHeader zebra>
+        <Table.Head>
+          <Table.Row>
+            <Table.HeaderCell>Uke</Table.HeaderCell>
+            <Table.HeaderCell>Innsendt</Table.HeaderCell>
+            <Table.HeaderCell>Godkjent</Table.HeaderCell>
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          {stickyContentRows.map((row) => (
+            <Table.Row key={row.week}>
+              <Table.Cell>Uke {row.week}</Table.Cell>
+              <Table.Cell>{row.submitted}</Table.Cell>
+              <Table.Cell>{row.approved}</Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    </main>
+  );
+}
+
+/**
+ * Shows how `Header` behaves on a page with its own sticky content. It hides after a short scroll
+ * down, and only comes back on a fast scroll up, so scrolling up slowly to re-read doesn't cover
+ * the table header. The table header uses `--uds-header-offset` to lie just below `Header`.
+ */
+export const AutoHideStickyWithStickyContent = meta.story({
+  parameters: stickyContentParameters,
+  render: (args) => (
+    <>
+      <Header {...args} />
+      <StickyContentMain />
+      <ScrollStatus />
+    </>
+  ),
+});
+
+/** `AutoHideStickyWithStickyContent` inside `DemoBanner`. */
+export const AutoHideStickyWithStickyContentAndDemoBanner = meta.story({
+  parameters: stickyContentParameters,
+  render: (args) => (
+    <DemoBanner>
+      <Header {...args} />
+      <div>
+        <StickyContentMain />
+        <ScrollStatus />
+      </div>
+    </DemoBanner>
+  ),
 });
 
 const linksUdirNo = [
