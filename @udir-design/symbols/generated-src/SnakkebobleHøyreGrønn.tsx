@@ -34,7 +34,7 @@ const SvgSnakkebobleHyreGrnn = forwardRef(
         ref={ref}
         {...props}
       >
-        <g clipPath="url(#SnakkebobleH\xF8yreGr\xF8nn_svg__a)">
+        <g clipPath="url(#SnakkebobleHøyreGrønn_svg__a)">
           <path
             fill="#76C69D"
             stroke="#303030"
@@ -43,7 +43,7 @@ const SvgSnakkebobleHyreGrnn = forwardRef(
           />
         </g>
         <defs>
-          <clipPath id="SnakkebobleH\xF8yreGr\xF8nn_svg__a">
+          <clipPath id="SnakkebobleHøyreGrønn_svg__a">
             <path fill="#fff" d="M0 0h42v32.81H0z" />
           </clipPath>
         </defs>

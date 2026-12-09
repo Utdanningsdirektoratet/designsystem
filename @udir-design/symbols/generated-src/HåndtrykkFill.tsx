@@ -34,7 +34,7 @@ const SvgHndtrykkFill = forwardRef(
         ref={ref}
         {...props}
       >
-        <g clipPath="url(#H\xE5ndtrykkFill_svg__a)">
+        <g clipPath="url(#HåndtrykkFill_svg__a)">
           <path
             fill="#76C69D"
             stroke="#303030"
@@ -75,7 +75,7 @@ const SvgHndtrykkFill = forwardRef(
           />
         </g>
         <defs>
-          <clipPath id="H\xE5ndtrykkFill_svg__a">
+          <clipPath id="HåndtrykkFill_svg__a">
             <path fill="#fff" d="M0 0h41.999v25.761H0z" />
           </clipPath>
         </defs>

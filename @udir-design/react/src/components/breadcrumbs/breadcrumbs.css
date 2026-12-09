@@ -21,9 +21,7 @@
 
 .ds-breadcrumbs {
   .ds-link {
-    &:visited {
-      color: var(--dsc-link-color);
-    }
+    --dsc-link-color--visited: var(--dsc-link-color);
   }
 
   /* Override display to match header "sm" breakpoint */

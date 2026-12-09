@@ -56,6 +56,47 @@ exports[`Preview 1`] = `
 </a>
 `;
 
+exports[`Pseudo States 1`] = `
+<div>
+  <label data-size="sm">
+    Default
+  </label>
+  <a href="https://udir.no/">
+    Gå til udir.no
+  </a>
+  <label data-size="sm">
+    Hover
+  </label>
+  <a href="https://udir.no/">
+    Gå til udir.no
+  </a>
+  <label data-size="sm">
+    Pressed
+  </label>
+  <a href="https://udir.no/">
+    Gå til udir.no
+  </a>
+  <label data-size="sm">
+    Focused
+  </label>
+  <a href="https://udir.no/">
+    Gå til udir.no
+  </a>
+  <label data-size="sm">
+    Visited
+  </label>
+  <a href="https://udir.no/">
+    Gå til udir.no
+  </a>
+  <label data-size="sm">
+    Visited and hover
+  </label>
+  <a href="https://udir.no/">
+    Gå til udir.no
+  </a>
+</div>
+`;
+
 exports[`With Icon 1`] = `
 <a href="mailto:post@udir.no">
   <svg

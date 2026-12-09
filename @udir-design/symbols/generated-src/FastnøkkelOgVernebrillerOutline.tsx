@@ -37,7 +37,7 @@ const SvgFastnkkelOgVernebrillerOutline = forwardRef(
         <g
           stroke="#303030"
           strokeMiterlimit={10}
-          clipPath="url(#Fastn\xF8kkelOgVernebrillerOutline_svg__a)"
+          clipPath="url(#FastnøkkelOgVernebrillerOutline_svg__a)"
         >
           <path
             strokeWidth={0.4}
@@ -53,7 +53,7 @@ const SvgFastnkkelOgVernebrillerOutline = forwardRef(
           />
         </g>
         <defs>
-          <clipPath id="Fastn\xF8kkelOgVernebrillerOutline_svg__a">
+          <clipPath id="FastnøkkelOgVernebrillerOutline_svg__a">
             <path fill="#fff" d="M0 0h42v30.77H0z" />
           </clipPath>
         </defs>

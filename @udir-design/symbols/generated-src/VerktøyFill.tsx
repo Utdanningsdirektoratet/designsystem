@@ -37,7 +37,7 @@ const SvgVerktyFill = forwardRef(
         <g
           stroke="#303030"
           strokeWidth={0.4}
-          clipPath="url(#Verkt\xF8yFill_svg__a)"
+          clipPath="url(#VerktøyFill_svg__a)"
         >
           <path
             fill="#BED5E8"
@@ -53,7 +53,7 @@ const SvgVerktyFill = forwardRef(
           />
         </g>
         <defs>
-          <clipPath id="Verkt\xF8yFill_svg__a">
+          <clipPath id="VerktøyFill_svg__a">
             <path fill="#fff" d="M0 0h41.975v42H0z" />
           </clipPath>
         </defs>

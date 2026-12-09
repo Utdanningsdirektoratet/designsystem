@@ -200,7 +200,7 @@ Resultatet er at knappen alltid finnes tilgjengelig for brukeren – bare på ul
 
 ### Header skjules og vises automatisk
 
-`Header` er `sticky` og skjules automatisk ved scrolling. Det vil si at når brukeren scroller nedover på siden, vil `Header` skjule seg for å gi mer plass til innholdet. Når brukeren starter å scrolle opp igjen, vil den vises igjen. Slik har brukerne alltid tilgang til viktig funksjonalitet, uavhengig av hvor langt ned på siden de har scrollet.
+`Header` er `sticky` og skjules automatisk ved scrolling. Det vil si at når brukeren scroller nedover på siden, vil `Header` skjule seg for å gi mer plass til innholdet. Når brukeren scroller raskt opp igjen, vil den vises igjen. Scroller brukeren sakte oppover, for eksempel for å lese noe på nytt, forblir den skjult, slik at den ikke dekker innhold som er sticky øverst på siden. Nær toppen av siden vises den alltid. Slik har brukerne alltid tilgang til viktig funksjonalitet, uavhengig av hvor langt ned på siden de har scrollet.
 
 For at lenking innad i en side skal fungere optimalt, for eksempel fra `TableOfContents` eller `ErrorSummary`, må du sette en scroll offset som tar høyde for at `Header` kan ligge øverst på skjermen. Dette gjør du med `scroll-padding-top` i global CSS, som beskrevet i [kom i gang som utvikler](/docs/introduksjon-kom-i-gang-som-utvikler--docs#scroll-offset).
 
@@ -209,6 +209,22 @@ Foreldreelementet får automatisk `overflow: visible`. Sørg for at dette ikke b
 <Canvas
   story={{ inline: false, height: '700px' }}
   of={HeaderStories.AutoHideSticky}
+/>
+
+#### Sticky innhold under Header
+
+Har tjenesten eget innhold som skal være sticky øverst på skjermen, kan det legge seg rett under `Header` og følge med når den skjules og vises. Dette kan for eksempel gjelde tabelloverskrifter i en lang tabell som bruker sidens scrollområde, som alternativ til [`stickyHeader` på `Table`](/docs/components-table--docs#sticky-header) som kun fester overskriften i tabellens eget scrollområde. Bruk `--uds-header-offset` som `top`. Variabelen er høyden på `Header` når den vises, og `0` når den er skjult eller ikke er sticky. Med `DemoBanner` er høyden på banneret med. Bruk `--uds-header-transition` for å få samme varighet og easing som `Header`:
+
+```css
+.min-sticky-tabell th {
+  top: var(--uds-header-offset);
+  transition: top var(--uds-header-transition);
+}
+```
+
+<Canvas
+  story={{ inline: false, height: '700px' }}
+  of={HeaderStories.AutoHideStickyWithStickyContent}
 />
 
 ### Udir.no

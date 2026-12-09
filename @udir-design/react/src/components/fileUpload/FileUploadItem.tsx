@@ -9,7 +9,12 @@ import {
   useRef,
   useState,
 } from 'react';
-import type { HTMLAttributes, MouseEvent, ReactNode } from 'react';
+import type {
+  HTMLAttributeAnchorTarget,
+  HTMLAttributes,
+  MouseEvent,
+  ReactNode,
+} from 'react';
 import { flushSync } from 'react-dom';
 import {
   FileCsvIcon,
@@ -32,7 +37,7 @@ import type { FileMeta } from './types';
 
 export interface FileUploadItemProps extends Omit<
   HTMLAttributes<HTMLLIElement>,
-  'data-color'
+  'data-color' | 'rel'
 > {
   'data-size'?: Size;
   /**
@@ -90,6 +95,15 @@ export interface FileUploadItemProps extends Omit<
    * `actions` instead.
    */
   href?: string;
+  /**
+   * Where to open `href`, as on `<a>`. Ignored without `href`.
+   */
+  target?: HTMLAttributeAnchorTarget;
+  /**
+   * Relationship to `href`, as on `<a>`, such as `noreferrer`. Ignored
+   * without `href`.
+   */
+  rel?: string;
 }
 
 export const FileUploadItem = forwardRef<HTMLLIElement, FileUploadItemProps>(
@@ -101,6 +115,8 @@ export const FileUploadItem = forwardRef<HTMLLIElement, FileUploadItemProps>(
       loading,
       loadingText,
       href,
+      target,
+      rel,
       readonly = false,
       className,
       'data-size': size,
@@ -274,7 +290,13 @@ export const FileUploadItem = forwardRef<HTMLLIElement, FileUploadItemProps>(
             <Icon file={file} showError={Boolean(error)} loading={loading} />
           </div>
           <div className="uds-file-upload__item-content">
-            <FileName file={file} href={href} invalid={Boolean(error)} />
+            <FileName
+              file={file}
+              href={href}
+              target={target}
+              rel={rel}
+              invalid={Boolean(error)}
+            />
             <div className="uds-file-upload__item-description">
               {/* Default loading text in css, hooked onto the empty element. */}
               {loading
@@ -388,10 +410,18 @@ export function Icon({
 interface FileNameProps {
   file: FileMeta;
   href?: string;
+  target?: HTMLAttributeAnchorTarget;
+  rel?: string;
   invalid?: boolean;
 }
 
-export const FileName = ({ file, href, invalid }: FileNameProps) => {
+export const FileName = ({
+  file,
+  href,
+  target,
+  rel,
+  invalid,
+}: FileNameProps) => {
   /* Announce that the file is invalid as part of file name, so a row with
      an error can be told apart while browsing the list without stepping
      through the rest of the row to reach the message. Text in css */
@@ -404,7 +434,13 @@ export const FileName = ({ file, href, invalid }: FileNameProps) => {
      their own, such as in "2024-rapport.pdf", stay where they are typed. */
   if (href) {
     return (
-      <Link className="uds-file-upload__item-name" href={href} dir="auto">
+      <Link
+        className="uds-file-upload__item-name"
+        href={href}
+        target={target}
+        rel={rel}
+        dir="auto"
+      >
         {file.name}
         {marker}
       </Link>

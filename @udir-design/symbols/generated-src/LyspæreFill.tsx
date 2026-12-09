@@ -37,7 +37,7 @@ const SvgLyspreFill = forwardRef(
         <g
           stroke="#303030"
           strokeWidth={0.4}
-          clipPath="url(#Lysp\xE6reFill_svg__a)"
+          clipPath="url(#LyspæreFill_svg__a)"
         >
           <path
             fill="#FBF3E8"
@@ -58,7 +58,7 @@ const SvgLyspreFill = forwardRef(
           />
         </g>
         <defs>
-          <clipPath id="Lysp\xE6reFill_svg__a">
+          <clipPath id="LyspæreFill_svg__a">
             <path fill="#fff" d="M0 0h33.892v42H0z" />
           </clipPath>
         </defs>
