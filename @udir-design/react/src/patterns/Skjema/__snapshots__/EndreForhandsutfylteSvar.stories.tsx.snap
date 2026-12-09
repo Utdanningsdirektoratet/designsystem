@@ -1,0 +1,585 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Tekst under feltet 1`] = `
+<form style="<removed>">
+  <h2 data-size="xs">
+    Kontakt og varsler
+  </h2>
+  <ds-field>
+    <label for="<generated>">
+      E-postadresse
+    </label>
+    <div
+      data-field="description"
+      id="<generated>"
+    >
+      Vi sender kvitteringer til denne adressen.
+    </div>
+    <div style="<removed>">
+      <input
+        autocomplete="email"
+        type="email"
+        value="ola.nordmann@example.com"
+        id="<generated>"
+        aria-describedby="<generated>"
+        style="<removed>"
+      >
+    </div>
+  </ds-field>
+  <ds-field>
+    <label for="<generated>">
+      By
+    </label>
+    <div style="<removed>">
+      <ds-suggestion
+        data-sr-added="La til"
+        data-sr-clear="Fjern tekst"
+        data-sr-empty="Ingen valgte"
+        data-sr-found="Naviger til venstre for å finne %d valgte"
+        data-sr-invalid="Ugyldig valg"
+        data-sr-items="Valgte"
+        data-sr-of="av"
+        data-sr-plural="%d forslag"
+        data-sr-remove="Trykk for å fjerne"
+        data-sr-removed="Fjernet"
+        data-sr-singular="%d forslag"
+        data-sr-toggle="Valg"
+        style="<removed>"
+      >
+        <data
+          value="Oslo"
+          aria-label="Oslo, Trykk for å fjerne"
+          hidden
+          role="option"
+          slot="items"
+          tabindex="-1"
+        >
+          Oslo
+        </data>
+        <input
+          placeholder
+          type="text"
+          id="<generated>"
+          aria-describedby="<generated>"
+          list="<generated>"
+          popovertarget="<generated>"
+        >
+        <button
+          type="reset"
+          aria-label="Fjern tekst"
+          aria-hidden="false"
+          tabindex="-1"
+        >
+        </button>
+        <u-datalist
+          data-nofilter
+          popover="manual"
+          role="listbox"
+          data-sr-of="av"
+          hidden
+          tabindex="-1"
+          aria-multiselectable="false"
+          id="<generated>"
+          data-sr-plural="%d forslag"
+          data-sr-singular="%d forslag"
+          data-is-floating="true"
+        >
+          <u-option
+            data-empty
+            hidden
+            label="Oslo"
+            value
+            role="option"
+            aria-disabled="false"
+            aria-selected="false"
+            id="<generated>"
+          >
+          </u-option>
+          <u-option
+            label="Bergen"
+            value="Bergen"
+            role="option"
+            aria-disabled="true"
+            aria-selected="false"
+            id="<generated>"
+            disabled
+          >
+            Bergen
+          </u-option>
+          <u-option
+            label="Bodø"
+            value="Bodø"
+            role="option"
+            aria-disabled="true"
+            aria-selected="false"
+            id="<generated>"
+            disabled
+          >
+            Bodø
+          </u-option>
+          <u-option
+            label="Oslo"
+            value="Oslo"
+            selected
+            role="option"
+            aria-disabled="false"
+            aria-selected="true"
+            id="<generated>"
+          >
+            Oslo
+          </u-option>
+          <u-option
+            label="Tromsø"
+            value="Tromsø"
+            role="option"
+            aria-disabled="true"
+            aria-selected="false"
+            id="<generated>"
+            disabled
+          >
+            Tromsø
+          </u-option>
+          <u-option
+            label="Trondheim"
+            value="Trondheim"
+            role="option"
+            aria-disabled="true"
+            aria-selected="false"
+            id="<generated>"
+            disabled
+          >
+            Trondheim
+          </u-option>
+        </u-datalist>
+      </ds-suggestion>
+      <div
+        data-field="description"
+        id="<generated>"
+      >
+        Endret fra: Bergen
+      </div>
+    </div>
+  </ds-field>
+  <ds-field>
+    <label for="<generated>">
+      Målform
+    </label>
+    <div style="<removed>">
+      <select
+        id="<generated>"
+        style="<removed>"
+      >
+        <option value="nb">
+          Bokmål
+        </option>
+        <option value="nn">
+          Nynorsk
+        </option>
+      </select>
+    </div>
+  </ds-field>
+  <fieldset aria-labelledby="<generated> <generated>">
+    <legend id="<generated>">
+      Hvordan vil du bli kontaktet?
+    </legend>
+    <p id="<generated>">
+      Vi kontakter deg bare om saker som gjelder eleven.
+    </p>
+    <ds-field data-clickdelegatefor="<generated>">
+      <input
+        type="radio"
+        value="epost"
+        checked
+        name="kontakt"
+        id="<generated>"
+      >
+      <label
+        data-weight="regular"
+        for="<generated>"
+      >
+        E-post
+      </label>
+    </ds-field>
+    <ds-field data-clickdelegatefor="<generated>">
+      <input
+        type="radio"
+        value="sms"
+        name="kontakt"
+        id="<generated>"
+      >
+      <label
+        data-weight="regular"
+        for="<generated>"
+      >
+        SMS
+      </label>
+    </ds-field>
+    <ds-field data-clickdelegatefor="<generated>">
+      <input
+        type="radio"
+        value="brev"
+        name="kontakt"
+        id="<generated>"
+      >
+      <label
+        data-weight="regular"
+        for="<generated>"
+      >
+        Brev
+      </label>
+    </ds-field>
+  </fieldset>
+  <fieldset aria-labelledby="<generated>">
+    <legend id="<generated>">
+      Hva vil du ha varsler om?
+    </legend>
+    <ds-field data-clickdelegatefor="<generated>">
+      <input
+        type="checkbox"
+        value="meldinger"
+        checked
+        id="<generated>"
+      >
+      <div style="<removed>">
+        <label for="<generated>">
+          Nye meldinger
+        </label>
+      </div>
+    </ds-field>
+    <ds-field data-clickdelegatefor="<generated>">
+      <input
+        type="checkbox"
+        value="frister"
+        checked
+        id="<generated>"
+      >
+      <div style="<removed>">
+        <label for="<generated>">
+          Frister som nærmer seg
+        </label>
+      </div>
+    </ds-field>
+    <ds-field data-clickdelegatefor="<generated>">
+      <input
+        type="checkbox"
+        value="nyhetsbrev"
+        id="<generated>"
+      >
+      <div style="<removed>">
+        <label for="<generated>">
+          Nyhetsbrev
+        </label>
+      </div>
+    </ds-field>
+  </fieldset>
+  <ds-field>
+    <label for="<generated>">
+      Annen informasjon til skolen
+    </label>
+    <div style="<removed>">
+      <textarea
+        id="<generated>"
+        style="<removed>"
+      >
+      </textarea>
+    </div>
+  </ds-field>
+  <div>
+    <button type="submit">
+      Lagre endringer
+    </button>
+  </div>
+</form>
+`;
+
+exports[`Vis endringer 1`] = `
+<form style="<removed>">
+  <h2 data-size="xs">
+    Kontakt og varsler
+  </h2>
+  <ds-field>
+    <label for="<generated>">
+      E-postadresse
+    </label>
+    <div
+      data-field="description"
+      id="<generated>"
+    >
+      Vi sender kvitteringer til denne adressen.
+    </div>
+    <div style="<removed>">
+      <input
+        autocomplete="email"
+        type="email"
+        value="ola.nordmann@example.com"
+        id="<generated>"
+        aria-describedby="<generated>"
+        style="<removed>"
+      >
+    </div>
+  </ds-field>
+  <ds-field>
+    <label for="<generated>">
+      By
+    </label>
+    <div style="<removed>">
+      <ds-suggestion
+        data-sr-added="La til"
+        data-sr-clear="Fjern tekst"
+        data-sr-empty="Ingen valgte"
+        data-sr-found="Naviger til venstre for å finne %d valgte"
+        data-sr-invalid="Ugyldig valg"
+        data-sr-items="Valgte"
+        data-sr-of="av"
+        data-sr-plural="%d forslag"
+        data-sr-remove="Trykk for å fjerne"
+        data-sr-removed="Fjernet"
+        data-sr-singular="%d forslag"
+        data-sr-toggle="Valg"
+        style="<removed>"
+      >
+        <data
+          value="Oslo"
+          aria-label="Oslo, Trykk for å fjerne"
+          hidden
+          role="option"
+          slot="items"
+          tabindex="-1"
+        >
+          Oslo
+        </data>
+        <input
+          placeholder
+          type="text"
+          id="<generated>"
+          aria-describedby="<generated>"
+          list="<generated>"
+          popovertarget="<generated>"
+        >
+        <button
+          type="reset"
+          aria-label="Fjern tekst"
+          aria-hidden="false"
+          tabindex="-1"
+        >
+        </button>
+        <u-datalist
+          data-nofilter
+          popover="manual"
+          role="listbox"
+          data-sr-of="av"
+          hidden
+          tabindex="-1"
+          aria-multiselectable="false"
+          id="<generated>"
+          data-sr-plural="%d forslag"
+          data-sr-singular="%d forslag"
+          data-is-floating="true"
+        >
+          <u-option
+            data-empty
+            hidden
+            label="Oslo"
+            value
+            role="option"
+            aria-disabled="false"
+            aria-selected="false"
+            id="<generated>"
+          >
+          </u-option>
+          <u-option
+            label="Bergen"
+            value="Bergen"
+            role="option"
+            aria-disabled="true"
+            aria-selected="false"
+            id="<generated>"
+            disabled
+          >
+            Bergen
+          </u-option>
+          <u-option
+            label="Bodø"
+            value="Bodø"
+            role="option"
+            aria-disabled="true"
+            aria-selected="false"
+            id="<generated>"
+            disabled
+          >
+            Bodø
+          </u-option>
+          <u-option
+            label="Oslo"
+            value="Oslo"
+            selected
+            role="option"
+            aria-disabled="false"
+            aria-selected="true"
+            id="<generated>"
+          >
+            Oslo
+          </u-option>
+          <u-option
+            label="Tromsø"
+            value="Tromsø"
+            role="option"
+            aria-disabled="true"
+            aria-selected="false"
+            id="<generated>"
+            disabled
+          >
+            Tromsø
+          </u-option>
+          <u-option
+            label="Trondheim"
+            value="Trondheim"
+            role="option"
+            aria-disabled="true"
+            aria-selected="false"
+            id="<generated>"
+            disabled
+          >
+            Trondheim
+          </u-option>
+        </u-datalist>
+      </ds-suggestion>
+      <div
+        data-field="description"
+        id="<generated>"
+      >
+        Endret fra: Bergen
+      </div>
+    </div>
+  </ds-field>
+  <ds-field>
+    <label for="<generated>">
+      Målform
+    </label>
+    <div style="<removed>">
+      <select
+        id="<generated>"
+        style="<removed>"
+      >
+        <option value="nb">
+          Bokmål
+        </option>
+        <option value="nn">
+          Nynorsk
+        </option>
+      </select>
+    </div>
+  </ds-field>
+  <fieldset aria-labelledby="<generated> <generated>">
+    <legend id="<generated>">
+      Hvordan vil du bli kontaktet?
+    </legend>
+    <p id="<generated>">
+      Vi kontakter deg bare om saker som gjelder eleven.
+    </p>
+    <ds-field data-clickdelegatefor="<generated>">
+      <input
+        type="radio"
+        value="epost"
+        checked
+        name="kontakt"
+        id="<generated>"
+      >
+      <label
+        data-weight="regular"
+        for="<generated>"
+      >
+        E-post
+      </label>
+    </ds-field>
+    <ds-field data-clickdelegatefor="<generated>">
+      <input
+        type="radio"
+        value="sms"
+        name="kontakt"
+        id="<generated>"
+      >
+      <label
+        data-weight="regular"
+        for="<generated>"
+      >
+        SMS
+      </label>
+    </ds-field>
+    <ds-field data-clickdelegatefor="<generated>">
+      <input
+        type="radio"
+        value="brev"
+        name="kontakt"
+        id="<generated>"
+      >
+      <label
+        data-weight="regular"
+        for="<generated>"
+      >
+        Brev
+      </label>
+    </ds-field>
+  </fieldset>
+  <fieldset aria-labelledby="<generated>">
+    <legend id="<generated>">
+      Hva vil du ha varsler om?
+    </legend>
+    <ds-field data-clickdelegatefor="<generated>">
+      <input
+        type="checkbox"
+        value="meldinger"
+        checked
+        id="<generated>"
+      >
+      <div style="<removed>">
+        <label for="<generated>">
+          Nye meldinger
+        </label>
+      </div>
+    </ds-field>
+    <ds-field data-clickdelegatefor="<generated>">
+      <input
+        type="checkbox"
+        value="frister"
+        checked
+        id="<generated>"
+      >
+      <div style="<removed>">
+        <label for="<generated>">
+          Frister som nærmer seg
+        </label>
+      </div>
+    </ds-field>
+    <ds-field data-clickdelegatefor="<generated>">
+      <input
+        type="checkbox"
+        value="nyhetsbrev"
+        id="<generated>"
+      >
+      <div style="<removed>">
+        <label for="<generated>">
+          Nyhetsbrev
+        </label>
+      </div>
+    </ds-field>
+  </fieldset>
+  <ds-field>
+    <label for="<generated>">
+      Annen informasjon til skolen
+    </label>
+    <div style="<removed>">
+      <textarea
+        id="<generated>"
+        style="<removed>"
+      >
+      </textarea>
+    </div>
+  </ds-field>
+  <div>
+    <button type="submit">
+      Lagre endringer
+    </button>
+  </div>
+</form>
+`;
