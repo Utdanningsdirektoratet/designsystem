@@ -1,0 +1,587 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Approximate Date 1`] = `
+<fieldset aria-labelledby="<generated> <generated>">
+  <legend
+    data-size="lg"
+    id="<generated>"
+  >
+    Når fullførte du videregående opplæring?
+  </legend>
+  <p id="<generated>">
+    Oppgi omtrentlig tidspunkt. Velg «Vet ikke» hvis du ikke husker måneden.
+  </p>
+  <div style="<removed>">
+    <ds-field>
+      <label for="<generated>">
+        Måned
+      </label>
+      <select id="<generated>">
+        <option
+          value
+          disabled
+          selected
+        >
+          Velg måned …
+        </option>
+        <option value="vet-ikke">
+          Vet ikke
+        </option>
+        <option value="januar">
+          Januar
+        </option>
+        <option value="februar">
+          Februar
+        </option>
+        <option value="mars">
+          Mars
+        </option>
+        <option value="april">
+          April
+        </option>
+        <option value="mai">
+          Mai
+        </option>
+        <option value="juni">
+          Juni
+        </option>
+        <option value="juli">
+          Juli
+        </option>
+        <option value="august">
+          August
+        </option>
+        <option value="september">
+          September
+        </option>
+        <option value="oktober">
+          Oktober
+        </option>
+        <option value="november">
+          November
+        </option>
+        <option value="desember">
+          Desember
+        </option>
+      </select>
+    </ds-field>
+    <ds-field>
+      <label for="<generated>">
+        År
+      </label>
+      <select id="<generated>">
+        <option
+          value
+          disabled
+          selected
+        >
+          Velg år …
+        </option>
+        <option value="2026">
+          2026
+        </option>
+        <option value="2025">
+          2025
+        </option>
+        <option value="2024">
+          2024
+        </option>
+        <option value="2023">
+          2023
+        </option>
+        <option value="2022">
+          2022
+        </option>
+        <option value="2021">
+          2021
+        </option>
+        <option value="2020">
+          2020
+        </option>
+        <option value="2019">
+          2019
+        </option>
+        <option value="2018">
+          2018
+        </option>
+        <option value="2017">
+          2017
+        </option>
+        <option value="2016">
+          2016
+        </option>
+        <option value="2015">
+          2015
+        </option>
+        <option value="2014">
+          2014
+        </option>
+        <option value="2013">
+          2013
+        </option>
+        <option value="2012">
+          2012
+        </option>
+        <option value="2011">
+          2011
+        </option>
+        <option value="2010">
+          2010
+        </option>
+        <option value="2009">
+          2009
+        </option>
+        <option value="2008">
+          2008
+        </option>
+        <option value="2007">
+          2007
+        </option>
+        <option value="2006">
+          2006
+        </option>
+        <option value="2005">
+          2005
+        </option>
+        <option value="2004">
+          2004
+        </option>
+        <option value="2003">
+          2003
+        </option>
+        <option value="2002">
+          2002
+        </option>
+        <option value="2001">
+          2001
+        </option>
+        <option value="2000">
+          2000
+        </option>
+        <option value="1999">
+          1999
+        </option>
+        <option value="1998">
+          1998
+        </option>
+        <option value="1997">
+          1997
+        </option>
+        <option value="1996">
+          1996
+        </option>
+        <option value="1995">
+          1995
+        </option>
+        <option value="1994">
+          1994
+        </option>
+        <option value="1993">
+          1993
+        </option>
+        <option value="1992">
+          1992
+        </option>
+        <option value="1991">
+          1991
+        </option>
+        <option value="1990">
+          1990
+        </option>
+      </select>
+    </ds-field>
+  </div>
+</fieldset>
+`;
+
+exports[`Known Dates 1`] = `
+<fieldset aria-labelledby="<generated> <generated>">
+  <legend
+    data-size="lg"
+    id="<generated>"
+  >
+    Når ble du født?
+  </legend>
+  <p id="<generated>">
+    For eksempel 24 7 1987
+  </p>
+  <div style="<removed>">
+    <ds-field style="<removed>">
+      <label for="<generated>">
+        Dag
+      </label>
+      <div>
+        <input
+          autocomplete="bday-day"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="2"
+          type="text"
+          value
+          id="<generated>"
+        >
+      </div>
+    </ds-field>
+    <ds-field style="<removed>">
+      <label for="<generated>">
+        Måned
+      </label>
+      <div>
+        <input
+          autocomplete="bday-month"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="2"
+          type="text"
+          value
+          id="<generated>"
+        >
+      </div>
+    </ds-field>
+    <ds-field style="<removed>">
+      <label for="<generated>">
+        År
+      </label>
+      <div>
+        <input
+          autocomplete="bday-year"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="4"
+          type="text"
+          value
+          id="<generated>"
+        >
+      </div>
+    </ds-field>
+  </div>
+  <p>
+    Fødselsdato: 5. februar 1990
+  </p>
+</fieldset>
+`;
+
+exports[`Near Future Past 1`] = `
+<ds-field style="<removed>">
+  <label for="<generated>">
+    Når er fristen for oppmelding til eksamen?
+  </label>
+  <div>
+    <input
+      type="date"
+      id="<generated>"
+    >
+  </div>
+</ds-field>
+`;
+
+exports[`Predefined Options 1 1`] = `
+<fieldset aria-labelledby="<generated> <generated>">
+  <legend id="<generated>">
+    Når vil du delta på webinaret om nye læreplaner?
+  </legend>
+  <p id="<generated>">
+    Velg blant de neste fem webinarene, eller finn et senere tidspunkt.
+  </p>
+  <ds-field data-clickdelegatefor="<generated>">
+    <input
+      type="radio"
+      value="2027-02-02T10:00"
+      name="webinarTime"
+      id="<generated>"
+    >
+    <label
+      data-weight="regular"
+      for="<generated>"
+    >
+      Tirsdag 2. feb. kl. 10:00
+    </label>
+  </ds-field>
+  <ds-field data-clickdelegatefor="<generated>">
+    <input
+      type="radio"
+      value="2027-02-02T14:00"
+      name="webinarTime"
+      id="<generated>"
+    >
+    <label
+      data-weight="regular"
+      for="<generated>"
+    >
+      Tirsdag 2. feb. kl. 14:00
+    </label>
+  </ds-field>
+  <ds-field data-clickdelegatefor="<generated>">
+    <input
+      type="radio"
+      value="2027-02-04T13:30"
+      name="webinarTime"
+      id="<generated>"
+    >
+    <label
+      data-weight="regular"
+      for="<generated>"
+    >
+      Torsdag 4. feb. kl. 13:30
+    </label>
+  </ds-field>
+  <ds-field data-clickdelegatefor="<generated>">
+    <input
+      type="radio"
+      value="2027-02-09T09:00"
+      name="webinarTime"
+      id="<generated>"
+    >
+    <label
+      data-weight="regular"
+      for="<generated>"
+    >
+      Tirsdag 9. feb. kl. 09:00
+    </label>
+  </ds-field>
+  <ds-field data-clickdelegatefor="<generated>">
+    <input
+      type="radio"
+      value="2027-02-11T12:00"
+      name="webinarTime"
+      id="<generated>"
+    >
+    <label
+      data-weight="regular"
+      for="<generated>"
+    >
+      Torsdag 11. feb. kl. 12:00
+    </label>
+  </ds-field>
+  <a
+    href="#la-brukerne-begrense-utvalget"
+    style="<removed>"
+  >
+    Finn webinarer lenger frem i tid
+  </a>
+</fieldset>
+`;
+
+exports[`Predefined Options 2 1`] = `
+<fieldset aria-labelledby="<generated> <generated>">
+  <legend
+    data-size="lg"
+    id="<generated>"
+  >
+    Når vil du ha veiledningssamtale?
+  </legend>
+  <p id="<generated>">
+    Vi viser bare uker med ledige tidspunkter. Foretrekker du tirsdager, kan du velge en bestemt ukedag i stedet for uke. Da vises alle ledige tidspunkter på tirsdager fremover.
+  </p>
+  <div style="<removed>">
+    <ds-field>
+      <label for="<generated>">
+        Velg foretrukket uke
+      </label>
+      <select id="<generated>">
+        <option value>
+          Alle uker
+        </option>
+        <option value="6">
+          Uke 6 (8.–14. feb.)
+        </option>
+        <option value="8">
+          Uke 8 (22.–28. feb.)
+        </option>
+        <option value="9">
+          Uke 9 (1.–7. mars)
+        </option>
+        <option value="10">
+          Uke 10 (8.–14. mars)
+        </option>
+        <option value="11">
+          Uke 11 (15.–21. mars)
+        </option>
+        <option value="12">
+          Uke 12 (22.–28. mars)
+        </option>
+        <option value="14">
+          Uke 14 (5.–11. april)
+        </option>
+      </select>
+    </ds-field>
+    <ds-field>
+      <label for="<generated>">
+        Velg foretrukket dag
+      </label>
+      <select id="<generated>">
+        <option value>
+          Alle dager
+        </option>
+        <option value="mandag">
+          Mandag
+        </option>
+        <option value="tirsdag">
+          Tirsdag
+        </option>
+        <option value="onsdag">
+          Onsdag
+        </option>
+        <option value="torsdag">
+          Torsdag
+        </option>
+        <option value="fredag">
+          Fredag
+        </option>
+      </select>
+    </ds-field>
+    <ds-field>
+      <label for="<generated>">
+        Velg foretrukket klokkeslett
+      </label>
+      <select id="<generated>">
+        <option value>
+          Hele dagen
+        </option>
+        <option value="8-11">
+          Mellom 08:00 og 11:00
+        </option>
+        <option value="11-14">
+          Mellom 11:00 og 14:00
+        </option>
+        <option value="14-16">
+          Mellom 14:00 og 16:00
+        </option>
+      </select>
+    </ds-field>
+  </div>
+  <fieldset
+    aria-labelledby="<generated> <generated>"
+    style="<removed>"
+  >
+    <legend id="<generated>">
+      Velg et av de ledige tidspunktene
+    </legend>
+    <p
+      aria-live="polite"
+      id="<generated>"
+    >
+      Ingen ledige tidspunkter passer med valgene dine. Prøv en annen uke, dag eller et annet klokkeslett.
+    </p>
+  </fieldset>
+</fieldset>
+`;
+
+exports[`Relative Date 1`] = `
+<ds-field>
+  <label for="<generated>">
+    Når vil du ha påminnelse om eksamensdagen?
+  </label>
+  <div
+    data-field="description"
+    id="<generated>"
+  >
+    Eksamen er tirsdag 18. mai 2027 kl. 09:00
+  </div>
+  <select
+    id="<generated>"
+    aria-describedby="<generated>"
+    style="<removed>"
+  >
+    <option value="1 time før">
+      1 time før
+    </option>
+    <option value="2 timer før">
+      2 timer før
+    </option>
+    <option
+      value="1 dag før"
+      selected
+    >
+      1 dag før
+    </option>
+    <option value="2 dager før">
+      2 dager før
+    </option>
+    <option value="3 dager før">
+      3 dager før
+    </option>
+    <option value="1 uke før">
+      1 uke før
+    </option>
+  </select>
+</ds-field>
+`;
+
+exports[`Start End Date 1`] = `
+<fieldset aria-labelledby="<generated> <generated>">
+  <legend
+    data-size="lg"
+    id="<generated>"
+  >
+    Når skal skolen gjennomføre nasjonale prøver?
+  </legend>
+  <p id="<generated>">
+    Oppgi første og siste dag skolen gjennomfører prøvene
+  </p>
+  <div style="<removed>">
+    <ds-field style="<removed>">
+      <label for="<generated>">
+        Startdato
+      </label>
+      <div>
+        <input
+          type="date"
+          value
+          id="<generated>"
+        >
+      </div>
+    </ds-field>
+    <ds-field style="<removed>">
+      <label for="<generated>">
+        Sluttdato
+      </label>
+      <div>
+        <input
+          type="date"
+          value
+          id="<generated>"
+        >
+      </div>
+    </ds-field>
+  </div>
+</fieldset>
+`;
+
+exports[`Start End Time 1`] = `
+<fieldset aria-labelledby="<generated> <generated>">
+  <legend
+    data-size="lg"
+    id="<generated>"
+  >
+    Når foregår eksamen?
+  </legend>
+  <p id="<generated>">
+    Oppgi start- og sluttid
+  </p>
+  <div style="<removed>">
+    <ds-field style="<removed>">
+      <label for="<generated>">
+        Fra kl.
+      </label>
+      <div>
+        <input
+          type="time"
+          id="<generated>"
+        >
+      </div>
+    </ds-field>
+    <ds-field style="<removed>">
+      <label for="<generated>">
+        Til kl.
+      </label>
+      <div>
+        <input
+          type="time"
+          id="<generated>"
+        >
+      </div>
+    </ds-field>
+  </div>
+</fieldset>
+`;
