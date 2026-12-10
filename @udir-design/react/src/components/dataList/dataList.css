@@ -63,6 +63,12 @@
     margin-inline-start: var(--ds-size-4);
   }
 
+  /* An avatar is taller than a row, so it is centred on all the rows instead
+     of the first one */
+  > .ds-avatar {
+    align-self: center;
+  }
+
   /* Selected, when a leading checkbox is checked */
   &:has(
     > :checked,
