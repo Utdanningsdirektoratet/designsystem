@@ -115,6 +115,28 @@
   > :first-child::before {
     content: '·' / '';
   }
+
+  /* A tag stands out on its own, so no dot is shown next to it. The empty
+     content keeps the comma for screen readers, and unlike a transparent dot,
+     it stays hidden in forced colours mode. */
+  > :not(:first-child):has(> .ds-tag:last-child)::before,
+  > :has(> .ds-tag:last-child) + ::before {
+    content: '' / ', ';
+  }
+
+  /* Without the dot, the full separator width looks too wide next to a tag.
+     Only the end margin is reduced, so values that start a line, including
+     after wrapping, stay lined up with the separator clipping above. */
+  > :has(+ * > .ds-tag:last-child),
+  > :has(> .ds-tag:last-child) {
+    margin-inline-end: calc(-1 * var(--ds-size-1));
+  }
+
+  /* Tags next to each other are set apart by their background, so they can
+     sit closer together, like a group of tags */
+  > :has(> .ds-tag:last-child):has(+ * > .ds-tag:last-child) {
+    margin-inline-end: calc(-1 * var(--ds-size-3));
+  }
 }
 
 .uds-data-list__title {
