@@ -16,7 +16,11 @@ export {
   type UseFormNavigationReturn,
   useFormNavigation,
 } from './useFormNavigation';
-export { type UsePaginationProps, usePagination } from './usePagination';
+export {
+  type UsePaginationProps,
+  type UsePaginationReturn,
+  usePagination,
+} from './usePagination';
 export { type UseRadioGroupProps, useRadioGroup } from './useRadioGroup';
 export {
   useTableOfContents,

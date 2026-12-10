@@ -3,9 +3,11 @@ import { forwardRef, useState } from 'react';
 import type { PopoverProps } from '../../popover/Popover';
 import { Popover } from '../../popover/Popover';
 
+// Size is set on `Header`. The menu is placed below the header with `--udsc-header-height`,
+// which `header.css` calculates again on any element with `data-size`.
 export type HeaderMenuProps = Omit<
   PopoverProps,
-  'placement' | 'autoPlacement' | 'variant'
+  'placement' | 'autoPlacement' | 'variant' | 'data-size'
 >;
 
 export const HeaderMenu = forwardRef<HTMLDivElement, HeaderMenuProps>(

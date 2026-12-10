@@ -8,7 +8,8 @@ import type {
   RefAttributes,
 } from 'react';
 
-type ParagraphProps = Omit<DigdirParagraphProps, 'variant'>;
+// `data-color` has no visible effect on a paragraph's text.
+type ParagraphProps = Omit<DigdirParagraphProps, 'variant' | 'data-color'>;
 
 const Paragraph = DigdirParagraph as ForwardRefExoticComponent<
   ParagraphProps & RefAttributes<ComponentRef<typeof DigdirParagraph>>

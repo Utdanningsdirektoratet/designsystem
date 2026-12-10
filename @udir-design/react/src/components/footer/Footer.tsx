@@ -1,31 +1,32 @@
-import type { Size } from '@digdir/designsystemet-types';
 import cl from 'clsx/lite';
 import type { HTMLAttributes } from 'react';
 import { forwardRef } from 'react';
 import { useStyleProperties } from '../../utilities/useStyleProperties';
+import type { DataSizeProps, WithoutDataAttributes } from '../dataAttributes';
 import './footer.css';
 import { Logo } from '../logo';
 
-export type FooterProps = HTMLAttributes<HTMLElement> & {
-  /**
-   * The maximum width of the footer content.
-   * Can be any valid CSS width value, e.g. `1280px`, `100%`, etc.
-   * Should be the same as for header content.
-   * @default '80rem'
-   * @deprecated Set `--udsc-footer-max-width` in your CSS instead. This prop is applied after
-   * hydration, so server-rendered pages show the default width until then.
-   */
-  maxWidth?: string;
-  /**
-   * Changes size for descendant Designsystemet components. Select from predefined sizes.
-   */
-  'data-size'?: Size;
-  /**
-   * Changes the logo variant. Options are `default` and `pride`.
-   * @default 'default'
-   */
-  variant?: 'default' | 'pride';
-};
+// The footer has a fixed accent color.
+export type FooterProps = WithoutDataAttributes<
+  HTMLAttributes<HTMLElement>,
+  'data-color'
+> &
+  DataSizeProps & {
+    /**
+     * The maximum width of the footer content.
+     * Can be any valid CSS width value, e.g. `1280px`, `100%`, etc.
+     * Should be the same as for header content.
+     * @default '80rem'
+     * @deprecated Set `--udsc-footer-max-width` in your CSS instead. This prop is applied after
+     * hydration, so server-rendered pages show the default width until then.
+     */
+    maxWidth?: string;
+    /**
+     * Changes the logo variant. Options are `default` and `pride`.
+     * @default 'default'
+     */
+    variant?: 'default' | 'pride';
+  };
 
 export const Footer = forwardRef<HTMLElement, FooterProps>(function Footer(
   // oxlint-disable-next-line typescript/no-deprecated -- Still supported until it is removed

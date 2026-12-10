@@ -4,7 +4,7 @@ import { forwardRef, useCallback, useState } from 'react';
 
 export interface FileUploadFileSizeProps extends Omit<
   HTMLAttributes<HTMLSpanElement>,
-  'children'
+  'children' | 'data-color' | 'data-size'
 > {
   /** Size in bytes */
   size: number | undefined;

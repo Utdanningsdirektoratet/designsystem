@@ -1,15 +1,21 @@
 import {
   Tabs as DigdirTabs,
-  TabsList,
-  type TabsListProps,
+  TabsList as DigdirTabsList,
+  type TabsListProps as DigdirTabsListProps,
   TabsPanel as DigdirTabsPanel,
   type TabsPanelProps as DigdirTabsPanelProps,
   type TabsProps as DigdirTabsProps,
-  TabsTab,
-  type TabsTabProps,
+  TabsTab as DigdirTabsTab,
+  type TabsTabProps as DigdirTabsTabProps,
 } from '@digdir/designsystemet-react';
 import './tabs.css';
-import { type ComponentRef, forwardRef } from 'react';
+import {
+  type ComponentRef,
+  type ForwardRefExoticComponent,
+  type RefAttributes,
+  forwardRef,
+} from 'react';
+import type { WithoutDataAttributes } from '../dataAttributes';
 
 type TabsProps = Omit<DigdirTabsProps, 'data-color'> & {
   /**
@@ -23,13 +29,32 @@ type TabsProps = Omit<DigdirTabsProps, 'data-color'> & {
   variant?: 'default' | 'card';
 };
 
-type TabsPanelProps = DigdirTabsPanelProps & {
+// Color and size are set on `Tabs`.
+type TabsListProps = WithoutDataAttributes<
+  DigdirTabsListProps,
+  'data-color' | 'data-size'
+>;
+type TabsTabProps = WithoutDataAttributes<
+  DigdirTabsTabProps,
+  'data-color' | 'data-size'
+>;
+type TabsPanelProps = WithoutDataAttributes<
+  DigdirTabsPanelProps,
+  'data-color' | 'data-size'
+> & {
   /**
    * Change the visual style of the panel
    * @default undefined
    */
   variant?: 'default' | 'card';
 };
+
+const TabsList = DigdirTabsList as ForwardRefExoticComponent<
+  TabsListProps & RefAttributes<ComponentRef<typeof DigdirTabsList>>
+>;
+const TabsTab = DigdirTabsTab as ForwardRefExoticComponent<
+  TabsTabProps & RefAttributes<ComponentRef<typeof DigdirTabsTab>>
+>;
 
 const TabsPanel = forwardRef<
   ComponentRef<typeof DigdirTabsPanel>,
@@ -47,8 +72,8 @@ const Tabs = Object.assign(
   }),
   {
     displayName: 'Tabs',
-    List: DigdirTabs.List,
-    Tab: DigdirTabs.Tab,
+    List: TabsList,
+    Tab: TabsTab,
     Panel: TabsPanel,
   },
 );

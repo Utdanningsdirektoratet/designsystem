@@ -7,12 +7,17 @@ import type {
   ForwardRefExoticComponent,
   RefAttributes,
 } from 'react';
+import type { WithoutDataAttributes } from '../dataAttributes';
 import {
   ToggleGroup as ToggleGroupParent,
   type ToggleGroupProps,
 } from './ToggleGroup';
 
-type ToggleGroupItemProps = Omit<DigdirToggleGroupItemProps, 'icon'>;
+// ToggleGroup only takes neutral, and its size is set on `ToggleGroup`.
+type ToggleGroupItemProps = WithoutDataAttributes<
+  Omit<DigdirToggleGroupItemProps, 'icon'>,
+  'data-color' | 'data-size'
+>;
 
 const ToggleGroupItem = DigdirToggleGroupItem as ForwardRefExoticComponent<
   ToggleGroupItemProps &

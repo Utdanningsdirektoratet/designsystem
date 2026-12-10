@@ -1,15 +1,15 @@
-import type { Size } from '@digdir/designsystemet-types';
 import cl from 'clsx/lite';
 import type { HTMLAttributes } from 'react';
 import { forwardRef } from 'react';
+import type { DataSizeProps, WithoutDataAttributes } from '../dataAttributes';
 import './formNavigation.css';
 
-export type FormNavigationProps = HTMLAttributes<HTMLDivElement> & {
-  /**
-   * Changes size for descendant Designsystemet components. Select from predefined sizes.
-   */
-  'data-size'?: Size;
-};
+// FormNavigation has fixed colors.
+export type FormNavigationProps = WithoutDataAttributes<
+  HTMLAttributes<HTMLDivElement>,
+  'data-color'
+> &
+  DataSizeProps;
 export type FormNavigationState = 'idle' | 'active' | 'completed' | 'invalid';
 
 export const FormNavigation = forwardRef<HTMLDivElement, FormNavigationProps>(

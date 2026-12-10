@@ -1,18 +1,18 @@
 import {
   EXPERIMENTAL_Suggestion as DigdirSuggestion,
-  EXPERIMENTAL_SuggestionClear as SuggestionClear,
-  EXPERIMENTAL_SuggestionEmpty as SuggestionEmpty,
-  EXPERIMENTAL_SuggestionInput as SuggestionInput,
-  EXPERIMENTAL_SuggestionList as SuggestionList,
-  EXPERIMENTAL_SuggestionOption as SuggestionOption,
+  EXPERIMENTAL_SuggestionClear as DigdirSuggestionClear,
+  EXPERIMENTAL_SuggestionEmpty as DigdirSuggestionEmpty,
+  EXPERIMENTAL_SuggestionInput as DigdirSuggestionInput,
+  EXPERIMENTAL_SuggestionList as DigdirSuggestionList,
+  EXPERIMENTAL_SuggestionOption as DigdirSuggestionOption,
   EXPERIMENTAL_SuggestionToggle as DigdirSuggestionToggle,
-  type SuggestionClearProps,
-  type SuggestionEmptyProps,
-  type SuggestionInputProps,
+  type SuggestionClearProps as DigdirSuggestionClearProps,
+  type SuggestionEmptyProps as DigdirSuggestionEmptyProps,
+  type SuggestionInputProps as DigdirSuggestionInputProps,
   type SuggestionItem,
-  type SuggestionListProps,
+  type SuggestionListProps as DigdirSuggestionListProps,
   type SuggestionMultipleProps as DigdirSuggestionMultipleProps,
-  type SuggestionOptionProps,
+  type SuggestionOptionProps as DigdirSuggestionOptionProps,
   type SuggestionSingleProps as DigdirSuggestionSingleProps,
   type SuggestionToggleProps as DigdirSuggestionToggleProps,
 } from '@digdir/designsystemet-react';
@@ -23,12 +23,59 @@ import {
   forwardRef,
   useEffect,
 } from 'react';
+import type { DataSizeProps, WithoutDataAttributes } from '../dataAttributes';
 import { patchSuggestionEmptyMatch } from './patchSuggestionEmptyMatch';
 import { patchSuggestionSelection } from './patchSuggestionSelection';
 import './suggestion.css';
 import './translations.css';
 
-type SuggestionToggleProps = Omit<DigdirSuggestionToggleProps, 'aria-label'> & {
+// Size is set on `Suggestion`. Suggestion only takes neutral, and `data-color` on `List` or
+// `Option` would only recolor the checkboxes of selected options with `multiple`.
+type SuggestionClearProps = WithoutDataAttributes<
+  DigdirSuggestionClearProps,
+  'data-color' | 'data-size'
+>;
+type SuggestionEmptyProps = WithoutDataAttributes<
+  DigdirSuggestionEmptyProps,
+  'data-color' | 'data-size'
+>;
+type SuggestionInputProps = WithoutDataAttributes<
+  DigdirSuggestionInputProps,
+  'data-color' | 'data-size'
+>;
+type SuggestionListProps = WithoutDataAttributes<
+  DigdirSuggestionListProps,
+  'data-color' | 'data-size'
+>;
+type SuggestionOptionProps = WithoutDataAttributes<
+  DigdirSuggestionOptionProps,
+  'data-color' | 'data-size'
+>;
+
+const SuggestionClear = DigdirSuggestionClear as ForwardRefExoticComponent<
+  SuggestionClearProps &
+    RefAttributes<ComponentRef<typeof DigdirSuggestionClear>>
+>;
+const SuggestionEmpty = DigdirSuggestionEmpty as ForwardRefExoticComponent<
+  SuggestionEmptyProps &
+    RefAttributes<ComponentRef<typeof DigdirSuggestionEmpty>>
+>;
+const SuggestionInput = DigdirSuggestionInput as ForwardRefExoticComponent<
+  SuggestionInputProps &
+    RefAttributes<ComponentRef<typeof DigdirSuggestionInput>>
+>;
+const SuggestionList = DigdirSuggestionList as ForwardRefExoticComponent<
+  SuggestionListProps & RefAttributes<ComponentRef<typeof DigdirSuggestionList>>
+>;
+const SuggestionOption = DigdirSuggestionOption as ForwardRefExoticComponent<
+  SuggestionOptionProps &
+    RefAttributes<ComponentRef<typeof DigdirSuggestionOption>>
+>;
+
+type SuggestionToggleProps = Omit<
+  DigdirSuggestionToggleProps,
+  'aria-label' | 'data-color' | 'data-size'
+> & {
   /**
    * Aria label for the toggle button
    * @default `--dsc-suggestion-sr-toggle` ("Valg" in bokmål)
@@ -67,7 +114,8 @@ type SuggestionMultipleProps = Omit<
   'data-color'
 > &
   SuggestionDisplayProps;
-type SuggestionProps = SuggestionSingleProps | SuggestionMultipleProps;
+type SuggestionProps = (SuggestionSingleProps | SuggestionMultipleProps) &
+  DataSizeProps;
 
 const SuggestionBase = forwardRef<
   ComponentRef<typeof DigdirSuggestion>,

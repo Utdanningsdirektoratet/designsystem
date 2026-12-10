@@ -1,24 +1,26 @@
 import type { ButtonHTMLAttributes } from 'react';
 import { forwardRef } from 'react';
+import type { DataSizeProps } from '../dataAttributes';
 import type { FormNavigationState } from './FormNavigation';
 
 export type FormNavigationStepProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
-  'children'
-> & {
-  /**
-   * The current state of the FormNavigation.Step component.
-   */
-  state?: FormNavigationState;
-  /**
-   * The variant style of the FormNavigation.Step component. Only affects visual styling.
-   */
-  variant?: 'info' | 'summary' | 'submission' | 'confirmation' | 'default';
-  /**
-   * The label shown for this step
-   */
-  children: string;
-};
+  'children' | 'data-color'
+> &
+  DataSizeProps & {
+    /**
+     * The current state of the FormNavigation.Step component.
+     */
+    state?: FormNavigationState;
+    /**
+     * The variant style of the FormNavigation.Step component. Only affects visual styling.
+     */
+    variant?: 'info' | 'summary' | 'submission' | 'confirmation' | 'default';
+    /**
+     * The label shown for this step
+     */
+    children: string;
+  };
 
 export const STEP_STATE_ATTRIBUTE = 'data-state';
 

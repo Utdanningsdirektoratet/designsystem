@@ -24,6 +24,9 @@ export type TableOfContentsProps = Omit<
    * in the TableOfContents
    */
   headings: TocHeading[];
+  /**
+   * Use `data-color` to change the color for descendant Designsystemet components and variables.
+   */
   'data-color'?: Color;
   /* Defaults the TableOfContents to closed
    * @default false

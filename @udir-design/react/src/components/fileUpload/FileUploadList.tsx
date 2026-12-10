@@ -1,15 +1,14 @@
-import type { Size } from '@digdir/designsystemet-types';
 import cl from 'clsx/lite';
 import { forwardRef } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
+import type { DataSizeProps } from '../dataAttributes';
 
 export type FileUploadListVariant = 'default' | 'compact';
 
-export interface FileUploadListProps extends Omit<
-  HTMLAttributes<HTMLUListElement>,
-  'data-color'
-> {
-  'data-size'?: Size;
+export interface FileUploadListProps
+  extends
+    Omit<HTMLAttributes<HTMLUListElement>, 'data-color' | 'data-size'>,
+    DataSizeProps {
   /**
    * Visual style of the list.
    *

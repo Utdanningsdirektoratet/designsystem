@@ -1,41 +1,37 @@
 import './progressBar.css';
 import '@u-elements/u-progress';
-import type { Size } from '@digdir/designsystemet-types';
 import type { Color } from '@digdir/designsystemet-types';
 import cl from 'clsx/lite';
 import type { AriaRole, HTMLAttributes } from 'react';
 import { forwardRef } from 'react';
+import type { DataSizeProps } from '../dataAttributes';
 
 export type ProgressBarProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   'children'
-> & {
-  /**
-   * Changes size for descendant Designsystemet components.
-   * Select from predefined sizes.
-   */
-  'data-size'?: Size;
-  /**
-   * Changes color of the bar and background
-   */
-  'data-color'?: Color;
-  /**
-   * Total number of steps in the process
-   */
-  max: number;
-  /**
-   * Current step in the process
-   */
-  value: number;
-  /**
-   * Format the progress text with `value`, `max` and `percentage` as arguments: `progressText: ({ value, max, percentage }) => \`Steg ${value} av ${max}\``
-   */
-  progressText?: (args: {
-    value: number;
+> &
+  DataSizeProps & {
+    /**
+     * Changes color of the bar and background
+     */
+    'data-color'?: Color;
+    /**
+     * Total number of steps in the process
+     */
     max: number;
-    percentage: number;
-  }) => string;
-};
+    /**
+     * Current step in the process
+     */
+    value: number;
+    /**
+     * Format the progress text with `value`, `max` and `percentage` as arguments: `progressText: ({ value, max, percentage }) => \`Steg ${value} av ${max}\``
+     */
+    progressText?: (args: {
+      value: number;
+      max: number;
+      percentage: number;
+    }) => string;
+  };
 
 // https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label#associated_roles
 const nonNameableAriaRoles: AriaRole[] = [

@@ -1,9 +1,14 @@
 import { forwardRef } from 'react';
 import { normalizePath } from '../../../utilities/helpers/normalizePath';
+import type { WithoutDataAttributes } from '../../dataAttributes';
 import type { LinkProps } from '../../link/Link';
 import { Link } from '../../link/Link';
 
-export type HeaderNavigationItemProps = LinkProps & {
+// Size is set on `Header`.
+export type HeaderNavigationItemProps = WithoutDataAttributes<
+  LinkProps,
+  'data-size'
+> & {
   /**
    * Override whether the link is active. If not provided, it will check if the href matches the current window location.
    */

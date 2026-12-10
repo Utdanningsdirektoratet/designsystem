@@ -1,46 +1,46 @@
-import type { Size } from '@digdir/designsystemet-types';
 import cl from 'clsx/lite';
 import { forwardRef } from 'react';
 import type { HTMLAttributes } from 'react';
 import { useScrollDirection } from '../../utilities/useScrollDirection';
 import { useStyleProperties } from '../../utilities/useStyleProperties';
+import type { DataSizeProps, WithoutDataAttributes } from '../dataAttributes';
 import { Logo } from '../logo';
 import { LogoSymbol } from '../logo';
 import { Heading } from '../typography/heading';
 import './header.css';
 
-export type HeaderProps = HTMLAttributes<HTMLElement> & {
-  /**
-   * The name of the application, displayed in the header.
-   */
-  applicationName: 'Utdanningsdirektoratet' | (string & {});
-  /**
-   * The URL the header logo links to. Set to `null` to disable the link.
-   * @default '/' (root of the site)
-   */
-  href?: string | null;
-  /**
-   * The maximum width of the header content.
-   * Can be any valid CSS width value, e.g. `1280px`, `100%`, etc.
-   * @default '80rem'
-   * @deprecated Set `--udsc-header-max-width` in your CSS instead. This prop is applied after
-   * hydration, so server-rendered pages show the default width until then.
-   */
-  maxWidth?: string;
-  /**
-   * Whether the header should stick to the top of the screen. It will auto-hide on scroll down, and appear on scroll up.
-   * @default true
-   */
-  sticky?: boolean;
-  /**
-   * Changes size for descendant Designsystemet components. Select from predefined sizes.
-   */
-  'data-size'?: Size;
-  /**
-   * Changes the logo variant. Options are `default` and `pride`.
-   */
-  variant?: 'default' | 'pride';
-};
+export type HeaderProps = WithoutDataAttributes<
+  HTMLAttributes<HTMLElement>,
+  'data-color'
+> &
+  DataSizeProps & {
+    /**
+     * The name of the application, displayed in the header.
+     */
+    applicationName: 'Utdanningsdirektoratet' | (string & {});
+    /**
+     * The URL the header logo links to. Set to `null` to disable the link.
+     * @default '/' (root of the site)
+     */
+    href?: string | null;
+    /**
+     * The maximum width of the header content.
+     * Can be any valid CSS width value, e.g. `1280px`, `100%`, etc.
+     * @default '80rem'
+     * @deprecated Set `--udsc-header-max-width` in your CSS instead. This prop is applied after
+     * hydration, so server-rendered pages show the default width until then.
+     */
+    maxWidth?: string;
+    /**
+     * Whether the header should stick to the top of the screen. It will auto-hide on scroll down, and appear on scroll up.
+     * @default true
+     */
+    sticky?: boolean;
+    /**
+     * Changes the logo variant. Options are `default` and `pride`.
+     */
+    variant?: 'default' | 'pride';
+  };
 
 export const Header = forwardRef<HTMLElement, HeaderProps>(function Header(
   {

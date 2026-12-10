@@ -1,5 +1,4 @@
 import { ValidationMessage } from '@digdir/designsystemet-react';
-import type { Size } from '@digdir/designsystemet-types';
 import cl from 'clsx/lite';
 import {
   forwardRef,
@@ -35,11 +34,11 @@ import { announceMessage } from './announce';
 import { justAttached } from './attached';
 import type { FileMeta } from './types';
 
+// Size is set on `FileUpload.List`: items of different sizes in one list would look strange.
 export interface FileUploadItemProps extends Omit<
   HTMLAttributes<HTMLLIElement>,
-  'data-color' | 'rel'
+  'data-color' | 'data-size' | 'rel'
 > {
-  'data-size'?: Size;
   /**
    * Data shown with the file name: below it in the `default` list variant, inline in `compact`.
    * Falls back to showing the formatted file size using `FileUpload.FileSize` if not provided.
@@ -119,7 +118,6 @@ export const FileUploadItem = forwardRef<HTMLLIElement, FileUploadItemProps>(
       rel,
       readonly = false,
       className,
-      'data-size': size,
       description,
       onRemove,
       actions,
@@ -268,7 +266,6 @@ export const FileUploadItem = forwardRef<HTMLLIElement, FileUploadItemProps>(
         /* Not `aria-busy`: VoiceOver in Safari read everything inside a busy
            row as "busy", and NVDA does not read it at all. */
         data-loading={Boolean(loading) || undefined}
-        data-size={size}
         ref={rowRef}
         {...rest}
       >

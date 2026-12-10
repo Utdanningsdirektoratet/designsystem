@@ -1,8 +1,13 @@
 import cl from 'clsx/lite';
 import type { HTMLAttributes } from 'react';
 import { forwardRef } from 'react';
+import type { WithoutDataAttributes } from '../../dataAttributes';
 
-export type HeaderNavigationProps = HTMLAttributes<HTMLElement>;
+// Size is set on `Header`.
+export type HeaderNavigationProps = WithoutDataAttributes<
+  HTMLAttributes<HTMLElement>,
+  'data-color' | 'data-size'
+>;
 
 export const HeaderNavigation = forwardRef<HTMLElement, HeaderNavigationProps>(
   function HeaderNavigation({ children, className, ...rest }, ref) {

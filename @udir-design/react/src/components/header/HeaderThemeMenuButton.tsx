@@ -2,8 +2,13 @@ import cl from 'clsx/lite';
 import { forwardRef } from 'react';
 import type { ButtonProps } from '../button';
 import { Button } from '../button';
+import type { WithoutDataAttributes } from '../dataAttributes';
 
-export type HeaderThemeMenuButtonProps = ButtonProps;
+// Size is set on `Header`.
+export type HeaderThemeMenuButtonProps = WithoutDataAttributes<
+  ButtonProps,
+  'data-size'
+>;
 
 export const HeaderThemeMenuButton = forwardRef<
   HTMLButtonElement,

@@ -6,31 +6,37 @@ import mainLogoLight from '../../../assets/img/udir-main-logo.svg';
 import mainLogoPrideDark from '../../../assets/img/udir-pride-logo-dark-mode.svg';
 import mainLogoPrideLight from '../../../assets/img/udir-pride-logo.svg';
 import { useStyleProperties } from '../../utilities/useStyleProperties';
+import type { DataSizeProps, WithoutDataAttributes } from '../dataAttributes';
 import './logo.css';
 
-export type LogoProps = HTMLAttributes<HTMLElement> & {
-  /**
-   * Changes height of the logo, the width
-   * scales accordingly.
-   * Applied after hydration, so server-rendered pages show the default until then. For a fixed
-   * size, set `--uds-logo-size` in your CSS instead, on a class on the logo itself.
-   * @default 'var(--ds-size-12)'
-   */
-  size?: string;
-  /**
-   * Changes padding on all sides
-   * of the logo.
-   * Applied after hydration, so server-rendered pages show the default until then. For a fixed
-   * padding, set `--uds-logo-padding` in your CSS instead, on a class on the logo itself.
-   * @default 'var(--ds-size-5)'
-   */
-  padding?: string;
-  /**
-   * Changes the logo variant. Options are `default` and `pride`.
-   * @default 'default'
-   */
-  variant?: 'default' | 'pride';
-};
+// The logo has fixed colors.
+export type LogoProps = WithoutDataAttributes<
+  HTMLAttributes<HTMLElement>,
+  'data-color'
+> &
+  DataSizeProps & {
+    /**
+     * Changes height of the logo, the width
+     * scales accordingly.
+     * Applied after hydration, so server-rendered pages show the default until then. For a fixed
+     * size, set `--uds-logo-size` in your CSS instead, on a class on the logo itself.
+     * @default 'var(--ds-size-12)'
+     */
+    size?: string;
+    /**
+     * Changes padding on all sides
+     * of the logo.
+     * Applied after hydration, so server-rendered pages show the default until then. For a fixed
+     * padding, set `--uds-logo-padding` in your CSS instead, on a class on the logo itself.
+     * @default 'var(--ds-size-5)'
+     */
+    padding?: string;
+    /**
+     * Changes the logo variant. Options are `default` and `pride`.
+     * @default 'default'
+     */
+    variant?: 'default' | 'pride';
+  };
 
 export const Logo = forwardRef<HTMLDivElement, LogoProps>(function Header(
   { className, size, padding, variant = 'default', ...rest },

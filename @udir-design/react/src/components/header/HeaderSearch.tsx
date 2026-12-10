@@ -1,9 +1,11 @@
 import cl from 'clsx/lite';
 import { type ComponentRef, forwardRef } from 'react';
+import type { WithoutDataAttributes } from '../dataAttributes';
 import type { SearchProps } from '../search';
 import { Search } from '../search';
 
-export type HeaderSearchProps = SearchProps;
+// Size is set on `Header`.
+export type HeaderSearchProps = WithoutDataAttributes<SearchProps, 'data-size'>;
 
 export const HeaderSearch = forwardRef<
   ComponentRef<typeof Search>,

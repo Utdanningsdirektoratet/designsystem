@@ -1,10 +1,10 @@
-import type { Size } from '@digdir/designsystemet-types';
 import type { DSFieldElement } from '@digdir/designsystemet-web';
 import cl from 'clsx/lite';
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import { forwardRef } from 'react';
 import { UploadIcon } from '@udir-design/icons';
 import { Button } from '../button';
+import type { DataSizeProps, WithoutDataAttributes } from '../dataAttributes';
 import { Field } from '../field';
 import type { InputProps } from '../input';
 import { Label } from '../typography/label';
@@ -24,44 +24,44 @@ type InputProps_ = Omit<
   | 'data-size'
 >;
 
-export type FileUploadProps = HTMLAttributes<DSFieldElement> & {
-  /**
-   * Changes size for descendant Designsystemet components.
-   * Select from predefined sizes.
-   */
-  'data-size'?: Size;
-  /**
-   * Label
-   */
-  label?: ReactNode;
-  /**
-   * Description
-   */
-  description?: ReactNode;
-  /**
-   * Error message for field
-   */
-  error?: ReactNode;
-  /**
-   * Props for the input field.
-   *
-   * Note: `style` and `tabIndex` are always set by the component, and
-   * `aria-label` is ignored when there is a `label`.
-   */
-  inputProps?: InputProps_;
-  /**
-   * The files that will be submitted, so the file input reports them. Leave out
-   * files with an error, and files you only have metadata for, such as files
-   * already stored on the server.
-   */
-  files?: File[];
-  /**
-   *  Specify which variant of
-   *  the button to use
-   *  @default 'secondary'
-   */
-  variant?: 'primary' | 'secondary';
-};
+// The trigger and dropzone have fixed neutral colors.
+export type FileUploadProps = WithoutDataAttributes<
+  HTMLAttributes<DSFieldElement>,
+  'data-color'
+> &
+  DataSizeProps & {
+    /**
+     * Label
+     */
+    label?: ReactNode;
+    /**
+     * Description
+     */
+    description?: ReactNode;
+    /**
+     * Error message for field
+     */
+    error?: ReactNode;
+    /**
+     * Props for the input field.
+     *
+     * Note: `style` and `tabIndex` are always set by the component, and
+     * `aria-label` is ignored when there is a `label`.
+     */
+    inputProps?: InputProps_;
+    /**
+     * The files that will be submitted, so the file input reports them. Leave out
+     * files with an error, and files you only have metadata for, such as files
+     * already stored on the server.
+     */
+    files?: File[];
+    /**
+     *  Specify which variant of
+     *  the button to use
+     *  @default 'secondary'
+     */
+    variant?: 'primary' | 'secondary';
+  };
 
 export const FileUploadTrigger = forwardRef<DSFieldElement, FileUploadProps>(
   function FileUploadTrigger(

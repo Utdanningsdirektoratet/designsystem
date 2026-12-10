@@ -2,9 +2,10 @@ import cl from 'clsx/lite';
 import { type HTMLAttributes, type ReactNode, forwardRef } from 'react';
 import { ValidationMessage } from '../typography/validationMessage';
 
+// Color and size are set on `FormSummary`.
 export type FormSummaryFieldProps = Omit<
   HTMLAttributes<HTMLDivElement>,
-  'children'
+  'children' | 'data-color' | 'data-size'
 > & {
   /**
    * Label for the field.

@@ -5,9 +5,12 @@ import {
 import cl from 'clsx/lite';
 import { forwardRef } from 'react';
 import { useStyleProperties } from '../../utilities/useStyleProperties';
+import type { DataSizeProps } from '../dataAttributes';
 import './skeleton.css';
 
-type SkeletonProps = Omit<DigdirSkeletonProps, 'characters'>;
+// Skeletons have a fixed neutral color.
+type SkeletonProps = Omit<DigdirSkeletonProps, 'characters' | 'data-color'> &
+  DataSizeProps;
 type Length = string | number | undefined;
 
 /** A length for CSSOM, which unlike React's `style` prop does not add `px` to numbers */

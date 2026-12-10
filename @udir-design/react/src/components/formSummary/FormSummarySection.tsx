@@ -3,10 +3,15 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
 import { NotePencilIcon } from '@udir-design/icons';
 import { Card } from '../card';
+import type { WithoutDataAttributes } from '../dataAttributes';
 import { Link } from '../link';
 import { Heading } from '../typography/heading';
 
-export type FormSummarySectionProps = HTMLAttributes<HTMLDivElement> & {
+// Color and size are set on `FormSummary`.
+export type FormSummarySectionProps = WithoutDataAttributes<
+  HTMLAttributes<HTMLDivElement>,
+  'data-color' | 'data-size'
+> & {
   /**
    * Title of the section.
    */

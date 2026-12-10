@@ -7,24 +7,29 @@ import {
   useImperativeHandle,
   useRef,
 } from 'react';
+import type { DataSizeProps, WithoutDataAttributes } from '../dataAttributes';
 import type { FormNavigationState } from './FormNavigation';
 import '@u-elements/u-details/polyfill';
 import { STEP_STATE_ATTRIBUTE } from './FormNavigationStep';
 
-export type FormNavigationGroupProps = HTMLAttributes<HTMLDetailsElement> & {
-  /**
-   * The title to be displayed in the FormNavigation.Group component.
-   */
-  title: string;
-  /**
-   * The current state of the FormNavigation.Group component.
-   */
-  state?: Exclude<FormNavigationState, 'active'>;
-  /**
-   * Whether the FormNavigation.Group is open or closed
-   */
-  open?: boolean;
-};
+export type FormNavigationGroupProps = WithoutDataAttributes<
+  HTMLAttributes<HTMLDetailsElement>,
+  'data-color'
+> &
+  DataSizeProps & {
+    /**
+     * The title to be displayed in the FormNavigation.Group component.
+     */
+    title: string;
+    /**
+     * The current state of the FormNavigation.Group component.
+     */
+    state?: Exclude<FormNavigationState, 'active'>;
+    /**
+     * Whether the FormNavigation.Group is open or closed
+     */
+    open?: boolean;
+  };
 
 const ACTIVE_STEP_ATTRIBUTE = 'data-active-step-label';
 

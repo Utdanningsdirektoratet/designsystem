@@ -11,15 +11,20 @@ import {
   type FieldDescriptionProps,
   type FieldProps as DigdirFieldProps,
 } from '@digdir/designsystemet-react';
+import type { SeverityColors } from '@digdir/designsystemet-types';
 import type {
   ComponentRef,
   ForwardRefExoticComponent,
   RefAttributes,
 } from 'react';
+import type { WithDataColor } from '../dataAttributes';
 
 type FieldProps = Omit<DigdirFieldProps, 'data-color' | 'asChild'>;
 
-type FieldCounterProps = Omit<DigdirFieldCounterProps, 'hint'>;
+type FieldCounterProps = WithDataColor<
+  Omit<DigdirFieldCounterProps, 'hint'>,
+  SeverityColors
+>;
 
 const Field = DigdirField as ForwardRefExoticComponent<
   FieldProps & RefAttributes<ComponentRef<typeof DigdirField>>

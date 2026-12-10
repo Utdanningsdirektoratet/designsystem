@@ -1,30 +1,31 @@
-import type { Size } from '@digdir/designsystemet-types';
 import cl from 'clsx/lite';
 import '@u-elements/u-details/polyfill';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
+import type { DataSizeProps, WithoutDataAttributes } from '../dataAttributes';
 import './readMore.css';
 
-export type ReadMoreProps = HTMLAttributes<HTMLDetailsElement> & {
-  /**
-   * Text to be displayed in the ReadMore summary
-   */
-  summary: string;
-  /**
-   * Changes size for descendant Designsystemet components. Select from predefined sizes.
-   */
-  'data-size'?: Size;
-  /**
-   * Controls open-state.
-   *
-   * @default undefined
-   */
-  open?: boolean;
-  /**
-   * Content for the collapsible section
-   */
-  children?: ReactNode;
-};
+// ReadMore has fixed colors.
+export type ReadMoreProps = WithoutDataAttributes<
+  HTMLAttributes<HTMLDetailsElement>,
+  'data-color'
+> &
+  DataSizeProps & {
+    /**
+     * Text to be displayed in the ReadMore summary
+     */
+    summary: string;
+    /**
+     * Controls open-state.
+     *
+     * @default undefined
+     */
+    open?: boolean;
+    /**
+     * Content for the collapsible section
+     */
+    children?: ReactNode;
+  };
 
 /**
  * ReadMore component

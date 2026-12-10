@@ -1,8 +1,13 @@
 import cl from 'clsx/lite';
 import type { HTMLAttributes } from 'react';
 import { forwardRef } from 'react';
+import type { WithoutDataAttributes } from '../dataAttributes';
 
-export type HeaderUserButtonProps = HTMLAttributes<HTMLButtonElement> & {
+// Size is set on `Header`.
+export type HeaderUserButtonProps = WithoutDataAttributes<
+  HTMLAttributes<HTMLButtonElement>,
+  'data-size'
+> & {
   /**
    * The name of the logged in user.
    */
