@@ -18,15 +18,16 @@ import { Avatar } from 'src/components/avatar';
 import { Badge } from 'src/components/badge';
 import { Button } from 'src/components/button';
 import { Divider } from 'src/components/divider';
-import { Dropdown } from './Dropdown';
-import { Dropdown as FakeDropdown } from './docs/FakeDropdown';
-import { DropdownButton } from './docs/FakeDropdownButton';
-import { DropdownHeading } from './docs/FakeDropdownHeading';
+import {
+  Dropdown,
+  DropdownButton,
+  DropdownHeading,
+  DropdownTriggerContext,
+} from './Dropdown';
 import { DropdownTrigger } from './docs/FakeDropdownTrigger';
-import { DropdownTriggerContext } from './docs/FakeDropdownTriggerContext';
 
 const meta = preview.meta({
-  component: FakeDropdown,
+  component: Dropdown,
   subcomponents: {
     'Dropdown.Button': DropdownButton,
     'Dropdown.Heading': DropdownHeading,

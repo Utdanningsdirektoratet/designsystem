@@ -14,15 +14,6 @@ import { ChipRemovable } from './docs/FakeChipRemovable';
 
 type CombinedProps = ChipRadioProps & ChipButtonProps;
 
-// Hack to get the first tab in Controls to have the correct name Chip.Button instead of ChipButton
-if (Object.hasOwn(ChipButton, '__docgenInfo')) {
-  (
-    ChipButton as unknown as {
-      __docgenInfo: { displayName: string };
-    }
-  ).__docgenInfo.displayName = 'Chip.Button';
-}
-
 const meta = preview.meta({
   // "as ..." here is a hack to ensure args has an acceptable type for all stories
   // It does not affect the content of the prop table

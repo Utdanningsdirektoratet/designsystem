@@ -7,6 +7,8 @@ import { useFormNavigation } from './useFormNavigation';
 
 const meta = preview.meta<UseFormNavigationProps, DecoratorType>({
   title: 'Hooks/useFormNavigation',
+  // @ts-expect-error -- A hook isn't a component, but Storybook reads its options from it.
+  component: useFormNavigation,
   tags: ['udir'],
   parameters: {
     componentOrigin: {
@@ -21,32 +23,7 @@ const meta = preview.meta<UseFormNavigationProps, DecoratorType>({
   },
   decorators: [withResponsiveDataSize],
   argTypes: {
-    value: {
-      control: { type: 'text' },
-      description: 'Initial active step ID',
-      table: {
-        type: { summary: 'TId | null' },
-        defaultValue: { summary: 'null' },
-      },
-    },
-
-    onChange: {
-      description: 'Called when the active step changes',
-      action: 'onChange',
-      control: false,
-      table: {
-        type: { summary: '(nextId: TId, prevId: TId | null) => void' },
-      },
-    },
-
-    order: {
-      control: { type: 'object' },
-      description:
-        'Define the order of the steps. If not provided, the order will be determined by the order of `getStepProps` calls.',
-      table: {
-        type: { summary: 'TId[]' },
-      },
-    },
+    onChange: { action: 'onChange' },
   },
 });
 

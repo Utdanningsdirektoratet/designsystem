@@ -6,15 +6,16 @@ import preview from '.storybook/preview';
 import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Button } from 'src/components/button';
 import { Textfield } from 'src/components/textfield';
-import { ErrorSummary } from './ErrorSummary';
-import { ErrorSummary as FakeErrorSummary } from './docs/FakeErrorSummary';
-import { ErrorSummaryHeading } from './docs/FakeErrorSummaryHeading';
-import { ErrorSummaryItem } from './docs/FakeErrorSummaryItem';
-import { ErrorSummaryLink } from './docs/FakeErrorSummaryLink';
-import { ErrorSummaryList } from './docs/FakeErrorSummaryList';
+import {
+  ErrorSummary,
+  ErrorSummaryHeading,
+  ErrorSummaryItem,
+  ErrorSummaryLink,
+  ErrorSummaryList,
+} from './ErrorSummary';
 
 const meta = preview.meta({
-  component: FakeErrorSummary,
+  component: ErrorSummary,
   subcomponents: {
     'ErrorSummary.Heading': ErrorSummaryHeading,
     'ErrorSummary.Item': ErrorSummaryItem,

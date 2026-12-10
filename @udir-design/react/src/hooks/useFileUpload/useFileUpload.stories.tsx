@@ -16,6 +16,8 @@ import { useFileUpload } from './useFileUpload';
 
 const meta = preview.meta<UseFileUploadProps, DecoratorType>({
   title: 'Hooks/useFileUpload',
+  // @ts-expect-error -- A hook isn't a component, but Storybook reads its options from it.
+  component: useFileUpload,
   tags: ['udir'],
   parameters: {
     componentOrigin: {

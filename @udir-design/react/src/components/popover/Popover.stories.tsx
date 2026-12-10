@@ -7,12 +7,10 @@ import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Button } from '../button/Button';
 import { Paragraph } from '../typography/paragraph/Paragraph';
 import { Popover } from './Popover';
-import { Popover as FakePopover } from './docs/FakePopover';
-import { PopoverTrigger } from './docs/FakePopoverTrigger';
-import { PopoverTriggerContext } from './docs/FakePopoverTriggerContext';
+import { PopoverTrigger, PopoverTriggerContext } from '.';
 
 const meta = preview.meta({
-  component: FakePopover,
+  component: Popover,
   subcomponents: {
     'Popover.Trigger': PopoverTrigger,
     'Popover.TriggerContext': PopoverTriggerContext,

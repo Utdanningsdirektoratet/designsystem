@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { ArgTypes, Meta, Canvas } from '@storybook/addon-docs/blocks';
 
 import * as Stories from './useFileUpload.stories';
 
@@ -13,6 +13,7 @@ Hooken skiller mellom to lister: alt brukeren har forsøkt å legge ved, og de f
 Hooken kjenner også igjen en fil som allerede er lagt ved, slik at den ikke blir lagt ved to ganger. Se [Filer som allerede er lagt ved](#filer-som-allerede-er-lagt-ved).
 
 <Canvas of={Stories.SubmittingWithErrors} />
+<ArgTypes of={Stories} />
 
 Hooken returnerer et objekt med:
 

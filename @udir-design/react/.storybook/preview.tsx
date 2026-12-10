@@ -19,7 +19,6 @@ import type {
   SnapshotParameters,
   StoryCssParameters,
 } from './types';
-import { argTypesEnhancer } from './utils/argTypesEnhancer';
 import { CustomStylesDecorator } from './utils/customStylesDecorator';
 import './docs/fixIconDisplayNames';
 
@@ -42,8 +41,6 @@ const chromaticViewports = {
 
 export default definePreview({
   tags: ['a11y-test'],
-
-  argTypesEnhancers: [argTypesEnhancer],
 
   parameters: {
     htmlLang: 'nb',

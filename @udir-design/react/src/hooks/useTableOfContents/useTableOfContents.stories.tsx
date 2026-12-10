@@ -14,6 +14,8 @@ import {
 
 const meta = preview.meta<useTableOfContentsProps, DecoratorType>({
   title: 'Hooks/useTableOfContents',
+  // @ts-expect-error -- A hook isn't a component, but Storybook reads its options from it.
+  component: useTableOfContents,
   tags: ['udir'],
   parameters: {
     chromatic: { disableSnapshot: true },
@@ -22,22 +24,6 @@ const meta = preview.meta<useTableOfContentsProps, DecoratorType>({
     },
   },
   decorators: [withScrollHashBehavior],
-  argTypes: {
-    containerRef: {
-      table: {
-        type: { summary: 'object' },
-        defaultValue: { summary: 'Document' },
-      },
-      description: 'The RefObject of the element to extract headings from',
-    },
-    headingSelector: {
-      description: 'Which headings to include in the TableOfContents',
-      table: {
-        defaultValue: { summary: 'h2,h3' },
-        type: { summary: 'h2|h2,h3' },
-      },
-    },
-  },
 });
 
 export const Default = meta.story({

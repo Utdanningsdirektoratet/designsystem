@@ -1,4 +1,4 @@
-import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import { ArgTypes, Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import { OriginText } from '.storybook/docs/components/Origin';
 
 import * as HeadingStories from './heading/Heading.stories';
@@ -77,6 +77,8 @@ Når `ValidationMessage` brukes i en [`Field`](/docs/components-field--docs), ko
 Alle elementer i en `Prose` får `margin-bottom: var(--ds-size-5)` som sikrer konsistent vertikal rytme. Unntaket er `Heading`-komponenter som får en litt mindre bunnmargin for å skape visuell tilhørighet mellom overskrift og innhold. Av samme grunn brukes varierende margins over overskrifter. Avstanden i `margin-top` er bestemt av `data-size` for `Heading`.
 
 <Canvas of={ProseStories.Preview} story={{ inline: false, height: '700px' }} />
+{/* `ArgTypes`, not `Controls`: the Prose story renders in an iframe, which controls don't update */}
+<ArgTypes of={ProseStories} />
 
 <OriginText
   component="Typography"

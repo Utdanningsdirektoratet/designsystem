@@ -12,39 +12,6 @@ import { Textfield } from './Textfield';
 const meta = preview.meta({
   component: Textfield,
   tags: ['digdir'],
-  argTypes: {
-    multiline: {
-      type: 'boolean',
-    },
-    // This needs to be explicitly set, otherwise storybook will show "set object"
-    type: {
-      control: 'select',
-      options: [
-        /* | "button" */
-        /* 'checkbox', */
-        'color',
-        'date',
-        'datetime-local',
-        'email',
-        'file',
-        'hidden',
-        /* 'image', */
-        'month',
-        'number',
-        'password',
-        /* 'radio', */
-        /* | "range" */
-        /* | "reset" */
-        'search',
-        /* | "submit" */
-        'tel',
-        'text',
-        'time',
-        'url',
-        'week',
-      ],
-    },
-  },
   parameters: {
     componentOrigin: {
       originator: 'digdir',

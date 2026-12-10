@@ -25,22 +25,11 @@ export const DocsContainer = ({
     if (!firstStory) {
       return;
     }
-    if (firstStory.component) {
-      const displayName = (firstStory.component as ComponentType).displayName;
-      if (displayName) {
-        setComponentName(displayName);
-      } else if (Object.hasOwn(firstStory.component, '__docgenInfo')) {
-        const docgenDisplayName = (
-          firstStory.component as unknown as {
-            __docgenInfo: { displayName: string };
-          }
-        ).__docgenInfo.displayName;
-        setComponentName(docgenDisplayName);
-      }
-    } else {
-      const i = firstStory.title.lastIndexOf('/');
-      setComponentName(firstStory.title.substring(i + 1) ?? '');
-    }
+    // Docgen no longer runs in the preview, so `__docgenInfo` is gone. Fall back to the title.
+    const displayName = (firstStory.component as ComponentType | undefined)
+      ?.displayName;
+    const i = firstStory.title.lastIndexOf('/');
+    setComponentName(displayName || firstStory.title.substring(i + 1));
     setComponentOrigin(
       (firstStory.parameters as ComponentOriginParameters).componentOrigin,
     );

@@ -3,9 +3,8 @@ import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
 import { expectLanguageVariables } from '.storybook/utils/expectLanguageVariables';
 import { Header } from '../header';
-import { Breadcrumbs } from './Breadcrumbs';
+import { Breadcrumbs, BreadcrumbsLink } from './Breadcrumbs';
 import { BreadcrumbsItem } from './docs/FakeBreadcrumbsItem';
-import { BreadcrumbsLink } from './docs/FakeBreadcrumbsLink';
 import { BreadcrumbsList } from './docs/FakeBreadcrumbsList';
 
 const meta = preview.meta({

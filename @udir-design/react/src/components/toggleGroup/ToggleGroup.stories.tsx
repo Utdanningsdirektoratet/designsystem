@@ -20,12 +20,11 @@ import { Tooltip } from 'src/components/tooltip';
 import { Heading } from 'src/components/typography/heading';
 import { demoChromaticModes } from 'src/demo/demoParameters';
 import { Table } from '../table';
-import { ToggleGroup as FakeToggleGroup } from './docs/FakeToggleGroup';
-import { ToggleGroupItem } from './docs/FakeToggleGroupItem';
+import { ToggleGroupItem } from '.';
 import { ToggleGroup } from './';
 
 const meta = preview.meta({
-  component: FakeToggleGroup,
+  component: ToggleGroup,
   args: {
     'aria-label': 'Velg epostboks',
   },

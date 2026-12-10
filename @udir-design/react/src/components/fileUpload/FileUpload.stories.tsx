@@ -20,11 +20,13 @@ import { downloadFile } from 'src/utilities/file/downloadFile';
 // turn it into a `data:` URL, which browsers do not open from a link.
 import vitnemalUrl from '../../../public/files/vitnemal.pdf?no-inline';
 import { Prose } from '../typography/prose';
-import { FileUploadDropzone } from './docs/FakeFileUploadDropzone';
-import { FileUploadItem } from './docs/FakeFileUploadItem';
-import { FileUploadList } from './docs/FakeFileUploadList';
-import { FileUploadTrigger } from './docs/FakeFileUploadTrigger';
 import { FileMeta } from './types';
+import {
+  FileUploadDropzone,
+  FileUploadItem,
+  FileUploadList,
+  FileUploadTrigger,
+} from '.';
 import {
   FileUpload,
   FileUploadDownloadButton,

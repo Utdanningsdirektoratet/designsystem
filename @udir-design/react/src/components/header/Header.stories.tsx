@@ -19,19 +19,19 @@ import { Tag } from 'src/components/tag';
 import { Heading } from 'src/components/typography/heading';
 import { Paragraph } from 'src/components/typography/paragraph';
 import { Prose } from 'src/components/typography/prose';
-import { Header as FakeHeader } from './docs/FakeHeader';
-import { HeaderMenu } from './docs/FakeHeaderMenu';
-import { HeaderMenuButton } from './docs/FakeHeaderMenuButton';
-import { HeaderMenuLink } from './docs/FakeHeaderMenuLink';
-import { HeaderNavigationItem } from './docs/FakeHeaderNavigationItem';
-import { HeaderSearch } from './docs/FakeHeaderSearch';
-import { HeaderThemeMenuButton } from './docs/FakeHeaderThemeMenuButton';
-import { HeaderUserButton } from './docs/FakeHeaderUserButton';
-import { HeaderNavigation } from './headerNavigation/HeaderNavigation';
-import { Header } from '.';
+import { HeaderMenuLink } from './headerMenu';
+import { HeaderNavigation, HeaderNavigationItem } from './headerNavigation';
+import {
+  Header,
+  HeaderMenu,
+  HeaderMenuButton,
+  HeaderSearch,
+  HeaderThemeMenuButton,
+  HeaderUserButton,
+} from '.';
 
 const meta = preview.meta({
-  component: FakeHeader,
+  component: Header,
   subcomponents: {
     'Header.UserButton': HeaderUserButton,
     'Header.Search': HeaderSearch,

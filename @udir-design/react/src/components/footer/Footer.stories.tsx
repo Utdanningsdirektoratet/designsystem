@@ -1,13 +1,11 @@
 import { expect, userEvent, within } from 'storybook/test';
 import { withResponsiveDataSize } from '.storybook/decorators/withResponsiveDataSize';
 import preview from '.storybook/preview';
-import { Footer as FakeFooter } from './docs/FakeFooter';
-import { FooterItem } from './docs/FakeFooterItem';
-import { FooterList } from './docs/FakeFooterList';
+import { FooterItem, FooterList } from '.';
 import { Footer } from './';
 
 const meta = preview.meta({
-  component: FakeFooter,
+  component: Footer,
   subcomponents: {
     'Footer.List': FooterList,
     'Footer.Item': FooterItem,

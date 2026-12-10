@@ -19,14 +19,11 @@ import {
   makeStepFinder,
 } from 'src/utilities/form/navigation';
 import type { GetStepId } from 'src/utilities/form/navigation';
-import { FormNavigation as FakeFormNavigation } from './docs/FakeFormNavigation';
-import { FormNavigationGroup } from './docs/FakeFormNavigationGroup';
-import { FormNavigationStep } from './docs/FakeFormNavigationStep';
 import classes from './formNavigation.stories.module.css';
-import { FormNavigation } from '.';
+import { FormNavigation, FormNavigationGroup, FormNavigationStep } from '.';
 
 const meta = preview.meta({
-  component: FakeFormNavigation,
+  component: FormNavigation,
   subcomponents: {
     'FormNavigation.Group': FormNavigationGroup,
     'FormNavigation.Step': FormNavigationStep,

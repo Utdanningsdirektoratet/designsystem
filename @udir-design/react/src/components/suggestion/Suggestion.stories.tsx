@@ -18,16 +18,17 @@ import type {
   SuggestionMultipleProps,
   SuggestionSingleProps,
 } from './Suggestion';
-import { Suggestion as FakeSuggestion } from './docs/FakeSuggestion';
-import { SuggestionClear } from './docs/FakeSuggestionClear';
-import { SuggestionEmpty } from './docs/FakeSuggestionEmpty';
-import { SuggestionInput } from './docs/FakeSuggestionInput';
-import { SuggestionList } from './docs/FakeSuggestionList';
-import { SuggestionOption } from './docs/FakeSuggestionOption';
-import { SuggestionToggle } from './docs/FakeSuggestionToggle';
+import {
+  SuggestionClear,
+  SuggestionEmpty,
+  SuggestionInput,
+  SuggestionList,
+  SuggestionOption,
+  SuggestionToggle,
+} from '.';
 
 const meta = preview.meta({
-  component: FakeSuggestion,
+  component: Suggestion,
   subcomponents: {
     'Suggestion.Clear': SuggestionClear,
     'Suggestion.Empty': SuggestionEmpty,

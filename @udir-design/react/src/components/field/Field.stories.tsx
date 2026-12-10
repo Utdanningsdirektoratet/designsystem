@@ -10,11 +10,10 @@ import { Textarea } from '../textarea/Textarea';
 import { Label } from '../typography/label/Label';
 import { ValidationMessage } from '../typography/validationMessage/ValidationMessage';
 import { Field } from './Field';
-import { Field as FakeField } from './docs/FakeField';
-import { FieldCounter } from './docs/FakeFieldCounter';
+import { FieldCounter } from '.';
 
 const meta = preview.meta({
-  component: FakeField,
+  component: Field,
   subcomponents: {
     'Field.Counter': FieldCounter,
   },

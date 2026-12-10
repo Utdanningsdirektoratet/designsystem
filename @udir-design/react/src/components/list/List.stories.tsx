@@ -1,24 +1,15 @@
 import preview from '.storybook/preview';
+import type { DecoratorType } from '.storybook/types';
 import { css } from '.storybook/utils/css';
 import { Link } from '../link/Link';
 import { Heading } from '../typography/heading/Heading';
 import { Prose } from '../typography/prose/Prose';
-import { List } from './List';
-import { ListItem } from './docs/FakeListItem';
-import { ListOrdered } from './docs/FakeListOrdered';
-import { ListUnordered } from './docs/FakeListUnordered';
+import { List, type ListUnorderedProps } from './List';
+import { ListItem, ListOrdered } from '.';
 
-// Hack to get the first tab in Controls to have the correct name List.Unordered instead of ListUnordered
-if (Object.hasOwn(ListUnordered, '__docgenInfo')) {
-  (
-    ListUnordered as unknown as {
-      __docgenInfo: { displayName: string };
-    }
-  ).__docgenInfo.displayName = 'List.Unordered';
-}
-
-const meta = preview.meta({
-  component: ListUnordered,
+// The props type leaves out `ref`, so the stories can spread args into `List.Ordered` too.
+const meta = preview.meta<ListUnorderedProps, DecoratorType>({
+  component: List.Unordered,
   subcomponents: {
     'List.Ordered': ListOrdered, // Not subcomponent but want it to be displayed in tab-view for props
     'List.Item': ListItem,

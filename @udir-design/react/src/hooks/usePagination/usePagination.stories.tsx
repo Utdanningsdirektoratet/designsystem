@@ -6,43 +6,11 @@ import { type UsePaginationProps, usePagination } from './usePagination';
 
 const meta = preview.meta<UsePaginationProps, DecoratorType>({
   title: 'Hooks/usePagination',
+  // @ts-expect-error -- A hook isn't a component, but Storybook reads its options from it.
+  component: usePagination,
   tags: ['digdir'],
   parameters: {
     componentOrigin: { originator: 'digdir' },
-  },
-  argTypes: {
-    currentPage: {
-      control: {
-        type: 'number',
-      },
-      table: { defaultValue: { summary: '1' } },
-      description: 'The current page number',
-      type: { name: 'number' },
-    },
-    totalPages: {
-      control: {
-        type: 'number',
-      },
-      table: { defaultValue: { summary: '1' } },
-      description: 'The total number of pages',
-      type: { name: 'number' },
-    },
-    showPages: {
-      control: {
-        type: 'number',
-      },
-      table: { defaultValue: { summary: '7' } },
-      description: 'The maximum number of pages to show',
-      type: { name: 'number' },
-    },
-    setCurrentPage: {
-      description: 'Callback to set the current page',
-      type: { name: 'function' },
-    },
-    onChange: {
-      description: 'Callback when the page changes',
-      type: { name: 'function' },
-    },
   },
 });
 

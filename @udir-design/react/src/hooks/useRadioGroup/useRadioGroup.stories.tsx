@@ -10,12 +10,12 @@ import { Radio } from 'src/components/radio/Radio';
 import { Paragraph } from 'src/components/typography/paragraph/Paragraph';
 import { Prose } from 'src/components/typography/prose/Prose';
 import { ValidationMessage } from 'src/components/typography/validationMessage/ValidationMessage';
-import { useRadioGroup as fakeUseRadioGroup } from './docs/FakeUseRadioGroup';
 import { type UseRadioGroupProps, useRadioGroup } from './useRadioGroup';
 
 const meta = preview.meta<UseRadioGroupProps, DecoratorType>({
   title: 'Hooks/useRadioGroup',
-  component: fakeUseRadioGroup,
+  // @ts-expect-error -- A hook isn't a component, but Storybook reads its options from it.
+  component: useRadioGroup,
   tags: ['digdir'],
   parameters: {
     componentOrigin: { originator: 'digdir' },

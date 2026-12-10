@@ -61,6 +61,15 @@ export default defineMain({
 
   experimental_indexers: createTierIndexers,
 
+  experimental_docgenProvider: async (existing = []) => [
+    ...existing,
+    {
+      moduleSpecifier: fileURLToPath(
+        new URL('./utils/normalizeDocgen.ts', import.meta.url),
+      ),
+    },
+  ],
+
   async viteFinal(cfg) {
     const { mergeConfig } = await import('vite');
     process.env['IS_STORYBOOK'] = 'true';

@@ -10,7 +10,6 @@ import { Fieldset } from 'src/components/fieldset/Fieldset';
 import { Table } from 'src/components/table';
 import { Paragraph } from 'src/components/typography/paragraph';
 import { ValidationMessage } from 'src/components/typography/validationMessage';
-import { useCheckboxGroup as fakeUseCheckboxGroup } from './docs/FakeUseCheckboxGroup';
 import {
   type UseCheckboxGroupProps,
   useCheckboxGroup,
@@ -18,7 +17,8 @@ import {
 
 const meta = preview.meta<UseCheckboxGroupProps, DecoratorType>({
   title: 'Hooks/useCheckboxGroup',
-  component: fakeUseCheckboxGroup,
+  // @ts-expect-error -- A hook isn't a component, but Storybook reads its options from it.
+  component: useCheckboxGroup,
   tags: ['digdir'],
   parameters: {
     componentOrigin: { originator: 'digdir' },

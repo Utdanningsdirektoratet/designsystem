@@ -46,6 +46,8 @@ Hooken returnerer et objekt med:
 }
 ```
 
+`TId` er typen til steg-ID-ene. Angir du den ikke, utleder TypeScript den fra `value` og `order`. Sender du inn faste ID-er, som `value: 'info'`, godtas da bare disse ID-ene. Angi derfor en type med alle ID-ene, slik som `StepId` i eksemplene under.
+
 ## Bruk
 
 Send inn `value` til `useFormNavigation` for å sette første aktive steg. Deretter bruker du `getStepProps` for å spre nødvendige props på hvert `FormNavigation.Step`. Bruk `getGroupProps` for å spre nødvendige props på `FormNavigation.Group`.
@@ -83,7 +85,7 @@ return (
 For å vise innholdet til den aktive siden, kan du bruke `id` fra hooken.
 
 ```tsx
-const { id } = useFormNavigation({ value: 'info' });
+const { id } = useFormNavigation<StepId>({ value: 'infopage' });
 return (
   <>
     <FormNavigation>
@@ -92,7 +94,7 @@ return (
 
     {...}
 
-    {id === 'info' && <InfoPage />}
+    {id === 'infopage' && <InfoPage />}
     {id === 'step-1' && <Step1Page />}
     {id === 'step-2' && <Step2Page />}
   </>
@@ -124,7 +126,7 @@ const { markCompleted, markInvalid } = useFormNavigation<StepId>({
 Bruk `prev`, `next`, `hasPrev` og `hasNext` for å lage navigasjonsknapper i skjemaet.
 
 ```tsx
-const { prev, next, hasPrev, hasNext } = useFormNavigation({
+const { prev, next, hasPrev, hasNext } = useFormNavigation<StepId>({
   value: 'step-1',
 });
 

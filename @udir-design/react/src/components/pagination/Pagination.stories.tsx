@@ -7,13 +7,10 @@ import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Search } from 'src/components/search';
 import { usePagination } from 'src/hooks/usePagination';
 import { Pagination } from './Pagination';
-import { Pagination as FakePagination } from './docs/FakePagination';
-import { PaginationButton } from './docs/FakePaginationButton';
-import { PaginationItem } from './docs/FakePaginationItem';
-import { PaginationList } from './docs/FakePaginationList';
+import { PaginationButton, PaginationItem, PaginationList } from '.';
 
 const meta = preview.meta({
-  component: FakePagination,
+  component: Pagination,
   subcomponents: {
     'Pagination.List': PaginationList,
     'Pagination.Item': PaginationItem,
