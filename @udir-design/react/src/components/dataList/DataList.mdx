@@ -69,7 +69,7 @@ Subkomponentene bestemmer oppsettet, og du bestemmer hva som står i dem.
 - `DataList.Value` er én verdi, for eksempel tekst eller en `Tag`. Med `label` får verdien en ledetekst som bare skjermlesere leser opp.
 - `DataList.Aside` legges til høyre i oppføringen, eller under radene når det er lite plass. Bruk den til for eksempel et id-nummer, knapper eller lenker.
 
-Du kan også legge et element foran radene i `DataList.Item`, for eksempel en `Checkbox`.
+Du kan også legge et element foran radene i `DataList.Item`, for eksempel en `Checkbox` eller en `Avatar`.
 
 ## Eksempler
 
@@ -103,6 +103,14 @@ Når knappene har synlig tekst, kan du legge til en skjult tekst med klassen `ds
 
 <Canvas of={DataListStories.WithActions} />
 
+### Med handlingsmeny
+
+Når en oppføring har flere handlinger enn det er plass til, kan du samle dem i en [`Dropdown`](/docs/components-dropdown--docs) i `DataList.Aside`. Knappen som åpner menyen har bare et ikon, så gi den et navn med `aria-label` som sier hvilken oppføring den gjelder, for eksempel «Handlinger for Legg til eksport til Excel». Valgene i menyen åpner ikke oppføringen, selv om den har `clickable`.
+
+Bruk ikoner foran valgene, og gi handlinger som ikke kan angres `data-color="danger"`, som Slett i eksempelet under.
+
+<Canvas of={DataListStories.WithMenu} />
+
 ### Velge oppføringer
 
 Legg en `Checkbox` først i `DataList.Item` for å la brukeren velge oppføringer. Gi avkrysningsboksen et navn med `aria-label` som sier hvilken oppføring den gjelder, for eksempel «Velg Ammerud skole». Valgte oppføringer får en annen bakgrunnsfarge.
@@ -112,6 +120,14 @@ Gi `DataList.Item` `data-clickdelegatefor` med id-en til avkrysningsboksen, så 
 I eksempelet under velger brukeren skoler som har rapportert.
 
 <Canvas of={DataListStories.Selectable} />
+
+### Med avatar
+
+Legg en [`Avatar`](/docs/components-avatar--docs) først i `DataList.Item` når oppføringene er personer eller virksomheter. Avataren er høyere enn én rad, så den plasseres midt på alle radene. Når navnet står i tittelen, gir avataren ikke noe nytt, og du kan skjule den for skjermlesere med `aria-hidden`.
+
+I eksempelet under viser en [`Badge`](/docs/components-badge--docs) i `DataList.Aside` hvor mange uleste meldinger saksbehandleren har. Tallet i en `Badge` er ikke tilgjengelig for alle skjermlesere, så skriv det også i en skjult tekst, for eksempel «3 uleste meldinger».
+
+<Canvas of={DataListStories.WithAvatar} />
 
 ### Smal plass
 
@@ -126,6 +142,12 @@ Det er bredden på listen som avgjør dette, ikke bredden på skjermen. Derfor k
 Lange titler, mange verdier og lengre tekst brytes over flere linjer. Bruk gjerne flere `DataList.Row` for å dele opp innholdet, som i høringene under.
 
 <Canvas of={DataListStories.MuchContent} />
+
+### Laster inn
+
+Mens dataene lastes, kan du vise oppføringer med [`Skeleton`](/docs/components-skeleton--docs) i stedet for verdiene, slik at siden ikke hopper når dataene kommer. Bruk én `Skeleton` per rad, så det ikke blir `·` mellom dem, og bruk `DataList.Value` i stedet for `DataList.Title`, siden en tom overskrift blir lest opp av skjermlesere. Gi listen `aria-busy` mens den laster.
+
+<Canvas of={DataListStories.Loading} />
 
 ### Liste eller tabell
 

@@ -1,14 +1,25 @@
 import { usePagination } from '@digdir/designsystemet-react';
 import { useState } from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
-import { BellIcon, DownloadIcon } from '@udir-design/icons';
+import {
+  BellIcon,
+  DownloadIcon,
+  FilesIcon,
+  MenuElipsisVerticalIcon,
+  PencilIcon,
+  TrashIcon,
+} from '@udir-design/icons';
 import { withResponsiveDataSize } from '.storybook/decorators/withResponsiveDataSize';
 import preview from '.storybook/preview';
 import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
+import { Avatar } from 'src/components/avatar';
+import { Badge } from 'src/components/badge';
 import { Button } from 'src/components/button';
 import { Checkbox } from 'src/components/checkbox';
+import { Dropdown } from 'src/components/dropdown';
 import { Link } from 'src/components/link';
 import { Pagination } from 'src/components/pagination';
+import { Skeleton } from 'src/components/skeleton';
 import { Table } from 'src/components/table';
 import { Tag, type TagProps } from 'src/components/tag';
 import { ToggleGroup } from 'src/components/toggleGroup';
@@ -166,6 +177,262 @@ export const Preview = meta.story({
       await expect(firstItem).toHaveTextContent('Id: #1');
     });
   },
+});
+
+export const MultipleTags = meta.story({
+  args: { 'aria-label': 'Oppgaver' },
+  render: (args) => (
+    <DataList {...args}>
+      {tasks.map((task) => (
+        <DataList.Item key={task.id}>
+          <DataList.Row>
+            <DataList.Title>{task.title}</DataList.Title>
+            <DataList.Value label="Status">
+              <Tag data-color={taskStatusColor[task.status]}>{task.status}</Tag>
+            </DataList.Value>
+            <DataList.Value label="Prioritet">
+              <Tag data-color={priorityColor[task.priority]}>
+                {task.priority}
+              </Tag>
+            </DataList.Value>
+            <DataList.Value label="Type">
+              <Tag data-color="neutral">{task.type}</Tag>
+            </DataList.Value>
+          </DataList.Row>
+          <DataList.Row>
+            <DataList.Value>Innmeldt {task.created}</DataList.Value>
+            <DataList.Value>Endret {task.changed}</DataList.Value>
+            <DataList.Value>Endret av {task.changedBy}</DataList.Value>
+          </DataList.Row>
+          <DataList.Aside>
+            <DataList.Value label="Id">#{task.id}</DataList.Value>
+          </DataList.Aside>
+        </DataList.Item>
+      ))}
+    </DataList>
+  ),
+});
+
+export const TagInAside = meta.story({
+  args: { 'aria-label': 'Oppgaver' },
+  render: (args) => (
+    <DataList {...args}>
+      {tasks.map((task) => (
+        <DataList.Item key={task.id}>
+          <DataList.Row>
+            <DataList.Title>{task.title}</DataList.Title>
+            <DataList.Value label="Type">{task.type}</DataList.Value>
+          </DataList.Row>
+          <DataList.Row>
+            <DataList.Value>Innmeldt {task.created}</DataList.Value>
+            <DataList.Value>Endret {task.changed}</DataList.Value>
+            <DataList.Value>Endret av {task.changedBy}</DataList.Value>
+          </DataList.Row>
+          <DataList.Aside>
+            <DataList.Value label="Status">
+              <Tag data-color={taskStatusColor[task.status]}>{task.status}</Tag>
+            </DataList.Value>
+          </DataList.Aside>
+        </DataList.Item>
+      ))}
+    </DataList>
+  ),
+});
+
+const onOpenTask = fn();
+const onTaskAction = fn();
+
+const taskActions: {
+  name: string;
+  Icon: typeof PencilIcon;
+  color?: 'danger';
+}[] = [
+  { name: 'Rediger', Icon: PencilIcon },
+  { name: 'Dupliser', Icon: FilesIcon },
+  { name: 'Slett', Icon: TrashIcon, color: 'danger' },
+];
+
+export const WithMenu = meta.story({
+  args: { 'aria-label': 'Oppgaver' },
+  render: (args) => (
+    <DataList {...args}>
+      {tasks.map((task) => (
+        <DataList.Item key={task.id} clickable>
+          <DataList.Row>
+            <DataList.Title>
+              <Link
+                href={`#oppgave-${task.id}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onOpenTask(task.id);
+                }}
+              >
+                {task.title}
+              </Link>
+            </DataList.Title>
+            <DataList.Value label="Status">
+              <Tag data-color={taskStatusColor[task.status]}>{task.status}</Tag>
+            </DataList.Value>
+          </DataList.Row>
+          <DataList.Row>
+            <DataList.Value>Innmeldt {task.created}</DataList.Value>
+            <DataList.Value>Endret av {task.changedBy}</DataList.Value>
+          </DataList.Row>
+          <DataList.Aside>
+            <DataList.Value label="Id">#{task.id}</DataList.Value>
+            <Dropdown.TriggerContext>
+              <Dropdown.Trigger
+                variant="tertiary"
+                data-size="sm"
+                icon
+                aria-label={`Handlinger for ${task.title}`}
+              >
+                <MenuElipsisVerticalIcon aria-hidden />
+              </Dropdown.Trigger>
+              <Dropdown placement="bottom-end">
+                <Dropdown.List>
+                  {taskActions.map(({ name, Icon, color }) => (
+                    <Dropdown.Item key={name}>
+                      <Dropdown.Button
+                        data-color={color}
+                        onClick={() => onTaskAction(task.id, name)}
+                      >
+                        <Icon aria-hidden />
+                        {name}
+                      </Dropdown.Button>
+                    </Dropdown.Item>
+                  ))}
+                </Dropdown.List>
+              </Dropdown>
+            </Dropdown.TriggerContext>
+          </DataList.Aside>
+        </DataList.Item>
+      ))}
+    </DataList>
+  ),
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+    onOpenTask.mockClear();
+    onTaskAction.mockClear();
+
+    await step('Choosing an action does not open the item', async () => {
+      await userEvent.click(
+        canvas.getByRole('button', {
+          name: 'Handlinger for Legg til eksport til Excel',
+        }),
+      );
+      await userEvent.click(
+        await canvas.findByRole('button', { name: 'Dupliser' }),
+      );
+      await expect(onTaskAction).toHaveBeenCalledWith(3, 'Dupliser');
+      await expect(onOpenTask).not.toHaveBeenCalled();
+    });
+  },
+});
+
+export const Loading = meta.story({
+  args: { 'aria-label': 'Oppgaver', 'aria-busy': true },
+  render: (args) => (
+    <DataList {...args}>
+      {tasks.map((task) => (
+        <DataList.Item key={task.id}>
+          {/* One skeleton per row, so no dots are shown between them. No
+              `DataList.Title`, since an empty heading would be read out. */}
+          <DataList.Row>
+            <DataList.Value>
+              <Skeleton variant="text" width={36} />
+            </DataList.Value>
+          </DataList.Row>
+          <DataList.Row>
+            <DataList.Value>
+              <Skeleton variant="text" width={30} />
+            </DataList.Value>
+          </DataList.Row>
+          <DataList.Aside>
+            <DataList.Value>
+              <Skeleton variant="text" width={3} />
+            </DataList.Value>
+          </DataList.Aside>
+        </DataList.Item>
+      ))}
+    </DataList>
+  ),
+});
+
+/* Saksbehandlere */
+
+type Caseworker = {
+  id: number;
+  name: string;
+  initials: string;
+  role: string;
+  department: string;
+  email: string;
+  unread: number;
+};
+
+const caseworkers: Caseworker[] = [
+  {
+    id: 1,
+    name: 'Ingrid Hansen',
+    initials: 'IH',
+    role: 'Seniorrådgiver',
+    department: 'Avdeling for eksamen',
+    email: 'ingrid.hansen@udir.no',
+    unread: 3,
+  },
+  {
+    id: 2,
+    name: 'Markus Berg',
+    initials: 'MB',
+    role: 'Rådgiver',
+    department: 'Avdeling for læreplaner',
+    email: 'markus.berg@udir.no',
+    unread: 0,
+  },
+  {
+    id: 3,
+    name: 'Sara Johansen',
+    initials: 'SJ',
+    role: 'Fagdirektør',
+    department: 'Avdeling for tilsyn',
+    email: 'sara.johansen@udir.no',
+    unread: 12,
+  },
+];
+
+export const WithAvatar = meta.story({
+  args: { 'aria-label': 'Saksbehandlere' },
+  render: (args) => (
+    <DataList {...args}>
+      {caseworkers.map((person) => (
+        <DataList.Item key={person.id}>
+          {/* The name is in the title, so the avatar is only decoration */}
+          <Avatar aria-label={person.name} aria-hidden>
+            {person.initials}
+          </Avatar>
+          <DataList.Row>
+            <DataList.Title>{person.name}</DataList.Title>
+            <DataList.Value label="Stilling">{person.role}</DataList.Value>
+          </DataList.Row>
+          <DataList.Row>
+            <DataList.Value label="Avdeling">
+              {person.department}
+            </DataList.Value>
+            <DataList.Value label="E-post">{person.email}</DataList.Value>
+          </DataList.Row>
+          {person.unread > 0 && (
+            <DataList.Aside>
+              <Badge count={person.unread} maxCount={9} aria-hidden />
+              <span className="ds-sr-only">
+                {person.unread} uleste meldinger
+              </span>
+            </DataList.Aside>
+          )}
+        </DataList.Item>
+      ))}
+    </DataList>
+  ),
 });
 
 /* Læreplaner */
@@ -425,9 +692,9 @@ function SchoolRows({ school, href }: { school: School; href?: string }) {
             {school.status}
           </Tag>
         </DataList.Value>
-        <DataList.Value label="År">{school.year}</DataList.Value>
       </DataList.Row>
       <DataList.Row>
+        <DataList.Value label="År">{school.year}</DataList.Value>
         <DataList.Value label="Kommune">{school.municipality}</DataList.Value>
         <DataList.Value label="System">{school.systemName}</DataList.Value>
       </DataList.Row>
