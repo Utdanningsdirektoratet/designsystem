@@ -48,7 +48,15 @@ export function StoryCode({
           {
             id: 'tsx',
             title: tsxFile,
-            children: <Source of={of} transform={withCssImport} dark />,
+            // `Source` throws when `of` is present but undefined, so leave it out for the story
+            // in context
+            children: (
+              <Source
+                {...(of ? { of } : {})}
+                transform={withCssImport}
+                dark
+              />
+            ),
           },
           {
             id: 'css',
