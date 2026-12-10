@@ -262,6 +262,12 @@ patchedDependencies:
   # `BallongBlå.mjs` in `@udir-design/symbols`, fails in `lint:package-types`.
   # The patch decodes them as UTF-8.
   "@andrewbranch/untar.js@1.0.4": patches/@andrewbranch__untar.js@1.0.4.patch
+  # Storybook 11's server-side docgen drops every per-prop JSDoc tag except
+  # `@default`, so props tables lose their "Deprecated" notices. The patch keeps
+  # the tags and adds them back to the description for the argTypes conversion,
+  # as react-docgen-typescript did. Remove it when
+  # https://github.com/storybookjs/storybook/issues/37080 is fixed.
+  "@storybook/react@11.0.2": patches/@storybook__react@11.0.2.patch
   # glob 7, which globby 6 used, sorted the files a pattern matches. globby 11
   # returns them in the order it reads directories, which would change the
   # order of the CSS that `components.css` imports, so the patch sorts them the

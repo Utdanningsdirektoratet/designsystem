@@ -579,6 +579,7 @@ packageExtensionsChecksum: sha256-07xmg4SazmzESNQEz3OnnilKhJ9UejYKdXlUiI/HtzA=
 
 patchedDependencies:
   '@andrewbranch/untar.js@1.0.4': dd1df3710e3a728052b1b198501d63b1260c762cc8efe6c5cada7fc550064241
+  '@storybook/react@11.0.2': bf30edc79d5d8a3dd6f186e644827975e4e818516c79da0feda60e23ad9d35fb
   postcss-easy-import@^4.0.0: 8ea0043fc9d045cdfba004c33354c809c907f3114601feced2ad295737355578
   typedoc@^0.28.20: 8bf9e45413500b6dde1a2727697033f7c0cd8a277206a46d6fb87f6cbdb86575
 
@@ -9034,7 +9035,7 @@ snapshots:
   '@storybook/react-vite@11.0.2(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))':
     dependencies:
       '@storybook/builder-vite': 11.0.2(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(tsx@4.23.15)(yaml@2.9.1))
-      '@storybook/react': 11.0.2(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
+      '@storybook/react': 11.0.2(patch_hash=bf30edc79d5d8a3dd6f186e644827975e4e818516c79da0feda60e23ad9d35fb)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
@@ -9044,7 +9045,7 @@ snapshots:
       - '@types/react'
       - '@types/react-dom'
 
-  '@storybook/react@11.0.2(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
+  '@storybook/react@11.0.2(patch_hash=bf30edc79d5d8a3dd6f186e644827975e4e818516c79da0feda60e23ad9d35fb)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)

@@ -1,0 +1,57 @@
+diff --git a/dist/_node-chunks/chunk-2L7BU75J.js b/dist/_node-chunks/chunk-2L7BU75J.js
+index c5978f38e6996b78c55648f8b19ceb1dcfa44833..5f52fa1d3168342418d19e6f37816438fead375b 100644
+--- a/dist/_node-chunks/chunk-2L7BU75J.js
++++ b/dist/_node-chunks/chunk-2L7BU75J.js
+@@ -27,14 +27,21 @@ function isReactAttribute(prop) {
+ function toDocgenType({ element, ...type }) {
+   return element ? { name: "array", raw: type.name, value: toDocgenType(element) } : type;
+ }
++// The shared argTypes conversion reads JSDoc tags such as `@deprecated` out of the description,
++// so they are added back to it. `getJsDocTags` leaves out the `{type}` of `@param`/`@returns`.
++function withJsDocTags(description, jsDocTags) {
++  let lines = jsDocTags ? Object.entries(jsDocTags).flatMap(([name, texts]) => texts.map((text) => text ? `@${name} ${text}` : `@${name}`)) : [];
++  return [description, ...lines].filter(Boolean).join("\n");
++}
+ function extractArgTypesFromComponentMeta(componentMeta) {
+   if (!componentMeta)
+     return;
+   let props = Object.fromEntries(
+-    Object.entries(componentMeta.props).filter(([, prop]) => !isReactAttribute(prop)).map(([name, prop]) => [
++    Object.entries(componentMeta.props).filter(([, prop]) => !isReactAttribute(prop)).map(([name, { jsDocTags, ...prop }]) => [
+       name,
+       {
+         ...prop,
++        description: withJsDocTags(prop.description, jsDocTags),
+         type: toDocgenType(prop.type),
+         defaultValue: prop.defaultValue && { ...prop.defaultValue, computed: !1 }
+       }
+diff --git a/dist/_node-chunks/chunk-SKYB4KAK.js b/dist/_node-chunks/chunk-SKYB4KAK.js
+index 1bdbb0a3b234c7c0362ffb12ad66471c44b1d94e..aaa4e5eed8cd627b9ab2317303ed41811f5b6b6d 100644
+--- a/dist/_node-chunks/chunk-SKYB4KAK.js
++++ b/dist/_node-chunks/chunk-SKYB4KAK.js
+@@ -4737,15 +4737,24 @@ function getJSDocDefault(typescript, prop, checker) {
+     if (tag.name === "default" || tag.name === "defaultValue")
+       return typescript.displayPartsToString(tag.text) || void 0;
+ }
++function getJSDocTagsByName(typescript, prop, checker) {
++  // A Map, not an object literal: tag names such as `constructor` would hit inherited
++  // properties. `@default` is read by `getJSDocDefault`.
++  let tags = /* @__PURE__ */ new Map();
++  for (let tag of prop.getJsDocTags(checker))
++    tag.name !== "default" && tag.name !== "defaultValue" && tags.set(tag.name, [...tags.get(tag.name) ?? [], typescript.displayPartsToString(tag.text)]);
++  return tags.size > 0 ? Object.fromEntries(tags) : void 0;
++}
+ function extractPropItem(typescript, checker, prop, contextNode, defaultsMap, typeOverride) {
+   let isRequired = !!!(prop.flags & typescript.SymbolFlags.Optional), propType = typeOverride ?? checker.getTypeOfSymbolAtLocation(prop, contextNode), declaration = prop.declarations?.[0], declaredTypeNode = declaration && (typescript.isPropertySignature(declaration) || typescript.isPropertyDeclaration(declaration)) ? declaration.type : void 0, type = serializeType(typescript, checker, propType, isRequired, 0, declaredTypeNode), description = typescript.displayPartsToString(
+     prop.getDocumentationComment(checker)
+-  ), parent = getParentType(typescript, prop), declarations = getAllDeclarationParents(typescript, prop), propName = prop.getName(), destructuringDefault = defaultsMap?.get(propName), jsDocDefault = getJSDocDefault(typescript, prop, checker), defaultStr = destructuringDefault ?? jsDocDefault;
++  ), parent = getParentType(typescript, prop), declarations = getAllDeclarationParents(typescript, prop), propName = prop.getName(), destructuringDefault = defaultsMap?.get(propName), jsDocDefault = getJSDocDefault(typescript, prop, checker), defaultStr = destructuringDefault ?? jsDocDefault, jsDocTags = getJSDocTagsByName(typescript, prop, checker);
+   return {
+     name: propName,
+     required: isRequired,
+     type,
+     description,
++    ...jsDocTags ? { jsDocTags } : {},
+     defaultValue: defaultStr !== void 0 ? { value: defaultStr } : null,
+     parent,
+     declarations
