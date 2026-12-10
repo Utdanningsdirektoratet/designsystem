@@ -60,7 +60,7 @@
     }
 
     &:hover {
-      color: var(--ds-color-text-subtle);
+      color: var(--ds-color-neutral-text-subtle);
     }
 
     /* IDLE */
@@ -243,7 +243,7 @@
       gap: var(--ds-size-2);
       position: relative;
       &:hover {
-        color: var(--ds-color-text-subtle);
+        color: var(--ds-color-neutral-text-subtle);
       }
 
       /* Group icon */
@@ -345,7 +345,7 @@
       &::after {
         content: attr(data-active-step-label);
         display: block;
-        color: var(--ds-color-text-subtle);
+        color: var(--ds-color-neutral-text-subtle);
         opacity: 0;
         height: 0;
         overflow: hidden;
@@ -402,7 +402,7 @@
           height: var(--uds-form-navigation-connector);
           transform: translateX(-50%);
           width: 1px;
-          background-color: var(--ds-color-border-default);
+          background-color: var(--ds-color-neutral-border-default);
         }
       }
 
@@ -415,7 +415,7 @@
         transform: translateX(-50%);
         min-height: var(--uds-form-navigation-connector);
         width: 1px;
-        background-color: var(--ds-color-border-default);
+        background-color: var(--ds-color-neutral-border-default);
       }
 
       &:last-of-type::after {

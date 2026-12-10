@@ -16,7 +16,7 @@
   box-sizing: border-box;
   height: var(--udsc-header-height);
   padding: var(--udsc-header-padding);
-  background-color: var(--ds-color-background-default);
+  background-color: var(--ds-color-neutral-background-default);
   transform: translateY(0);
   z-index: 10;
 
@@ -69,7 +69,7 @@
     transition: width 300ms ease-out;
 
     ::placeholder {
-      color: var(--ds-color-text-default);
+      color: var(--ds-color-neutral-text-default);
     }
 
     > input {
@@ -79,7 +79,7 @@
     &:focus-within,
     &:has(input:not(:placeholder-shown)) {
       ::placeholder {
-        color: var(--ds-color-text-subtle);
+        color: var(--ds-color-neutral-text-subtle);
       }
       width: calc(var(--ds-size-18) * 4);
       > input {
@@ -90,8 +90,8 @@
     &:not(:focus-within):not(:has(input:not(:placeholder-shown))) {
       @media (hover: hover) and (pointer: fine) {
         &:hover > input {
-          background-color: var(--ds-color-surface-hover);
-          color: var(--ds-color-text-subtle);
+          background-color: var(--ds-color-neutral-surface-hover);
+          color: var(--ds-color-neutral-text-subtle);
           cursor: pointer;
         }
       }
@@ -139,7 +139,7 @@
     inset-block-start: var(--udsc-header-height);
     max-height: 0;
     overflow: hidden;
-    background-color: var(--ds-color-background-default);
+    background-color: var(--ds-color-neutral-background-default);
     inset-inline-start: 0;
 
     & ul {

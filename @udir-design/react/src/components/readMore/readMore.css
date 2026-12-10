@@ -54,7 +54,7 @@
       inset: 0 var(--ds-size-5);
       transform: translateX(-50%);
       width: var(--ds-border-width-default);
-      background-color: var(--ds-color-border-subtle);
+      background-color: var(--ds-color-neutral-border-subtle);
     }
   }
 

@@ -117,7 +117,9 @@
     align-items: center;
     gap: var(--ds-size-2);
     --dsc-card-border-style: dashed;
-    --dsc-card-border-color: var(--ds-color-border-strong);
+    --dsc-card-border-color: var(--ds-color-neutral-border-strong);
+    --dsc-card-color: var(--ds-color-neutral-text-default);
+    background: var(--ds-color-neutral-surface-default);
   }
 
   /* Positioning context for the trigger's input overlay */
@@ -147,11 +149,11 @@
   }
 
   &[data-drag-global]:not([data-drag-active]) > .ds-card {
-    background: var(--ds-color-surface-tinted);
+    background: var(--ds-color-neutral-surface-tinted);
   }
 
   &[data-drag-active] > .ds-card {
-    background: var(--ds-color-surface-active);
+    background: var(--ds-color-neutral-surface-active);
     --dsc-card-border-style: solid;
   }
 
