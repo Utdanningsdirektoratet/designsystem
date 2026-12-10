@@ -1,6 +1,6 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import { INITIAL_VIEWPORTS } from 'storybook/viewport';
-import { CssToggle } from '.storybook/docs/components';
+import { CodeToggle } from '.storybook/docs/components';
 
 import * as SidevisningStories from './Sidevisning.stories';
 import sidevisningCss from './sidevisning-preview.module.css?raw';
@@ -17,7 +17,16 @@ Sidevisningen bør gjøre det mulig å navigere fram og tilbake mellom sider, ve
 
 <Canvas of={SidevisningStories.Preview} />
 
-<CssToggle code={sidevisningCss} />
+<CodeToggle
+  label="CSS kildekode"
+  files={[
+    {
+      name: 'sidevisning-preview.module.css',
+      code: sidevisningCss,
+      language: 'css',
+    },
+  ]}
+/>
 
 ## Sidenavigasjon
 

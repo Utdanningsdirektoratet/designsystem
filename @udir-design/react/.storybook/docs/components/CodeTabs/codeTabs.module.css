@@ -1,0 +1,4 @@
+/* As in Storybook's props table, which otherwise lets the tabs fill the available height */
+.tabs {
+  height: fit-content;
+}
