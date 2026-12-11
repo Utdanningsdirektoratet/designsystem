@@ -5950,7 +5950,7 @@
       "id": "aktivitet-7-2262-426611",
       "categoryId": "barnehage",
       "nodeId": "2262:426611",
-      "name": "aktivitet-7",
+      "name": "aktivitet-7a",
       "variants": [
         {
           "id": "aktivitet-7-2262-426612",
@@ -61223,6 +61223,428 @@
             "Bakgrunn": "Ja"
           },
           "componentId": "7033:193905"
+        }
+      ]
+    },
+    {
+      "id": "aktivitet-7b-5231-156016",
+      "categoryId": "barnehage",
+      "nodeId": "5231:156016",
+      "name": "aktivitet-7b",
+      "variants": [
+        {
+          "id": "aktivitet-7b-5231-156017",
+          "nodeId": "5231:156017",
+          "name": "Geometrisk form: Ja, Format: Landskap (16:9), Fargetema: brun, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Landskap (16:9)",
+            "Fargetema": "brun",
+            "Bakgrunn": "Ja"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-156174",
+          "nodeId": "5231:156174",
+          "name": "Geometrisk form: Ja, Format: Landskap (16:9), Fargetema: brun, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Landskap (16:9)",
+            "Fargetema": "brun",
+            "Bakgrunn": "Nei"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-156331",
+          "nodeId": "5231:156331",
+          "name": "Geometrisk form: Ja, Format: Landskap (16:9), Fargetema: blå, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Landskap (16:9)",
+            "Fargetema": "blå",
+            "Bakgrunn": "Ja"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-156488",
+          "nodeId": "5231:156488",
+          "name": "Geometrisk form: Ja, Format: Landskap (16:9), Fargetema: blå, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Landskap (16:9)",
+            "Fargetema": "blå",
+            "Bakgrunn": "Nei"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-156645",
+          "nodeId": "5231:156645",
+          "name": "Geometrisk form: Ja, Format: Landskap (16:9), Fargetema: grønn, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Landskap (16:9)",
+            "Fargetema": "grønn",
+            "Bakgrunn": "Ja"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-156802",
+          "nodeId": "5231:156802",
+          "name": "Geometrisk form: Ja, Format: Landskap (16:9), Fargetema: grønn, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Landskap (16:9)",
+            "Fargetema": "grønn",
+            "Bakgrunn": "Nei"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-156959",
+          "nodeId": "5231:156959",
+          "name": "Geometrisk form: Ja, Format: Portrett (4:5), Fargetema: brun, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Portrett (4:5)",
+            "Fargetema": "brun",
+            "Bakgrunn": "Ja"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-157114",
+          "nodeId": "5231:157114",
+          "name": "Geometrisk form: Ja, Format: Portrett (4:5), Fargetema: brun, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Portrett (4:5)",
+            "Fargetema": "brun",
+            "Bakgrunn": "Nei"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-157269",
+          "nodeId": "5231:157269",
+          "name": "Geometrisk form: Ja, Format: Portrett (4:5), Fargetema: blå, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Portrett (4:5)",
+            "Fargetema": "blå",
+            "Bakgrunn": "Ja"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-157424",
+          "nodeId": "5231:157424",
+          "name": "Geometrisk form: Ja, Format: Portrett (4:5), Fargetema: blå, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Portrett (4:5)",
+            "Fargetema": "blå",
+            "Bakgrunn": "Nei"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-157579",
+          "nodeId": "5231:157579",
+          "name": "Geometrisk form: Ja, Format: Portrett (4:5), Fargetema: grønn, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Portrett (4:5)",
+            "Fargetema": "grønn",
+            "Bakgrunn": "Ja"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-157734",
+          "nodeId": "5231:157734",
+          "name": "Geometrisk form: Ja, Format: Portrett (4:5), Fargetema: grønn, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Portrett (4:5)",
+            "Fargetema": "grønn",
+            "Bakgrunn": "Nei"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-157889",
+          "nodeId": "5231:157889",
+          "name": "Geometrisk form: Ja, Format: Kvadrat (1:1), Fargetema: brun, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Kvadrat (1:1)",
+            "Fargetema": "brun",
+            "Bakgrunn": "Ja"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-158044",
+          "nodeId": "5231:158044",
+          "name": "Geometrisk form: Ja, Format: Kvadrat (1:1), Fargetema: brun, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Kvadrat (1:1)",
+            "Fargetema": "brun",
+            "Bakgrunn": "Nei"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-158199",
+          "nodeId": "5231:158199",
+          "name": "Geometrisk form: Ja, Format: Kvadrat (1:1), Fargetema: blå, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Kvadrat (1:1)",
+            "Fargetema": "blå",
+            "Bakgrunn": "Ja"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-158354",
+          "nodeId": "5231:158354",
+          "name": "Geometrisk form: Ja, Format: Kvadrat (1:1), Fargetema: blå, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Kvadrat (1:1)",
+            "Fargetema": "blå",
+            "Bakgrunn": "Nei"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-158509",
+          "nodeId": "5231:158509",
+          "name": "Geometrisk form: Ja, Format: Kvadrat (1:1), Fargetema: grønn, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Kvadrat (1:1)",
+            "Fargetema": "grønn",
+            "Bakgrunn": "Ja"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-158664",
+          "nodeId": "5231:158664",
+          "name": "Geometrisk form: Ja, Format: Kvadrat (1:1), Fargetema: grønn, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Ja",
+            "Format": "Kvadrat (1:1)",
+            "Fargetema": "grønn",
+            "Bakgrunn": "Nei"
+          }
+        },
+        {
+          "id": "aktivitet-7b-5231-158819",
+          "nodeId": "5231:158819",
+          "name": "Geometrisk form: Nei, Format: Portrett (4:5), Fargetema: grønn, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Portrett (4:5)",
+            "Fargetema": "grønn",
+            "Bakgrunn": "Ja"
+          },
+          "componentId": "5231:157579"
+        },
+        {
+          "id": "aktivitet-7b-5231-158820",
+          "nodeId": "5231:158820",
+          "name": "Geometrisk form: Nei, Format: Kvadrat (1:1), Fargetema: grønn, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Kvadrat (1:1)",
+            "Fargetema": "grønn",
+            "Bakgrunn": "Ja"
+          },
+          "componentId": "5231:158509"
+        },
+        {
+          "id": "aktivitet-7b-5231-158821",
+          "nodeId": "5231:158821",
+          "name": "Geometrisk form: Nei, Format: Portrett (4:5), Fargetema: grønn, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Portrett (4:5)",
+            "Fargetema": "grønn",
+            "Bakgrunn": "Nei"
+          },
+          "componentId": "5231:157734"
+        },
+        {
+          "id": "aktivitet-7b-5231-158822",
+          "nodeId": "5231:158822",
+          "name": "Geometrisk form: Nei, Format: Kvadrat (1:1), Fargetema: grønn, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Kvadrat (1:1)",
+            "Fargetema": "grønn",
+            "Bakgrunn": "Nei"
+          },
+          "componentId": "5231:158664"
+        },
+        {
+          "id": "aktivitet-7b-5231-158823",
+          "nodeId": "5231:158823",
+          "name": "Geometrisk form: Nei, Format: Portrett (4:5), Fargetema: blå, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Portrett (4:5)",
+            "Fargetema": "blå",
+            "Bakgrunn": "Ja"
+          },
+          "componentId": "5231:157269"
+        },
+        {
+          "id": "aktivitet-7b-5231-158824",
+          "nodeId": "5231:158824",
+          "name": "Geometrisk form: Nei, Format: Portrett (4:5), Fargetema: blå, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Portrett (4:5)",
+            "Fargetema": "blå",
+            "Bakgrunn": "Nei"
+          },
+          "componentId": "5231:157424"
+        },
+        {
+          "id": "aktivitet-7b-5231-158825",
+          "nodeId": "5231:158825",
+          "name": "Geometrisk form: Nei, Format: Kvadrat (1:1), Fargetema: blå, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Kvadrat (1:1)",
+            "Fargetema": "blå",
+            "Bakgrunn": "Ja"
+          },
+          "componentId": "5231:158199"
+        },
+        {
+          "id": "aktivitet-7b-5231-158826",
+          "nodeId": "5231:158826",
+          "name": "Geometrisk form: Nei, Format: Kvadrat (1:1), Fargetema: blå, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Kvadrat (1:1)",
+            "Fargetema": "blå",
+            "Bakgrunn": "Nei"
+          },
+          "componentId": "5231:158354"
+        },
+        {
+          "id": "aktivitet-7b-5231-158827",
+          "nodeId": "5231:158827",
+          "name": "Geometrisk form: Nei, Format: Portrett (4:5), Fargetema: brun, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Portrett (4:5)",
+            "Fargetema": "brun",
+            "Bakgrunn": "Ja"
+          },
+          "componentId": "5231:156959"
+        },
+        {
+          "id": "aktivitet-7b-5231-158828",
+          "nodeId": "5231:158828",
+          "name": "Geometrisk form: Nei, Format: Portrett (4:5), Fargetema: brun, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Portrett (4:5)",
+            "Fargetema": "brun",
+            "Bakgrunn": "Nei"
+          },
+          "componentId": "5231:157114"
+        },
+        {
+          "id": "aktivitet-7b-5231-158829",
+          "nodeId": "5231:158829",
+          "name": "Geometrisk form: Nei, Format: Kvadrat (1:1), Fargetema: brun, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Kvadrat (1:1)",
+            "Fargetema": "brun",
+            "Bakgrunn": "Ja"
+          },
+          "componentId": "5231:157889"
+        },
+        {
+          "id": "aktivitet-7b-5231-158830",
+          "nodeId": "5231:158830",
+          "name": "Geometrisk form: Nei, Format: Kvadrat (1:1), Fargetema: brun, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Kvadrat (1:1)",
+            "Fargetema": "brun",
+            "Bakgrunn": "Nei"
+          },
+          "componentId": "5231:158044"
+        },
+        {
+          "id": "aktivitet-7b-5231-158831",
+          "nodeId": "5231:158831",
+          "name": "Geometrisk form: Nei, Format: Landskap (16:9), Fargetema: grønn, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Landskap (16:9)",
+            "Fargetema": "grønn",
+            "Bakgrunn": "Nei"
+          },
+          "componentId": "5231:156802"
+        },
+        {
+          "id": "aktivitet-7b-5231-158832",
+          "nodeId": "5231:158832",
+          "name": "Geometrisk form: Nei, Format: Landskap (16:9), Fargetema: blå, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Landskap (16:9)",
+            "Fargetema": "blå",
+            "Bakgrunn": "Nei"
+          },
+          "componentId": "5231:156488"
+        },
+        {
+          "id": "aktivitet-7b-5231-158833",
+          "nodeId": "5231:158833",
+          "name": "Geometrisk form: Nei, Format: Landskap (16:9), Fargetema: brun, Bakgrunn: Nei",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Landskap (16:9)",
+            "Fargetema": "brun",
+            "Bakgrunn": "Nei"
+          },
+          "componentId": "5231:156174"
+        },
+        {
+          "id": "aktivitet-7b-5231-158834",
+          "nodeId": "5231:158834",
+          "name": "Geometrisk form: Nei, Format: Landskap (16:9), Fargetema: grønn, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Landskap (16:9)",
+            "Fargetema": "grønn",
+            "Bakgrunn": "Ja"
+          },
+          "componentId": "5231:156645"
+        },
+        {
+          "id": "aktivitet-7b-5231-158835",
+          "nodeId": "5231:158835",
+          "name": "Geometrisk form: Nei, Format: Landskap (16:9), Fargetema: blå, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Landskap (16:9)",
+            "Fargetema": "blå",
+            "Bakgrunn": "Ja"
+          },
+          "componentId": "5231:156331"
+        },
+        {
+          "id": "aktivitet-7b-5231-158836",
+          "nodeId": "5231:158836",
+          "name": "Geometrisk form: Nei, Format: Landskap (16:9), Fargetema: brun, Bakgrunn: Ja",
+          "properties": {
+            "Geometrisk form": "Nei",
+            "Format": "Landskap (16:9)",
+            "Fargetema": "brun",
+            "Bakgrunn": "Ja"
+          },
+          "componentId": "5231:156017"
         }
       ]
     }
