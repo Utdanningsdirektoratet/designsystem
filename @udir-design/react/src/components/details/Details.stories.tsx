@@ -5,7 +5,6 @@ import { ChevronDownUpIcon, ChevronUpDownIcon } from '@udir-design/icons';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
 import { makeStoryTransformer } from '.storybook/utils/makeStoryTransformer';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Button } from '../button/Button';
 import type { CardProps } from '../card/Card';
 import { Card } from '../card/Card';
@@ -238,7 +237,6 @@ export const InCardWithColor = meta.story({
 });
 
 export const Controlled = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render(args) {
     const [open1, setOpen1] = useState(false);
     const [open2, setOpen2] = useState(false);

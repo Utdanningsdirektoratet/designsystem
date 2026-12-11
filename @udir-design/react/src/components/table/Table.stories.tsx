@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Checkbox } from 'src/components/checkbox';
 import { Tag } from 'src/components/tag';
 import { Textfield } from 'src/components/textfield';
@@ -318,7 +317,6 @@ const tagColor = (status: string) => {
 };
 
 export const Sortable = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render(args) {
     const [sortField, setSortField] = useState<
       keyof (typeof dummyData)[0] | null
@@ -747,7 +745,6 @@ const dummyDataKommune = [
 
 export const FixedTable = meta.story({
   parameters: {
-    docs: advancedCodeDocs,
     css: css`
       .table-fixed-table {
         table-layout: fixed;

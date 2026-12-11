@@ -1,7 +1,6 @@
 import { type ChangeEvent, useEffect, useState } from 'react';
 import { withResponsiveDataSize } from '.storybook/decorators/withResponsiveDataSize';
 import preview from '.storybook/preview';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Field } from 'src/components/field/Field';
 import { Pagination } from 'src/components/pagination/Pagination';
 import { Select } from 'src/components/select/Select';
@@ -26,7 +25,6 @@ const meta = preview.meta({
 });
 
 export const Preview = meta.story({
-  parameters: { docs: advancedCodeDocs },
   args: {
     zebra: true,
     stickyHeader: false,

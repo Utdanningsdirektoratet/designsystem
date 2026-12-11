@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { withResponsiveDataSize } from '.storybook/decorators/withResponsiveDataSize';
 import preview from '.storybook/preview';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Table, type TableHeaderCellProps } from 'src/components/table';
 import { CompactGrade as Grade, compactGrades as grades } from '../grades';
 
@@ -35,7 +34,6 @@ export const Preview = meta.story({
     tintedRowHeader: false,
     'data-color': 'neutral',
   },
-  parameters: { docs: advancedCodeDocs },
   render: (args) => {
     const [sortField, setSortField] = useState<SortField | null>(null);
     const [sortDirection, setSortDirection] =

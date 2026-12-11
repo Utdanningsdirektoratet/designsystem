@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Button } from '../button/Button';
 import { Field } from '../field/Field';
 import { Heading } from '../typography/heading/Heading';
@@ -119,7 +118,6 @@ export const Controlled = meta.story({
       flexDirection: 'column',
       gap: 'var(--ds-size-2)',
     },
-    docs: advancedCodeDocs,
     css: css`
       .input-controlled-main {
         display: flex;

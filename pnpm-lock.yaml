@@ -522,9 +522,6 @@ catalogs:
     turbo:
       specifier: ^2.11.13
       version: 2.11.13
-    type-fest:
-      specifier: ^5.10.0
-      version: 5.10.0
     typedoc:
       specifier: ^0.28.20
       version: 0.28.20
@@ -1035,9 +1032,6 @@ importers:
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
-      type-fest:
-        specifier: 'catalog:'
-        version: 5.10.0
       typedoc:
         specifier: 'catalog:'
         version: 0.28.20(patch_hash=8bf9e45413500b6dde1a2727697033f7c0cd8a277206a46d6fb87f6cbdb86575)(@typescript/typescript6@6.0.2)

@@ -1,7 +1,6 @@
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
 import { expectLanguageVariables } from '.storybook/utils/expectLanguageVariables';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { useCheckboxGroup } from 'src/hooks/useCheckboxGroup';
 import { useRadioGroup } from 'src/hooks/useRadioGroup';
 import { Card } from '../card/Card';
@@ -159,7 +158,6 @@ export const SingleRequiredField = meta.story({
 });
 
 export const FieldsetCheckboxes = meta.story({
-  parameters: { docs: advancedCodeDocs },
   args: { showSummary: false },
   render: (args) => {
     const { getCheckboxProps, validationMessageProps } = useCheckboxGroup({
@@ -193,7 +191,6 @@ export const FieldsetCheckboxes = meta.story({
 });
 
 export const FieldsetRadios = meta.story({
-  parameters: { docs: advancedCodeDocs },
   args: { showSummary: false },
   render: (args) => {
     const ageGroups = [

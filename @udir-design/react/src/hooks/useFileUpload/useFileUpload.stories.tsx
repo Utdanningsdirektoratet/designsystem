@@ -4,7 +4,6 @@ import { useDropzone } from 'react-dropzone';
 import { expect, userEvent, within } from 'storybook/test';
 import preview from '.storybook/preview';
 import type { DecoratorType } from '.storybook/types';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Button } from 'src/components/button';
 import { ErrorSummary } from 'src/components/errorSummary';
 import { FileUpload } from 'src/components/fileUpload';
@@ -34,7 +33,6 @@ const ErrorMessages = new Map<string, string>([
 ]);
 
 export const SubmittingWithErrors = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: () => {
     const [receipt, setReceipt] = useState<string>();
     const [attempted, setAttempted] = useState(false);

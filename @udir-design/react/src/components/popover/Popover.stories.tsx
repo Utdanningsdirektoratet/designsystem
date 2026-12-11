@@ -3,7 +3,6 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { MultiplyIcon, TrashIcon } from '@udir-design/icons';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Button } from '../button/Button';
 import { Paragraph } from '../typography/paragraph/Paragraph';
 import { Popover } from './Popover';
@@ -321,7 +320,6 @@ export const Controlled = meta.story({
         margin-top: var(--ds-size-2);
       }
     `,
-    docs: advancedCodeDocs,
   },
   render: (args) => {
     const [open, setOpen] = useState(false);
@@ -361,7 +359,6 @@ export const WithoutContext = meta.story({
         margin-top: var(--ds-size-2);
       }
     `,
-    docs: advancedCodeDocs,
   },
   render: (args) => {
     const [open, setOpen] = useState(false);

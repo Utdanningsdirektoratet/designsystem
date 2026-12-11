@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import preview from '.storybook/preview';
-import { formatReactSource } from '.storybook/utils/sourceTransformers';
 import { Button } from '../button';
 import { Link } from '../link';
 import { Alert } from './';
@@ -110,11 +109,6 @@ export const WrongLiveRegion = meta.story({
     docs: {
       canvas: {
         sourceState: 'shown',
-      },
-      source: {
-        // Ensure we show the actual code, and not the initially rendered output
-        type: 'code',
-        transform: formatReactSource,
       },
     },
     customStyles: {

@@ -28,13 +28,19 @@ export function StoryCode({
   // Named like the repo's own component files, such as `ProgressBar.tsx` and `progressBar.css`
   const tsxFile = `${camelcase(name, { pascalCase: true })}.tsx`;
   const cssFile = `${camelcase(name)}.css`;
-  // The JSX imports the CSS file, as it would in an app
+  // The JSX imports the CSS file, as it would in an app, after the imports of packages that
+  // the snippet starts with
   const withCssImport: NonNullable<SourceProps['transform']> = async (
     code,
     context,
   ) => {
     const transformed = transform ? await transform(code, context) : code;
-    return `import './${cssFile}';\n\n${transformed}`;
+    const cssImport = `import './${cssFile}';`;
+    const [, packageImports, rest] =
+      /^((?:import [^;]+;\n)+)\n([\s\S]*)$/.exec(transformed) ?? [];
+    return packageImports === undefined || rest === undefined
+      ? `${cssImport}\n\n${transformed}`
+      : `${packageImports}${cssImport}\n\n${rest}`;
   };
 
   return (

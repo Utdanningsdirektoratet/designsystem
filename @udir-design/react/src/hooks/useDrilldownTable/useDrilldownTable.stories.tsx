@@ -3,7 +3,6 @@ import { useMemo, useRef, useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 import preview from '.storybook/preview';
 import { expectLanguageVariables } from '.storybook/utils/expectLanguageVariables';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Table } from 'src/components/table';
 import { useDrilldownTable } from './useDrilldownTable';
 
@@ -72,7 +71,6 @@ const nasjonalePrøverData = toTree([
 ]);
 
 export const Preview = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: () => {
     const tbodyRef = useRef<HTMLTableSectionElement>(null);
     useDrilldownTable(tbodyRef);

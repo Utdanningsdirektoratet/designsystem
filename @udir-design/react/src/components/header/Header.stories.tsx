@@ -4,7 +4,6 @@ import { BriefcaseIcon, LanguageIcon, LeaveIcon } from '@udir-design/icons';
 import { withResponsiveDataSize } from '.storybook/decorators/withResponsiveDataSize';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Avatar } from 'src/components/avatar';
 import { Badge } from 'src/components/badge';
 import { Button } from 'src/components/button';
@@ -202,7 +201,6 @@ export const WithUserButton_Test = meta.story({
 });
 
 export const WithSearch = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render(args) {
     const [value, setValue] = useState('');
     return (
@@ -657,7 +655,6 @@ export const WithNavigationLinksAndMenu = meta.story({
 
 export const LongApplicationName = meta.story({
   parameters: {
-    docs: advancedCodeDocs,
     css: css`
       @media (max-width: 30rem) {
         .uds-header__logo > :last-child {
@@ -702,9 +699,6 @@ export const WithTag = meta.story({
 });
 
 export const WithLanguagePicker = meta.story({
-  parameters: {
-    docs: advancedCodeDocs,
-  },
   render(args) {
     const languages = ['nb', 'nn', 'se', 'en'] as const;
     type Language = (typeof languages)[number];
@@ -756,9 +750,6 @@ export const WithLanguagePicker = meta.story({
 });
 
 export const WithTwoLanguages = meta.story({
-  parameters: {
-    docs: advancedCodeDocs,
-  },
   render(args) {
     const [language, setLanguage] = useState<'nb' | 'nn'>('nb');
     const text = {

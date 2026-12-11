@@ -14,7 +14,6 @@ import {
 import { withResponsiveDataSize } from '.storybook/decorators/withResponsiveDataSize';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Details } from 'src/components/details';
 import { Dialog } from 'src/components/dialog';
 import { Fieldset } from 'src/components/fieldset';
@@ -60,7 +59,6 @@ const meta = preview.meta({
     componentOrigin: {
       originator: 'self',
     },
-    docs: advancedCodeDocs,
   },
   decorators: [withResponsiveDataSize, WithInertInitialRender],
 });

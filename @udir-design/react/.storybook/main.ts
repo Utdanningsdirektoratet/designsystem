@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import type { Plugin, UserConfig } from 'vite';
 import { servePagefindIndexPlugin } from './search/servePagefindIndex.js';
 import { createTierIndexers } from './utils/createTierIndexers.js';
+import { withStoryImports } from './utils/storyDocsImports.js';
 import { storySourceLocationPlugin } from './utils/storySourceLocationPlugin.js';
 
 export default defineMain({
@@ -69,6 +70,8 @@ export default defineMain({
       ),
     },
   ],
+
+  experimental_storyDocsProvider: withStoryImports,
 
   async viteFinal(cfg) {
     const { mergeConfig } = await import('vite');

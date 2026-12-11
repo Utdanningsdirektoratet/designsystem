@@ -10,6 +10,9 @@ export const docsParameters: DocsTypes['parameters']['docs'] & {
 } = {
   lang: 'nb',
   container: DocsContainer,
+  // Show Storybook's generated snippet for every story, also those whose `render` takes no args.
+  // Otherwise those show the source of the whole story object, `play` function included.
+  source: { type: 'dynamic' },
   // Configure the table of contents
   toc: {
     title: 'På denne siden',

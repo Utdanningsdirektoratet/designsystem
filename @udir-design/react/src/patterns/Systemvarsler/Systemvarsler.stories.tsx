@@ -2,7 +2,6 @@ import { RefreshIcon } from '@storybook/icons';
 import { useEffect, useState } from 'react';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Field } from 'src/components/field';
 import { Footer } from 'src/components/footer';
 import { Textfield } from 'src/components/textfield/Textfield';
@@ -34,7 +33,6 @@ const meta = preview.meta({
       ),
     },
     layout: 'fullscreen',
-    docs: advancedCodeDocs,
     customStyles: {
       padding: 0,
       display: 'flex',

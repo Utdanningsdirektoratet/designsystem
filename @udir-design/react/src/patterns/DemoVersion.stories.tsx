@@ -5,7 +5,6 @@ import {
 } from '.storybook/decorators/WithInertInitialRender';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Alert } from 'src/components/alert';
 import { Button } from 'src/components/button';
 import { Card } from 'src/components/card';
@@ -29,7 +28,6 @@ const meta = preview.meta({
 export const Preview = meta.story({
   args: {},
   parameters: {
-    docs: advancedCodeDocs,
     layout: 'fullscreen',
     customStyles: {
       height: 'auto',

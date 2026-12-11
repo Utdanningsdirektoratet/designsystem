@@ -3,7 +3,6 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { WithInertInitialRender } from '.storybook/decorators/WithInertInitialRender';
 import { withScrollHashBehavior } from '.storybook/decorators/withScrollHashBehavior';
 import preview from '.storybook/preview';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Button } from 'src/components/button';
 import { Textfield } from 'src/components/textfield';
 import {
@@ -126,7 +125,6 @@ export const WithForm = meta.story({
 
 export const ShowHide = meta.story({
   parameters: {
-    docs: advancedCodeDocs,
     customStyles: {
       display: 'flex',
       flexDirection: 'column',

@@ -3,7 +3,6 @@ import { useRef, useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Button } from '../button/Button';
 import { Checkbox } from '../checkbox/Checkbox';
 import { Field } from '../field/Field';
@@ -202,7 +201,6 @@ export const WithoutDialogTriggerContextWithCommand = meta.story({
 });
 
 export const DialogWithOpenProp = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render(args) {
     const [open, setOpen] = useState(false);
 
@@ -341,7 +339,6 @@ export const WithHeaderAndFooter = meta.story({
 
 export const DialogWithForm = meta.story({
   parameters: {
-    docs: advancedCodeDocs,
     css: css`
       .dialog-with-form-button__group {
         display: flex;

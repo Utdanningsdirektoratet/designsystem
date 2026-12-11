@@ -6,7 +6,6 @@ import { NotePencilIcon } from '@udir-design/icons';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
 import { expectLanguageVariables } from '.storybook/utils/expectLanguageVariables';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Alert } from 'src/components/alert';
 import { Button } from 'src/components/button';
 import { Checkbox } from 'src/components/checkbox';
@@ -55,7 +54,6 @@ const meta = preview.meta({
 
 export const Preview = meta.story({
   parameters: {
-    docs: advancedCodeDocs,
     css: css`
       .file-upload-preview-main {
         display: flex;
@@ -139,7 +137,6 @@ export const Readonly = meta.story({
 type Entry = { id: string; file: File; loading?: boolean; error?: string };
 
 export const ExampleDropZone = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: (args) => {
     // Accepted and rejected files go in the same list: to the user they are
     // both files that were dropped, and one of them did not work. The id is per
@@ -290,7 +287,6 @@ export const ExampleDropzoneWithExplicitSize = ExampleDropZone.extend({
 
 export const TooManyFiles = meta.story({
   parameters: {
-    docs: advancedCodeDocs,
     css: css`
       .file-upload-too-many-files-main {
         display: flex;
@@ -364,7 +360,6 @@ const ErrorMessages = new Map<string, string>([
 
 export const ExampleTrigger = meta.story({
   parameters: {
-    docs: advancedCodeDocs,
     css: css`
       .file-upload-example-trigger-main {
         display: flex;
@@ -511,7 +506,6 @@ export const DropzonePseudoStates = meta.story({
 
 export const ExampleItems = meta.story({
   parameters: {
-    docs: advancedCodeDocs,
     css: css`
       .file-upload-example-items-main {
         display: flex;
@@ -672,7 +666,6 @@ export const ExampleItems_Test = ExampleItems.extend({
 });
 
 export const ItemLink = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: () => {
     return (
       <FileUpload.List>
@@ -686,7 +679,6 @@ export const ItemLink = meta.story({
 });
 
 export const ItemDescription = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: () => {
     return (
       <FileUpload.List>
@@ -700,7 +692,6 @@ export const ItemDescription = meta.story({
 });
 
 export const ItemDescriptionWithFileSize = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: () => {
     return (
       <FileUpload.List>
@@ -720,7 +711,6 @@ export const ItemDescriptionWithFileSize = meta.story({
 });
 
 export const ItemWithoutDescription = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: () => {
     return (
       <FileUpload.List>
@@ -734,7 +724,6 @@ export const ItemWithoutDescription = meta.story({
 });
 
 export const ItemError = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: () => {
     return (
       <FileUpload.List>
@@ -748,7 +737,6 @@ export const ItemError = meta.story({
 });
 
 export const ItemSuccess = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: () => {
     return (
       <FileUpload.List>
@@ -762,7 +750,6 @@ export const ItemSuccess = meta.story({
 });
 
 export const ItemLoading = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: () => {
     return (
       <FileUpload.List>
@@ -776,7 +763,6 @@ export const ItemLoading = meta.story({
 });
 
 export const ItemLoadingText = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: () => {
     return (
       <FileUpload.List>
@@ -791,7 +777,6 @@ export const ItemLoadingText = meta.story({
 });
 
 export const ItemRemoveButton = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: () => {
     const [files, setFiles] = useState([
       { id: 'soknad', name: 'soknad.pdf', size: 300000 },
@@ -814,7 +799,6 @@ export const ItemRemoveButton = meta.story({
 });
 
 export const ItemDownloadButton = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: () => {
     const [entries, setEntries] = useState(() => [
       {
@@ -848,7 +832,6 @@ export const ItemDownloadButton = meta.story({
 });
 
 export const ItemReadonly = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: () => {
     const file = new File([new Uint8Array(300000)], 'vedtak.pdf', {
       type: 'application/pdf',
@@ -873,7 +856,6 @@ export const ItemReadonly = meta.story({
 });
 
 export const ItemActions = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: () => {
     const pdf = (name: string) =>
       new File([new Uint8Array(300000)], name, { type: 'application/pdf' });
@@ -968,7 +950,6 @@ export const ItemActions_Test = ItemActions.extend({
 });
 
 export const CustomItemButton = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: () => {
     const pdf = (name: string) =>
       new File([new Uint8Array(300000)], name, { type: 'application/pdf' });
@@ -1352,7 +1333,6 @@ export const ItemsInDialog_Test = ItemsInDialog.extend({
 
 export const Upload = meta.story({
   parameters: {
-    docs: advancedCodeDocs,
     css: css`
       .file-upload-upload-main {
         display: flex;
@@ -1442,7 +1422,6 @@ export const Upload_Test = Upload.extend({
 });
 
 export const CompactList = meta.story({
-  parameters: { docs: advancedCodeDocs },
   args: {
     'data-size': 'md',
   },
@@ -1690,7 +1669,6 @@ export const ItemStates = meta.story({
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export const UploadAndValidate = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: function UploadAndValidate() {
     const { entries, files, add, addRejected, update, remove, hasErrors } =
       useFileUpload();

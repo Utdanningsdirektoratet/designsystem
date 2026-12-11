@@ -4,7 +4,6 @@ import { expect, waitFor } from 'storybook/test';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
 import { expectLanguageVariables } from '.storybook/utils/expectLanguageVariables';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Input } from '../input/Input';
 import { Textarea } from '../textarea/Textarea';
 import { Label } from '../typography/label/Label';
@@ -115,7 +114,6 @@ export const Counter = meta.story({
 });
 
 export const Format = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render: (args) => {
     const [nationalIdentityNumber, setNationalIdentityNumber] =
       useState<string>('');

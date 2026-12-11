@@ -13,7 +13,6 @@ import {
   TrashFillIcon,
 } from '@udir-design/icons';
 import preview from '.storybook/preview';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Avatar } from 'src/components/avatar';
 import { Badge } from 'src/components/badge';
 import { Button } from 'src/components/button';
@@ -235,7 +234,6 @@ export const Selected = meta.story({
 export const Controlled = meta.story({
   parameters: {
     customStyles: { story: { height: 402 } },
-    docs: advancedCodeDocs,
   },
   render(args) {
     const [open, setOpen] = useState(false);
@@ -291,7 +289,6 @@ export const Controlled = meta.story({
 export const ControlledWithoutContext = meta.story({
   parameters: {
     customStyles: { story: { height: 402 } },
-    docs: advancedCodeDocs,
   },
   render(args) {
     const [open, setOpen] = useState(false);

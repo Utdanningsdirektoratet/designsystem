@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Button } from 'src/components/button';
 import { Divider } from 'src/components/divider';
 import { Paragraph } from 'src/components/typography/paragraph';
@@ -96,9 +95,6 @@ export const Counter = meta.story({
 });
 
 export const Format = meta.story({
-  parameters: {
-    docs: advancedCodeDocs,
-  },
   render: () => {
     const [nationalIdentityNumber, setNationalIdentityNumber] =
       useState<string>('');
@@ -141,7 +137,6 @@ export const Controlled = meta.story({
       flexDirection: 'column',
       gap: 'var(--ds-size-2)',
     },
-    docs: advancedCodeDocs,
     css: css`
       .textfield-controlled-main {
         display: flex;

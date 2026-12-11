@@ -3,7 +3,6 @@ import { expect, userEvent, within } from 'storybook/test';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
 import { expectLanguageVariables } from '.storybook/utils/expectLanguageVariables';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Search } from 'src/components/search';
 import { usePagination } from 'src/hooks/usePagination';
 import { Pagination } from './Pagination';
@@ -102,7 +101,6 @@ export const Preview = meta.story({
 });
 
 export const Mobile = meta.story({
-  parameters: { docs: advancedCodeDocs },
   render(args) {
     const [page, setCurrentPage] = useState(3);
     const { pages, nextButtonProps, prevButtonProps } = usePagination({
@@ -140,7 +138,6 @@ export const Mobile = meta.story({
 
 export const WithAnchor = meta.story({
   parameters: {
-    docs: advancedCodeDocs,
     css: css`
       .pagination-with-anchor-main {
         gap: 70px;

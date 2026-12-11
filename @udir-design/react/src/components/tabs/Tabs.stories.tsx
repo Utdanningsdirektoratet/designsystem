@@ -12,7 +12,6 @@ import {
 } from '@udir-design/icons';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Avatar } from 'src/components/avatar';
 import { Button } from 'src/components/button';
 import { Link } from 'src/components/link';
@@ -233,7 +232,6 @@ export const Controlled = meta.story({
     customStyles: {
       width: '500px',
     },
-    docs: advancedCodeDocs,
     css: css`
       .tabs-controlled-list-unordered {
         list-style-type: '';
