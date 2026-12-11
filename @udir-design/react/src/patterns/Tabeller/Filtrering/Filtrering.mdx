@@ -1,5 +1,5 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import { CssToggle } from '.storybook/docs/components';
+import { CodeToggle } from '.storybook/docs/components';
 
 import * as FiltreringStories from './Filtrering.stories';
 import previewCss from './filtering-preview.module.css?raw';
@@ -21,7 +21,12 @@ Bruk [`Suggestion`](/docs/components-suggestion--docs) med `display="count"` for
 
 <Canvas of={FiltreringStories.Preview} />
 
-<CssToggle code={previewCss} />
+<CodeToggle
+  label="CSS kildekode"
+  files={[
+    { name: 'filtering-preview.module.css', code: previewCss, language: 'css' },
+  ]}
+/>
 
 <br />
 
@@ -31,7 +36,12 @@ Bruk [`Suggestion`](/docs/components-suggestion--docs) med `display="count"` for
 
 <Canvas of={FiltreringStories.WithChips} />
 
-<CssToggle code={previewCss} />
+<CodeToggle
+  label="CSS kildekode"
+  files={[
+    { name: 'filtering-preview.module.css', code: previewCss, language: 'css' },
+  ]}
+/>
 
 <br />
 
@@ -44,7 +54,12 @@ uten at grensesnittet over tabellen blir uoversiktlig.
 
 <Canvas of={FiltreringStories.WithDialog} sourceState="hidden" />
 
-<CssToggle code={dialogCss} />
+<CodeToggle
+  label="CSS kildekode"
+  files={[
+    { name: 'filtering-dialog.module.css', code: dialogCss, language: 'css' },
+  ]}
+/>
 
 <br />
 
