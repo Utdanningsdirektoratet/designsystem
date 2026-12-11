@@ -31,12 +31,6 @@ addons.setConfig({
         }
       }
 
-      if (item.type === 'group' && item.parent === 'patterns') {
-        // Trick Storybook into rendering grouped pattern documentation like a component instead of a folder.
-        // That way, it automatically opens the primary documentation page when opening the group.
-        item.type = 'component' as 'group';
-      }
-
       if (
         (item.type === 'docs' && item.name === 'Docs') ||
         item.type === 'story'
