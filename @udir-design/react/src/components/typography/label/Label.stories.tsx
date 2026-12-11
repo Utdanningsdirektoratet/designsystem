@@ -15,6 +15,5 @@ const meta = preview.meta({
 export const Preview = meta.story({
   args: {
     children: 'Vennligst skriv inn fødselsnummer. 11 tegn',
-    weight: 'medium',
   },
 });
