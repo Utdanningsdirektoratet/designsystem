@@ -1,7 +1,6 @@
 import preview from '.storybook/preview';
 import type { DecoratorType } from '.storybook/types';
 import { css } from '.storybook/utils/css';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Button } from 'src/components/button/Button';
 import { Checkbox } from 'src/components/checkbox/Checkbox';
 import { Chip } from 'src/components/chip/Chip';
@@ -46,66 +45,55 @@ export const Default = meta.story({
   },
 });
 
-const GroupBase = {
-  args: {
-    name: 'my-group',
-    value: ['epost'],
-  } as UseCheckboxGroupProps,
-  render(args: UseCheckboxGroupProps) {
-    const { getCheckboxProps, validationMessageProps } = useCheckboxGroup({
-      ...args,
-    });
+// Top-level, so Storybook can show this code in the snippet of each story that uses it
+const renderGroup = (args: UseCheckboxGroupProps) => {
+  const { getCheckboxProps, validationMessageProps } = useCheckboxGroup({
+    ...args,
+  });
 
-    return (
-      <Fieldset>
-        <Fieldset.Legend>
-          Hvordan vil du helst at vi skal kontakte deg?
-        </Fieldset.Legend>
-        <Fieldset.Description>
-          Velg de alternativene som er relevante for deg.
-        </Fieldset.Description>
-        <Checkbox label="E-post" {...getCheckboxProps('epost')} />
-        <Checkbox label="Telefon" {...getCheckboxProps('telefon')} />
-        <Checkbox label="SMS" {...getCheckboxProps('sms')} />
-        <ValidationMessage {...validationMessageProps} />
-      </Fieldset>
-    );
-  },
+  return (
+    <Fieldset>
+      <Fieldset.Legend>
+        Hvordan vil du helst at vi skal kontakte deg?
+      </Fieldset.Legend>
+      <Fieldset.Description>
+        Velg de alternativene som er relevante for deg.
+      </Fieldset.Description>
+      <Checkbox label="E-post" {...getCheckboxProps('epost')} />
+      <Checkbox label="Telefon" {...getCheckboxProps('telefon')} />
+      <Checkbox label="SMS" {...getCheckboxProps('sms')} />
+      <ValidationMessage {...validationMessageProps} />
+    </Fieldset>
+  );
 };
 
-export const Group = meta.story(GroupBase);
+export const Group = meta.story({
+  args: { name: 'my-group', value: ['epost'] },
+  render: renderGroup,
+});
 
-export const Outline = Group.extend({
-  args: {
-    variant: 'outline',
-  },
+export const Outline = meta.story({
+  args: { name: 'my-group', value: ['epost'], variant: 'outline' },
+  render: renderGroup,
 });
 
 export const WithError = meta.story({
   args: {
-    ...GroupBase.args,
     name: 'my-error',
+    value: ['epost'],
     error: 'Du må velge minst to kontaktalternativ', // TODO: useCheckbox when hook is ready
   },
-  render: GroupBase.render,
+  render: renderGroup,
 });
 
 export const ReadOnly = meta.story({
-  args: {
-    ...GroupBase.args,
-    name: 'my-readonly',
-    readOnly: true,
-  },
-  render: GroupBase.render,
+  args: { name: 'my-readonly', value: ['epost'], readOnly: true },
+  render: renderGroup,
 });
 
 export const Disabled = meta.story({
-  args: {
-    ...GroupBase.args,
-    name: 'my-disabled',
-    disabled: true,
-  },
-  render: GroupBase.render,
+  args: { name: 'my-disabled', value: ['epost'], disabled: true },
+  render: renderGroup,
 });
 
 export const IndeterminateInTable = meta.story({
@@ -188,7 +176,6 @@ export const Controlled = meta.story({
       gap: 'var(--ds-size-4)',
       flexDirection: 'column',
     },
-    docs: advancedCodeDocs,
     css: css`
       .checkbox-group-controlled-section {
         display: flex;

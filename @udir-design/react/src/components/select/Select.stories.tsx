@@ -3,12 +3,11 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import type { County } from '.storybook/data';
 import { citiesPerCounty as cities, counties } from '.storybook/data';
 import preview from '.storybook/preview';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Field } from 'src/components/field';
 import { Heading } from 'src/components/typography/heading';
 import { Label } from 'src/components/typography/label';
 import { ValidationMessage } from 'src/components/typography/validationMessage';
-import { Select } from './Select';
+import { Select, type SelectProps } from './Select';
 import { Select as FakeSelect } from './docs/FakeSelect';
 import { SelectOptgroup as FakeSelectOptgroup } from './docs/FakeSelectOptgroup';
 import { SelectOption as FakeSelectOption } from './docs/FakeSelectOption';
@@ -28,23 +27,26 @@ const meta = preview.meta({
   },
 });
 
+// Top-level, so Storybook can show this code in the snippet of each story that uses it
+const renderCounties = (args: SelectProps) => (
+  <Field>
+    <Label>Fylke</Label>
+    <Select {...args} defaultValue="">
+      <Select.Option value="">Velg et fylke &hellip;</Select.Option>
+      {counties.map((county) => (
+        <Select.Option key={county} value={county.toLowerCase()}>
+          {county}
+        </Select.Option>
+      ))}
+    </Select>
+  </Field>
+);
+
 export const Preview = meta.story({
   args: {
     width: 'full',
   },
-  render: (args) => (
-    <Field>
-      <Label>Fylke</Label>
-      <Select {...args} defaultValue="">
-        <Select.Option value="">Velg et fylke &hellip;</Select.Option>
-        {counties.map((county) => (
-          <Select.Option key={county} value={county.toLowerCase()}>
-            {county}
-          </Select.Option>
-        ))}
-      </Select>
-    </Field>
-  ),
+  render: renderCounties,
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
     const select = canvas.getByRole('combobox');
@@ -148,7 +150,6 @@ export const Controlled = meta.story({
       gap: 'var(--ds-size-4)',
       flexDirection: 'column',
     },
-    docs: advancedCodeDocs,
   },
   render: (args) => {
     const [selectedCounty, setSelectedCounty] = useState<SelectedCounty>('');
@@ -213,12 +214,12 @@ export const Disabled = meta.story({
   args: {
     disabled: true,
   },
-  render: Preview.input.render,
+  render: renderCounties,
 });
 
 export const ReadOnly = meta.story({
   args: {
     'aria-readonly': true,
   },
-  render: Preview.input.render,
+  render: renderCounties,
 });

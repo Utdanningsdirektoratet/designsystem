@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import preview from '.storybook/preview';
-import { formatReactSource } from '.storybook/utils/sourceTransformers';
 import { Card } from 'src/components/card';
 import { Checkbox } from 'src/components/checkbox';
 import { Fieldset } from 'src/components/fieldset';
 import { Heading } from 'src/components/typography/heading';
-import { Switch } from './Switch';
+import { Switch, type SwitchProps } from './Switch';
 
 const meta = preview.meta({
   component: Switch,
@@ -78,37 +77,41 @@ export const Description = meta.story({
   render: (args) => <Switch {...args} />,
 });
 
+// Top-level, so Storybook can show this code in the snippet of each story that uses it
+const renderGroup = (args: SwitchProps) => (
+  <Fieldset>
+    <Fieldset.Legend>Varsler</Fieldset.Legend>
+    <Switch
+      label="Lydvarsler"
+      description="Spill av lyd når et varsel mottas."
+      value="lydvarsler"
+      defaultChecked
+      {...args}
+    />
+    <Switch
+      label="Popup-varsler"
+      description="Vis popup-varsler på skjermen."
+      value="popup-varsler"
+      {...args}
+    />
+    <Switch
+      label="E-postvarsler"
+      description="Tillat e-postvarsler for viktige oppdateringer."
+      value="email-varsler"
+      {...args}
+    />
+  </Fieldset>
+);
+
 export const Group = meta.story({
-  render: ({ ...args }) => (
-    <Fieldset>
-      <Fieldset.Legend>Varsler</Fieldset.Legend>
-      <Switch
-        label="Lydvarsler"
-        description="Spill av lyd når et varsel mottas."
-        value="lydvarsler"
-        defaultChecked
-        {...args}
-      />
-      <Switch
-        label="Popup-varsler"
-        description="Vis popup-varsler på skjermen."
-        value="popup-varsler"
-        {...args}
-      />
-      <Switch
-        label="E-postvarsler"
-        description="Tillat e-postvarsler for viktige oppdateringer."
-        value="email-varsler"
-        {...args}
-      />
-    </Fieldset>
-  ),
+  render: renderGroup,
 });
 
-export const Outline = Group.extend({
+export const Outline = meta.story({
   args: {
     variant: 'outline',
   },
+  render: renderGroup,
 });
 
 export const GroupEnd = meta.story({
@@ -175,9 +178,6 @@ export const Controlled = meta.story({
   args: {
     label: 'Varsler',
     id: 'controlled-switch',
-  },
-  parameters: {
-    docs: { source: { type: 'code', transform: formatReactSource } },
   },
 });
 

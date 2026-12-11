@@ -3,7 +3,6 @@ import { type InputEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import preview from '.storybook/preview';
 import { expectLanguageVariables } from '.storybook/utils/expectLanguageVariables';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Button } from 'src/components/button';
 import { Details } from 'src/components/details';
 import { Divider } from 'src/components/divider';
@@ -12,7 +11,7 @@ import { Spinner } from 'src/components/spinner';
 import { Label } from 'src/components/typography/label';
 import { Paragraph } from 'src/components/typography/paragraph';
 import { useDebounceCallback } from 'src/utilities/useDebounceCallback';
-import { Suggestion } from './Suggestion';
+import { Suggestion, type SuggestionProps } from './Suggestion';
 import type {
   SuggestionItem,
   SuggestionMultipleProps,
@@ -50,7 +49,6 @@ const meta = preview.meta({
         height: '320px',
       },
     },
-    docs: advancedCodeDocs,
     a11y: {
       config: {
         rules: [
@@ -173,45 +171,50 @@ const generateOptions = (count: number): SuggestionItem[] =>
 
 const DATA_LARGE = generateOptions(5000);
 
+// Top-level, so Storybook can show this code in the snippet of each story that uses it
+const renderPlaces = (args: SuggestionProps) => (
+  <Field>
+    <Label>Velg en destinasjon</Label>
+    <Suggestion {...args}>
+      <Suggestion.Input />
+      <Suggestion.Toggle />
+      <Suggestion.Clear />
+      <Suggestion.List>
+        <Suggestion.Empty />
+        {DATA_PLACES.map((place) => (
+          <Suggestion.Option key={place} label={place} value={place}>
+            {place}
+            <div>Kommune</div>
+          </Suggestion.Option>
+        ))}
+      </Suggestion.List>
+    </Suggestion>
+  </Field>
+);
+
+const placesParameters = {
+  layout: 'none',
+  chromatic: {
+    modes: { desktop: { viewport: { height: '430px' } } },
+  },
+  customStyles: {
+    width: 300,
+    justifySelf: 'center',
+    story: {
+      height: 430,
+    },
+  },
+} as const;
+
 export const Preview = meta.story({
-  parameters: {
-    layout: 'none',
-    chromatic: {
-      modes: { desktop: { viewport: { height: '430px' } } },
-    },
-    customStyles: {
-      width: 300,
-      justifySelf: 'center',
-      story: {
-        height: 430,
-      },
-    },
-  },
-  render(args) {
-    return (
-      <Field>
-        <Label>Velg en destinasjon</Label>
-        <Suggestion {...args}>
-          <Suggestion.Input />
-          <Suggestion.Toggle />
-          <Suggestion.Clear />
-          <Suggestion.List>
-            <Suggestion.Empty />
-            {DATA_PLACES.map((place) => (
-              <Suggestion.Option key={place} label={place} value={place}>
-                {place}
-                <div>Kommune</div>
-              </Suggestion.Option>
-            ))}
-          </Suggestion.List>
-        </Suggestion>
-      </Field>
-    );
-  },
+  parameters: placesParameters,
+  render: renderPlaces,
 });
 
-export const Creatable = Preview.extend({
+export const Creatable = meta.story({
+  parameters: placesParameters,
   args: { creatable: true },
+  render: renderPlaces,
   play: async ({ canvasElement, step }) => {
     await step(
       'Typing an unknown value shows the option to add it',
@@ -658,6 +661,7 @@ export const FetchExternal = meta.story({
       }
     };
 
+    // `useDebounceCallback` is not part of `@udir-design/react`: use a debounce hook of your own
     const debounced = useDebounceCallback(apiCall, 500);
 
     return (
@@ -877,7 +881,11 @@ export const Virtualized = meta.story({
   },
 });
 
-export const Multiple = Preview.extend({ args: { multiple: true } });
+export const Multiple = meta.story({
+  parameters: placesParameters,
+  args: { multiple: true },
+  render: renderPlaces,
+});
 
 export const MultipleCreatable = Multiple.extend({
   args: { creatable: true },

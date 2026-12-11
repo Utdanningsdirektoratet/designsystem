@@ -12,7 +12,6 @@ import {
   XMarkOctagonIcon,
 } from '@udir-design/icons';
 import preview from '.storybook/preview';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Button } from 'src/components/button';
 import { Card } from 'src/components/card';
 import { Fieldset } from 'src/components/fieldset';
@@ -21,7 +20,7 @@ import { Heading } from 'src/components/typography/heading';
 import { demoChromaticModes } from 'src/demo/demoParameters';
 import { Table } from '../table';
 import { ToggleGroupItem } from '.';
-import { ToggleGroup } from './';
+import { ToggleGroup, type ToggleGroupProps } from './';
 
 const meta = preview.meta({
   component: ToggleGroup,
@@ -41,19 +40,22 @@ const meta = preview.meta({
   },
 });
 
+// Top-level, so Storybook can show this code in the snippet of each story that uses it
+const renderMailboxes = (args: ToggleGroupProps) => (
+  <ToggleGroup {...args}>
+    <ToggleGroup.Item value="innboks">Innboks</ToggleGroup.Item>
+    <ToggleGroup.Item value="utkast">Utkast</ToggleGroup.Item>
+    <ToggleGroup.Item value="arkiv">Arkiv</ToggleGroup.Item>
+    <ToggleGroup.Item value="sendt">Sendt</ToggleGroup.Item>
+  </ToggleGroup>
+);
+
 export const Preview = meta.story({
   args: {
     defaultValue: 'innboks',
     onChange: fn(),
   },
-  render: (args) => (
-    <ToggleGroup {...args}>
-      <ToggleGroup.Item value="innboks">Innboks</ToggleGroup.Item>
-      <ToggleGroup.Item value="utkast">Utkast</ToggleGroup.Item>
-      <ToggleGroup.Item value="arkiv">Arkiv</ToggleGroup.Item>
-      <ToggleGroup.Item value="sendt">Sendt</ToggleGroup.Item>
-    </ToggleGroup>
-  ),
+  render: renderMailboxes,
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
     const innboksInput = canvas.getByRole('radio', { name: /innboks/i });
@@ -111,12 +113,12 @@ export const Preview = meta.story({
 
 export const Primary = meta.story({
   args: { defaultValue: 'innboks', variant: 'primary' },
-  render: Preview.input.render,
+  render: renderMailboxes,
 });
 
 export const Secondary = meta.story({
   args: { defaultValue: 'innboks', variant: 'secondary' },
-  render: Preview.input.render,
+  render: renderMailboxes,
 });
 
 export const OnlyText = meta.story({
@@ -266,7 +268,6 @@ export const Controlled = meta.story({
       gap: '1rem',
       maxWidth: '750px',
     },
-    docs: advancedCodeDocs,
   },
   render: function Render(args) {
     const {

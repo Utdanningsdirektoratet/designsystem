@@ -308,40 +308,42 @@ export const Colors = meta.story({
   ),
 });
 
-export const Nowrap = meta.story({
-  parameters: {
-    layout: 'padded',
-    customStyles: {
-      display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(10rem, 1fr))',
-      alignItems: 'start',
-    },
+// Top-level, so Storybook can show this code in the snippet of each story that uses it
+const renderLongChips = (args: CombinedProps, ctx: { id: string }) => (
+  <>
+    <Chip.Radio {...args} name={ctx.id} value="nynorsk" defaultChecked>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    </Chip.Radio>
+    <Chip.Checkbox {...args} name="my-checkbox" value="nynorsk" defaultChecked>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    </Chip.Checkbox>
+    <Chip.Removable {...args}>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    </Chip.Removable>
+    <Chip.Button {...args}>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    </Chip.Button>
+  </>
+);
+
+const longChipsLayout = {
+  layout: 'padded',
+  customStyles: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(10rem, 1fr))',
+    alignItems: 'start',
   },
-  render: (args, ctx) => (
-    <>
-      <Chip.Radio {...args} name={ctx.id} value="nynorsk" defaultChecked>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-      </Chip.Radio>
-      <Chip.Checkbox
-        {...args}
-        name="my-checkbox"
-        value="nynorsk"
-        defaultChecked
-      >
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-      </Chip.Checkbox>
-      <Chip.Removable {...args}>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-      </Chip.Removable>
-      <Chip.Button {...args}>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-      </Chip.Button>
-    </>
-  ),
+} as const;
+
+export const Nowrap = meta.story({
+  parameters: longChipsLayout,
+  render: renderLongChips,
 });
 
-export const Wrap = Nowrap.extend({
+export const Wrap = meta.story({
+  parameters: longChipsLayout,
   args: {
     'data-wrap': 'wrap',
   },
+  render: renderLongChips,
 });

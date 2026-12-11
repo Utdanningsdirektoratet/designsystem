@@ -1,13 +1,11 @@
 import type { Color } from '@digdir/designsystemet-react/colors';
-import type { ComponentType } from 'react';
-import { Fragment } from 'react/jsx-runtime';
+import { Fragment } from 'react';
 import { ArrowRightIcon, PlusIcon, TrashFillIcon } from '@udir-design/icons';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
 import { Button } from '../button/Button';
 import { Field } from '../field/Field';
-import { Link as LinkComponent } from '../link/Link';
-import type { LinkProps } from '../link/Link';
+import { Link } from '../link/Link';
 import { Select } from '../select/Select';
 import { Textfield } from '../textfield/Textfield';
 import { Heading } from '../typography/heading/Heading';
@@ -234,63 +232,104 @@ export const Composed = meta.story({
   ),
 });
 
-const WithLinkBase = (Link: ComponentType<LinkProps>) =>
-  meta.story({
-    render: (args) => (
-      <>
-        <Card data-color="support1" {...args}>
-          <Card.Block>
-            <img src={studentsImg} alt="" />
-          </Card.Block>
-          <Card.Block>
-            <Heading>
-              <Link
-                href="https://www.udir.no/eksamen-og-prover/eksamen/ta-fag-som-privatist/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Påmelding til eksamen
-              </Link>
-            </Heading>
-            <Paragraph>
-              Du må melde deg på innen 1. februar for våreksamen og 15.
-              september for høsteksamen.
-            </Paragraph>
-            <Paragraph data-size="sm">Privatisteksamen</Paragraph>
-          </Card.Block>
-        </Card>
-        <Card {...args} data-color="neutral">
-          <Card.Block>
-            <Heading>
-              <Link
-                href="https://www.udir.no/eksamen-og-prover/eksamen/ta-fag-som-privatist/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Påmelding til eksamen
-              </Link>
-            </Heading>
-            <Paragraph>
-              Du må melde deg på innen 1. februar for våreksamen og 15.
-              september for høsteksamen.
-            </Paragraph>
-            <Paragraph data-size="sm">Privatisteksamen</Paragraph>
-          </Card.Block>
-          <Card.Block>
-            <img src={studentsImg} alt="" />
-          </Card.Block>
-        </Card>
-      </>
-    ),
-  });
+export const WithLink = meta.story({
+  render: (args) => (
+    <>
+      <Card data-color="support1" {...args}>
+        <Card.Block>
+          <img src={studentsImg} alt="" />
+        </Card.Block>
+        <Card.Block>
+          <Heading>
+            <Link
+              href="https://www.udir.no/eksamen-og-prover/eksamen/ta-fag-som-privatist/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Påmelding til eksamen
+            </Link>
+          </Heading>
+          <Paragraph>
+            Du må melde deg på innen 1. februar for våreksamen og 15. september
+            for høsteksamen.
+          </Paragraph>
+          <Paragraph data-size="sm">Privatisteksamen</Paragraph>
+        </Card.Block>
+      </Card>
+      <Card {...args} data-color="neutral">
+        <Card.Block>
+          <Heading>
+            <Link
+              href="https://www.udir.no/eksamen-og-prover/eksamen/ta-fag-som-privatist/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Påmelding til eksamen
+            </Link>
+          </Heading>
+          <Paragraph>
+            Du må melde deg på innen 1. februar for våreksamen og 15. september
+            for høsteksamen.
+          </Paragraph>
+          <Paragraph data-size="sm">Privatisteksamen</Paragraph>
+        </Card.Block>
+        <Card.Block>
+          <img src={studentsImg} alt="" />
+        </Card.Block>
+      </Card>
+    </>
+  ),
+});
 
-const withLink = WithLinkBase(LinkComponent);
-export const WithLink = withLink.extend({});
-
-const withAnchor = WithLinkBase(({ children, ...props }) => (
-  <a {...props}>{children}</a>
-));
-export const WithAnchor = withAnchor.extend({});
+// The same cards as `WithLink`, with plain `a` elements instead of `Link`
+export const WithAnchor = meta.story({
+  render: (args) => (
+    <>
+      <Card data-color="support1" {...args}>
+        <Card.Block>
+          <img src={studentsImg} alt="" />
+        </Card.Block>
+        <Card.Block>
+          <Heading>
+            <a
+              href="https://www.udir.no/eksamen-og-prover/eksamen/ta-fag-som-privatist/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Påmelding til eksamen
+            </a>
+          </Heading>
+          <Paragraph>
+            Du må melde deg på innen 1. februar for våreksamen og 15. september
+            for høsteksamen.
+          </Paragraph>
+          <Paragraph data-size="sm">Privatisteksamen</Paragraph>
+        </Card.Block>
+      </Card>
+      <Card {...args} data-color="neutral">
+        <Card.Block>
+          <Heading>
+            <a
+              href="https://www.udir.no/eksamen-og-prover/eksamen/ta-fag-som-privatist/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Påmelding til eksamen
+            </a>
+          </Heading>
+          <Paragraph>
+            Du må melde deg på innen 1. februar for våreksamen og 15. september
+            for høsteksamen.
+          </Paragraph>
+          <Paragraph data-size="sm">Privatisteksamen</Paragraph>
+        </Card.Block>
+        <Card.Block>
+          <img src={studentsImg} alt="" />
+        </Card.Block>
+      </Card>
+    </>
+  ),
+});
 
 export const WithLinkFocused = WithLink.extend({
   parameters: {
@@ -411,14 +450,14 @@ export const Cluster = meta.story({
       <div className="card-cluster-wrapper">
         <Card {...args} className="card-cluster">
           {links.map((link) => (
-            <LinkComponent
+            <Link
               href={link.url}
               key={link.text}
               className="card-cluster__item"
             >
               <ArrowRightIcon aria-hidden />
               <span>{link.text}</span>
-            </LinkComponent>
+            </Link>
           ))}
         </Card>
       </div>

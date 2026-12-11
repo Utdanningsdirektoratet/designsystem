@@ -1,4 +1,4 @@
-import { useArgs } from 'storybook/preview-api';
+import { useState } from 'react';
 import preview from '.storybook/preview';
 import type { DecoratorType } from '.storybook/types';
 import { Pagination } from 'src/components/pagination';
@@ -20,11 +20,17 @@ export const Preview = meta.story({
     totalPages: 10,
     showPages: 7,
   },
+  decorators: [
+    // Starts the story over when the `currentPage` control changes, since the story only reads it
+    // as the initial page
+    (Story, { args }) => <Story key={args.currentPage} />,
+  ],
   render(args) {
-    const [, updateArgs] = useArgs();
+    const [currentPage, setCurrentPage] = useState(args.currentPage);
     const { pages, nextButtonProps, prevButtonProps } = usePagination({
       ...args,
-      setCurrentPage: (currentPage) => updateArgs({ currentPage }),
+      currentPage,
+      setCurrentPage,
     });
 
     return (

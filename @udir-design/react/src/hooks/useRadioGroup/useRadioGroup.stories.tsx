@@ -2,7 +2,6 @@ import { expect, userEvent, within } from 'storybook/test';
 import preview from '.storybook/preview';
 import type { DecoratorType } from '.storybook/types';
 import { css } from '.storybook/utils/css';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Button } from 'src/components/button/Button';
 import { Divider } from 'src/components/divider/Divider';
 import { Fieldset } from 'src/components/fieldset/Fieldset';
@@ -68,7 +67,6 @@ export const Controlled = meta.story({
       gap: 'var(--ds-size-2)',
       flexDirection: 'column',
     },
-    docs: advancedCodeDocs,
     css: css`
       .radio-group-controlled-button__group {
         display: flex;
@@ -118,37 +116,33 @@ export const Controlled = meta.story({
   },
 });
 
-const GroupBase = {
-  args: {
-    name: 'my-group',
-    value: 'sjokolade',
-  },
-  render(args: UseRadioGroupProps) {
-    const { getRadioProps, validationMessageProps } = useRadioGroup({
-      ...args,
-    });
+// Top-level, so Storybook can show this code in the snippet of each story that uses it
+const renderGroup = (args: UseRadioGroupProps) => {
+  const { getRadioProps, validationMessageProps } = useRadioGroup({
+    ...args,
+  });
 
-    return (
-      <Fieldset>
-        <Fieldset.Legend>Velg din aldersgruppe</Fieldset.Legend>
-        <Fieldset.Description>
-          Informasjonen blir brukt til å tilpasse innholdet på siden.
-        </Fieldset.Description>
-        {ageGroups.map((group) => (
-          <Radio
-            key={group.value}
-            label={group.label}
-            {...getRadioProps(group.value)}
-          />
-        ))}
-        <ValidationMessage {...validationMessageProps} />
-      </Fieldset>
-    );
-  },
+  return (
+    <Fieldset>
+      <Fieldset.Legend>Velg din aldersgruppe</Fieldset.Legend>
+      <Fieldset.Description>
+        Informasjonen blir brukt til å tilpasse innholdet på siden.
+      </Fieldset.Description>
+      {ageGroups.map((group) => (
+        <Radio
+          key={group.value}
+          label={group.label}
+          {...getRadioProps(group.value)}
+        />
+      ))}
+      <ValidationMessage {...validationMessageProps} />
+    </Fieldset>
+  );
 };
 
 export const Group = meta.story({
-  ...GroupBase,
+  args: { name: 'my-group', value: 'sjokolade' },
+  render: renderGroup,
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
     const radios = canvas.getAllByRole('radio');
@@ -174,24 +168,24 @@ export const Group = meta.story({
   },
 });
 
-export const Outline = Group.extend({
-  args: {
-    variant: 'outline',
-  },
+export const Outline = meta.story({
+  args: { name: 'my-group', value: 'sjokolade', variant: 'outline' },
+  render: renderGroup,
+  play: Group.input.play,
 });
 
 export const WithError = meta.story({
   args: {
-    ...GroupBase.args,
-    error: 'Du må velge en aldersgruppe',
     name: 'my-error',
+    value: 'sjokolade',
+    error: 'Du må velge en aldersgruppe',
   },
-  render: GroupBase.render,
+  render: renderGroup,
 });
 
 export const Disabled = meta.story({
-  args: { ...GroupBase.args, disabled: true, name: 'my-disabled' },
-  render: GroupBase.render,
+  args: { name: 'my-disabled', value: 'sjokolade', disabled: true },
+  render: renderGroup,
   parameters: {
     // Disabled inputs don't pass text contrast requirements
     a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } },
@@ -199,6 +193,6 @@ export const Disabled = meta.story({
 });
 
 export const ReadOnly = meta.story({
-  args: { ...GroupBase.args, readOnly: true, name: 'my-readonly' },
-  render: GroupBase.render,
+  args: { name: 'my-readonly', value: 'sjokolade', readOnly: true },
+  render: renderGroup,
 });

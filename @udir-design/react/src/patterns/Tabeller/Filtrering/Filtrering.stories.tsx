@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { FilterIcon } from '@udir-design/icons';
 import { withResponsiveDataSize } from '.storybook/decorators/withResponsiveDataSize';
 import preview from '.storybook/preview';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Button } from 'src/components/button/Button';
 import { Checkbox } from 'src/components/checkbox/Checkbox';
 import { Chip } from 'src/components/chip/Chip';
@@ -54,287 +53,284 @@ const tableArgs = {
   'data-color': 'neutral' as const,
 };
 
-export const Preview = meta.story({
-  parameters: { docs: advancedCodeDocs },
-  args: { ...tableArgs, showActiveFilters: false },
-  render: (args) => {
-    const { showActiveFilters, ...tableProps } = args;
-    const [itemsPerPage, setItemsPerPage] = useState(5);
-    const [page, setCurrentPage] = useState(1);
-    const [searchQuery, setSearchQuery] = useState('');
-    const [filters, setFilters] = useState<Filters>(initialFilters);
-    const [isMobile, setIsMobile] = useState(
-      () => !window.matchMedia('(min-width: 48rem)').matches,
-    );
+// Top-level, so Storybook can show this code in the snippet of each story that uses it
+const renderFilteredTable = (
+  args: Partial<typeof tableArgs & { showActiveFilters: boolean }>,
+) => {
+  const { showActiveFilters, ...tableProps } = args;
+  const [itemsPerPage, setItemsPerPage] = useState(5);
+  const [page, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filters, setFilters] = useState<Filters>(initialFilters);
+  const [isMobile, setIsMobile] = useState(
+    () => !window.matchMedia('(min-width: 48rem)').matches,
+  );
 
-    useEffect(() => {
-      const mediaQuery = window.matchMedia('(min-width: 48rem)');
-      const handleChange = (event: MediaQueryListEvent) =>
-        setIsMobile(!event.matches);
-      mediaQuery.addEventListener('change', handleChange);
-      return () => mediaQuery.removeEventListener('change', handleChange);
-    }, []);
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(min-width: 48rem)');
+    const handleChange = (event: MediaQueryListEvent) =>
+      setIsMobile(!event.matches);
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
 
-    const handleFiltersChange = (nextFilters: Filters) => {
-      setFilters(nextFilters);
-      setCurrentPage(1);
-    };
+  const handleFiltersChange = (nextFilters: Filters) => {
+    setFilters(nextFilters);
+    setCurrentPage(1);
+  };
 
-    const normalizedQuery = searchQuery.trim().toLowerCase();
-    const filteredData = schools.filter((school) => {
-      const matchesFilters =
-        (filters.counties.length === 0 ||
-          filters.counties.includes(school.county)) &&
-        (filters.municipalities.length === 0 ||
-          filters.municipalities.includes(school.municipality));
-      if (!matchesFilters || !normalizedQuery) return matchesFilters;
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredData = schools.filter((school) => {
+    const matchesFilters =
+      (filters.counties.length === 0 ||
+        filters.counties.includes(school.county)) &&
+      (filters.municipalities.length === 0 ||
+        filters.municipalities.includes(school.municipality));
+    if (!matchesFilters || !normalizedQuery) return matchesFilters;
 
-      return [
-        school.year,
-        school.organizationNumber,
-        school.schoolName,
-        school.county,
-        school.municipality,
-        school.status,
-        school.systemName,
-      ].some((value) => String(value).toLowerCase().includes(normalizedQuery));
-    });
-    const municipalityOptions = getMunicipalities(filters.counties);
-    const totalPages = Math.ceil(filteredData.length / itemsPerPage);
-    const { pages, nextButtonProps, prevButtonProps } = usePagination({
-      currentPage: page,
-      totalPages,
-      showPages: isMobile ? 3 : 6,
-      setCurrentPage,
-    });
-    const rangeStart =
-      filteredData.length === 0 ? 0 : (page - 1) * itemsPerPage + 1;
-    const rangeEnd = Math.min(page * itemsPerPage, filteredData.length);
-    const paginatedData = filteredData.slice(
-      (page - 1) * itemsPerPage,
-      page * itemsPerPage,
-    );
+    return [
+      school.year,
+      school.organizationNumber,
+      school.schoolName,
+      school.county,
+      school.municipality,
+      school.status,
+      school.systemName,
+    ].some((value) => String(value).toLowerCase().includes(normalizedQuery));
+  });
+  const municipalityOptions = getMunicipalities(filters.counties);
+  const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+  const { pages, nextButtonProps, prevButtonProps } = usePagination({
+    currentPage: page,
+    totalPages,
+    showPages: isMobile ? 3 : 6,
+    setCurrentPage,
+  });
+  const rangeStart =
+    filteredData.length === 0 ? 0 : (page - 1) * itemsPerPage + 1;
+  const rangeEnd = Math.min(page * itemsPerPage, filteredData.length);
+  const paginatedData = filteredData.slice(
+    (page - 1) * itemsPerPage,
+    page * itemsPerPage,
+  );
 
-    return (
-      <div className={previewStyles['preview-main']}>
-        <div className={previewStyles['preview-filters-section']}>
-          <div className={previewStyles['preview-suggestion-section']}>
-            <Field className={previewStyles['preview-suggestion-field']}>
-              <Label>Velg fylker</Label>
-              <Suggestion
-                multiple
-                display="count"
-                selected={filters.counties}
-                onSelectedChange={(items) =>
-                  handleFiltersChange(
-                    updateCounties(
-                      filters,
-                      items.map((item) => item.value),
-                    ),
-                  )
-                }
-              >
-                <Suggestion.Input />
-                <Suggestion.Clear />
-                <Suggestion.List>
-                  <Suggestion.Empty>Tomt</Suggestion.Empty>
-                  {uniqueCounties.map((county) => (
-                    <Suggestion.Option
-                      key={county}
-                      label={county}
-                      value={county}
-                    >
-                      {county}
-                    </Suggestion.Option>
-                  ))}
-                </Suggestion.List>
-              </Suggestion>
-            </Field>
-            <Field className={previewStyles['preview-suggestion-field']}>
-              <Label>Velg kommuner</Label>
-              <Suggestion
-                multiple
-                display="count"
-                selected={filters.municipalities}
-                onSelectedChange={(items) =>
-                  handleFiltersChange({
-                    ...filters,
-                    municipalities: items.map((item) => item.value),
-                  })
-                }
-              >
-                <Suggestion.Input />
-                <Suggestion.Clear />
-                <Suggestion.List>
-                  <Suggestion.Empty>Tomt</Suggestion.Empty>
-                  {municipalityOptions.map((municipality) => (
-                    <Suggestion.Option
-                      key={municipality}
-                      label={municipality}
-                      value={municipality}
-                    >
-                      {municipality}
-                    </Suggestion.Option>
-                  ))}
-                </Suggestion.List>
-              </Suggestion>
-            </Field>
-            <Field>
-              <Button
-                onClick={() => handleFiltersChange(emptyFilters)}
-                variant="tertiary"
-                data-size="sm"
-                className={previewStyles['preview-clear-filters']}
-              >
-                Fjern filtre
-              </Button>
-            </Field>
-          </div>
-          <Field className={previewStyles['preview-search-field']}>
-            <Label>Søk</Label>
-            <Search>
-              <Search.Input
-                aria-label="Søk"
-                value={searchQuery}
-                onChange={(event) => {
-                  setSearchQuery(event.target.value);
-                  setCurrentPage(1);
-                }}
-              />
-              <Search.Clear
-                onClick={() => {
-                  setSearchQuery('');
-                  setCurrentPage(1);
-                }}
-              />
-            </Search>
+  return (
+    <div className={previewStyles['preview-main']}>
+      <div className={previewStyles['preview-filters-section']}>
+        <div className={previewStyles['preview-suggestion-section']}>
+          <Field className={previewStyles['preview-suggestion-field']}>
+            <Label>Velg fylker</Label>
+            <Suggestion
+              multiple
+              display="count"
+              selected={filters.counties}
+              onSelectedChange={(items) =>
+                handleFiltersChange(
+                  updateCounties(
+                    filters,
+                    items.map((item) => item.value),
+                  ),
+                )
+              }
+            >
+              <Suggestion.Input />
+              <Suggestion.Clear />
+              <Suggestion.List>
+                <Suggestion.Empty>Tomt</Suggestion.Empty>
+                {uniqueCounties.map((county) => (
+                  <Suggestion.Option key={county} label={county} value={county}>
+                    {county}
+                  </Suggestion.Option>
+                ))}
+              </Suggestion.List>
+            </Suggestion>
+          </Field>
+          <Field className={previewStyles['preview-suggestion-field']}>
+            <Label>Velg kommuner</Label>
+            <Suggestion
+              multiple
+              display="count"
+              selected={filters.municipalities}
+              onSelectedChange={(items) =>
+                handleFiltersChange({
+                  ...filters,
+                  municipalities: items.map((item) => item.value),
+                })
+              }
+            >
+              <Suggestion.Input />
+              <Suggestion.Clear />
+              <Suggestion.List>
+                <Suggestion.Empty>Tomt</Suggestion.Empty>
+                {municipalityOptions.map((municipality) => (
+                  <Suggestion.Option
+                    key={municipality}
+                    label={municipality}
+                    value={municipality}
+                  >
+                    {municipality}
+                  </Suggestion.Option>
+                ))}
+              </Suggestion.List>
+            </Suggestion>
+          </Field>
+          <Field>
+            <Button
+              onClick={() => handleFiltersChange(emptyFilters)}
+              variant="tertiary"
+              data-size="sm"
+              className={previewStyles['preview-clear-filters']}
+            >
+              Fjern filtre
+            </Button>
           </Field>
         </div>
+        <Field className={previewStyles['preview-search-field']}>
+          <Label>Søk</Label>
+          <Search>
+            <Search.Input
+              aria-label="Søk"
+              value={searchQuery}
+              onChange={(event) => {
+                setSearchQuery(event.target.value);
+                setCurrentPage(1);
+              }}
+            />
+            <Search.Clear
+              onClick={() => {
+                setSearchQuery('');
+                setCurrentPage(1);
+              }}
+            />
+          </Search>
+        </Field>
+      </div>
 
-        {showActiveFilters && (
-          <ActiveFilters filters={filters} onChange={handleFiltersChange} />
-        )}
+      {showActiveFilters && (
+        <ActiveFilters filters={filters} onChange={handleFiltersChange} />
+      )}
 
-        <Table {...tableProps}>
-          <Table.Head>
-            <Table.Row>
-              <Table.HeaderCell>År</Table.HeaderCell>
-              <Table.HeaderCell className={previewStyles['show-below-mobile']}>
-                Skole
-              </Table.HeaderCell>
-              <Table.HeaderCell className={previewStyles['hide-below-mobile']}>
-                Org.nummer
-              </Table.HeaderCell>
-              <Table.HeaderCell className={previewStyles['hide-below-mobile']}>
-                Skolenavn
-              </Table.HeaderCell>
-              <Table.HeaderCell className={previewStyles['desktop-only']}>
-                Fylke
-              </Table.HeaderCell>
-              <Table.HeaderCell className={previewStyles['desktop-only']}>
-                Kommune
-              </Table.HeaderCell>
-              <Table.HeaderCell>Status</Table.HeaderCell>
-              <Table.HeaderCell className={previewStyles['hide-below-mobile']}>
-                Systemnavn
-              </Table.HeaderCell>
+      <Table {...tableProps}>
+        <Table.Head>
+          <Table.Row>
+            <Table.HeaderCell>År</Table.HeaderCell>
+            <Table.HeaderCell className={previewStyles['show-below-mobile']}>
+              Skole
+            </Table.HeaderCell>
+            <Table.HeaderCell className={previewStyles['hide-below-mobile']}>
+              Org.nummer
+            </Table.HeaderCell>
+            <Table.HeaderCell className={previewStyles['hide-below-mobile']}>
+              Skolenavn
+            </Table.HeaderCell>
+            <Table.HeaderCell className={previewStyles['desktop-only']}>
+              Fylke
+            </Table.HeaderCell>
+            <Table.HeaderCell className={previewStyles['desktop-only']}>
+              Kommune
+            </Table.HeaderCell>
+            <Table.HeaderCell>Status</Table.HeaderCell>
+            <Table.HeaderCell className={previewStyles['hide-below-mobile']}>
+              Systemnavn
+            </Table.HeaderCell>
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          {paginatedData.map((school) => (
+            <Table.Row key={school.id}>
+              <Table.Cell>{school.year}</Table.Cell>
+              <Table.Cell className={previewStyles['show-below-mobile']}>
+                {school.schoolName}
+                <br />
+                {school.organizationNumber}
+              </Table.Cell>
+              <Table.Cell className={previewStyles['hide-below-mobile']}>
+                {school.organizationNumber}
+              </Table.Cell>
+              <Table.Cell className={previewStyles['hide-below-mobile']}>
+                {school.schoolName}
+              </Table.Cell>
+              <Table.Cell className={previewStyles['desktop-only']}>
+                {school.county}
+              </Table.Cell>
+              <Table.Cell className={previewStyles['desktop-only']}>
+                {school.municipality}
+              </Table.Cell>
+              <Table.Cell>
+                <Status status={school.status} />
+              </Table.Cell>
+              <Table.Cell className={previewStyles['hide-below-mobile']}>
+                {school.systemName}
+              </Table.Cell>
             </Table.Row>
-          </Table.Head>
-          <Table.Body>
-            {paginatedData.map((school) => (
-              <Table.Row key={school.id}>
-                <Table.Cell>{school.year}</Table.Cell>
-                <Table.Cell className={previewStyles['show-below-mobile']}>
-                  {school.schoolName}
-                  <br />
-                  {school.organizationNumber}
-                </Table.Cell>
-                <Table.Cell className={previewStyles['hide-below-mobile']}>
-                  {school.organizationNumber}
-                </Table.Cell>
-                <Table.Cell className={previewStyles['hide-below-mobile']}>
-                  {school.schoolName}
-                </Table.Cell>
-                <Table.Cell className={previewStyles['desktop-only']}>
-                  {school.county}
-                </Table.Cell>
-                <Table.Cell className={previewStyles['desktop-only']}>
-                  {school.municipality}
-                </Table.Cell>
-                <Table.Cell>
-                  <Status status={school.status} />
-                </Table.Cell>
-                <Table.Cell className={previewStyles['hide-below-mobile']}>
-                  {school.systemName}
-                </Table.Cell>
-              </Table.Row>
-            ))}
-          </Table.Body>
-        </Table>
+          ))}
+        </Table.Body>
+      </Table>
 
-        <div className={previewStyles['preview-controls']}>
-          <Pagination aria-label="Sidenavigering" data-size="sm">
-            <Pagination.List>
-              <Pagination.Item>
-                <Pagination.Button
-                  aria-label="Forrige side"
-                  {...prevButtonProps}
-                />
+      <div className={previewStyles['preview-controls']}>
+        <Pagination aria-label="Sidenavigering" data-size="sm">
+          <Pagination.List>
+            <Pagination.Item>
+              <Pagination.Button
+                aria-label="Forrige side"
+                {...prevButtonProps}
+              />
+            </Pagination.Item>
+            {pages.map(({ page: pageNumber, itemKey, buttonProps }) => (
+              <Pagination.Item key={itemKey}>
+                {typeof pageNumber === 'number' ? (
+                  <Pagination.Button
+                    {...buttonProps}
+                    aria-label={`Side ${pageNumber}`}
+                  >
+                    {pageNumber}
+                  </Pagination.Button>
+                ) : null}
               </Pagination.Item>
-              {pages.map(({ page: pageNumber, itemKey, buttonProps }) => (
-                <Pagination.Item key={itemKey}>
-                  {typeof pageNumber === 'number' ? (
-                    <Pagination.Button
-                      {...buttonProps}
-                      aria-label={`Side ${pageNumber}`}
-                    >
-                      {pageNumber}
-                    </Pagination.Button>
-                  ) : null}
-                </Pagination.Item>
+            ))}
+            <Pagination.Item>
+              <Pagination.Button aria-label="Neste side" {...nextButtonProps} />
+            </Pagination.Item>
+          </Pagination.List>
+        </Pagination>
+        <div className={previewStyles['preview-controls-section']}>
+          <span className={previewStyles['preview-controls-section-span']}>
+            Rad {rangeStart}-{rangeEnd} av {filteredData.length}
+          </span>
+          <Field className={previewStyles['preview-controls-section-select']}>
+            <Label>Rader per side</Label>
+            <Select
+              value={String(itemsPerPage)}
+              onChange={(event) => {
+                setItemsPerPage(Number(event.target.value));
+                setCurrentPage(1);
+              }}
+              autoComplete="off"
+            >
+              {[5, 10, 25, 50].map((size) => (
+                <Select.Option key={size} value={String(size)}>
+                  {size}
+                </Select.Option>
               ))}
-              <Pagination.Item>
-                <Pagination.Button
-                  aria-label="Neste side"
-                  {...nextButtonProps}
-                />
-              </Pagination.Item>
-            </Pagination.List>
-          </Pagination>
-          <div className={previewStyles['preview-controls-section']}>
-            <span className={previewStyles['preview-controls-section-span']}>
-              Rad {rangeStart}-{rangeEnd} av {filteredData.length}
-            </span>
-            <Field className={previewStyles['preview-controls-section-select']}>
-              <Label>Rader per side</Label>
-              <Select
-                value={String(itemsPerPage)}
-                onChange={(event) => {
-                  setItemsPerPage(Number(event.target.value));
-                  setCurrentPage(1);
-                }}
-                autoComplete="off"
-              >
-                {[5, 10, 25, 50].map((size) => (
-                  <Select.Option key={size} value={String(size)}>
-                    {size}
-                  </Select.Option>
-                ))}
-              </Select>
-            </Field>
-          </div>
+            </Select>
+          </Field>
         </div>
       </div>
-    );
-  },
+    </div>
+  );
+};
+
+export const Preview = meta.story({
+  args: { ...tableArgs, showActiveFilters: false },
+  render: renderFilteredTable,
 });
 
-export const WithChips = Preview.extend({
-  args: { showActiveFilters: true },
+export const WithChips = meta.story({
+  args: { ...tableArgs, showActiveFilters: true },
+  render: renderFilteredTable,
 });
 
 export const WithDialog = meta.story({
-  parameters: { docs: advancedCodeDocs },
   args: { ...tableArgs, showActiveFilters: true },
   render: (args) => {
     const [itemsPerPage, setItemsPerPage] = useState(5);

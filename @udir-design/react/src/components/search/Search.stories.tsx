@@ -3,7 +3,6 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
 import { expectLanguageVariables } from '.storybook/utils/expectLanguageVariables';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { assertExists } from '../../utilities/helpers/assertExists';
 import { useDebounceCallback } from '../../utilities/useDebounceCallback';
 import { Chip } from '../chip/Chip';
@@ -94,7 +93,6 @@ export const Controlled = meta.story({
       flexDirection: 'column',
       gap: 'var(--ds-size-2)',
     },
-    docs: advancedCodeDocs,
     css: css`
       .search-controlled-form {
         display: flex;
@@ -212,9 +210,6 @@ export const WithLabel = meta.story({
 });
 
 export const Form = meta.story({
-  parameters: {
-    docs: advancedCodeDocs,
-  },
   render(args) {
     const [value, setValue] = useState<string>();
     const [submittedValue, setSubmittedValue] = useState<string>();
@@ -254,7 +249,6 @@ export const LiveSearch = meta.story({
       flexDirection: 'column',
       gap: 'var(--ds-size-2)',
     },
-    docs: advancedCodeDocs,
     css: css`
       .search-live-output__group {
         display: flex;
@@ -266,6 +260,7 @@ export const LiveSearch = meta.story({
   render(args) {
     const [value, setValue] = useState<string>('');
     const [searchValue, setSearchValue] = useState<string>('');
+    // `useDebounceCallback` is not part of `@udir-design/react`: use a debounce hook of your own
     const setSearchValueDebounced = useDebounceCallback(setSearchValue, 500);
 
     return (

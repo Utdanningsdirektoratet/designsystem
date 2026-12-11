@@ -3,7 +3,6 @@ import { expect, within } from 'storybook/test';
 import { withScrollHashBehavior } from '.storybook/decorators/withScrollHashBehavior';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
-import { advancedCodeDocs } from '.storybook/utils/sourceTransformers';
 import { Heading } from 'src/components/typography/heading';
 import { Paragraph } from 'src/components/typography/paragraph';
 import { Prose } from 'src/components/typography/prose';
@@ -238,7 +237,8 @@ const automaticBase = {
   ),
 };
 
-export const Automatic = meta.story(automaticBase);
+// Spread, so Storybook can resolve the story statically for its snippet
+export const Automatic = meta.story({ ...automaticBase });
 
 export const DefaultClosed = meta.story({
   ...automaticBase,
@@ -249,9 +249,6 @@ export const DefaultClosed = meta.story({
 });
 
 export const ControlledState = meta.story({
-  parameters: {
-    docs: advancedCodeDocs,
-  },
   args: {
     headings: [], // we generate these using useTableOfContents inside the story
     'data-color': 'neutral',
