@@ -1,5 +1,5 @@
 import type { FunctionComponent } from 'react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { expect, waitFor, within } from 'storybook/test';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
@@ -309,22 +309,30 @@ export const Colors = meta.story({
 });
 
 // Top-level, so Storybook can show this code in the snippet of each story that uses it
-const renderLongChips = (args: CombinedProps, ctx: { id: string }) => (
-  <>
-    <Chip.Radio {...args} name={ctx.id} value="nynorsk" defaultChecked>
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-    </Chip.Radio>
-    <Chip.Checkbox {...args} name="my-checkbox" value="nynorsk" defaultChecked>
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-    </Chip.Checkbox>
-    <Chip.Removable {...args}>
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-    </Chip.Removable>
-    <Chip.Button {...args}>
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-    </Chip.Button>
-  </>
-);
+const renderLongChips = (args: CombinedProps) => {
+  const name = useId();
+  return (
+    <>
+      <Chip.Radio {...args} name={name} value="nynorsk" defaultChecked>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      </Chip.Radio>
+      <Chip.Checkbox
+        {...args}
+        name="my-checkbox"
+        value="nynorsk"
+        defaultChecked
+      >
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      </Chip.Checkbox>
+      <Chip.Removable {...args}>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      </Chip.Removable>
+      <Chip.Button {...args}>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      </Chip.Button>
+    </>
+  );
+};
 
 const longChipsLayout = {
   layout: 'padded',

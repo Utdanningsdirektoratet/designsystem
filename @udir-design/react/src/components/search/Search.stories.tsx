@@ -260,7 +260,6 @@ export const LiveSearch = meta.story({
   render(args) {
     const [value, setValue] = useState<string>('');
     const [searchValue, setSearchValue] = useState<string>('');
-    // `useDebounceCallback` is not part of `@udir-design/react`: use a debounce hook of your own
     const setSearchValueDebounced = useDebounceCallback(setSearchValue, 500);
 
     return (

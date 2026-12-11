@@ -1,5 +1,5 @@
-import { RefreshIcon } from '@storybook/icons';
 import { useEffect, useState } from 'react';
+import { ArrowCirclepathIcon } from '@udir-design/icons';
 import preview from '.storybook/preview';
 import { css } from '.storybook/utils/css';
 import { Field } from 'src/components/field';
@@ -386,7 +386,7 @@ export const LokaltSystemvarsel = meta.story({
           variant="secondary"
           data-size="sm"
         >
-          Prøv igjen <RefreshIcon />
+          Prøv igjen <ArrowCirclepathIcon aria-hidden />
         </Button>
       </Alert>
     </section>

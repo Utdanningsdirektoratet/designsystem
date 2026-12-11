@@ -131,7 +131,7 @@ exports[`Nowrap 1`] = `
     type="radio"
     value="nynorsk"
     checked
-    name="components-chip--nowrap"
+    name="<generated>"
   >
   Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 </label>
@@ -246,7 +246,7 @@ exports[`Wrap 1`] = `
     type="radio"
     value="nynorsk"
     checked
-    name="components-chip--wrap"
+    name="<generated>"
   >
   Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 </label>

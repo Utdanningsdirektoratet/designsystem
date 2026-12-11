@@ -43,6 +43,19 @@ export type StoryCssParameters = {
   css?: string;
 };
 
+export type StorySupportFilesParameters = {
+  /**
+   * Local files the story's example uses besides the components, such as data or a CSS module,
+   * which `Canvas` shows in tabs next to the story's code. Set by `storySupportFilesPlugin`, not
+   * by hand.
+   */
+  udirSupportFiles?: {
+    name: string;
+    code: string;
+    language: 'tsx' | 'css' | 'json';
+  }[];
+};
+
 export type SnapshotParameters = {
   /**
    * Set to `false` to skip the DOM snapshot that is otherwise taken after every story.

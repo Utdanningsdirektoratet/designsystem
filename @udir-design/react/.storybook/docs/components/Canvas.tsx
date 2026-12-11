@@ -2,7 +2,10 @@ import { Canvas as OriginalCanvas, useOf } from '@storybook/addon-docs/blocks';
 import { GithubIcon, MarkupIcon, ShareAltIcon } from '@storybook/icons';
 import type { ComponentProps } from 'react';
 import { useState } from 'react';
-import type { StoryCssParameters } from '../../types';
+import type {
+  StoryCssParameters,
+  StorySupportFilesParameters,
+} from '../../types';
 import {
   getCanvasSourceHref,
   getCanvasStoryHref,
@@ -24,10 +27,12 @@ export function Canvas(props: ComponentProps<typeof OriginalCanvas>) {
     props.additionalActions ??
     story.parameters.docs?.canvas?.additionalActions ??
     [];
-  const { css } = story.parameters as StoryCssParameters;
+  const { css, udirSupportFiles: supportFiles = [] } =
+    story.parameters as StoryCssParameters & StorySupportFilesParameters;
   const sourceState = props.sourceState ?? 'hidden';
-  // Stories with CSS get our own code panel, with the JSX and the CSS in tabs
-  const showsStoryCode = !!css && sourceState !== 'none';
+  // Stories with CSS or files of their own get our own code panel, with each file in a tab
+  const showsStoryCode =
+    (!!css || supportFiles.length > 0) && sourceState !== 'none';
   const [codeShown, setCodeShown] = useState(sourceState === 'shown');
 
   return (
@@ -89,6 +94,7 @@ export function Canvas(props: ComponentProps<typeof OriginalCanvas>) {
           of={props.of}
           name={story.name}
           css={css}
+          files={supportFiles}
           transform={story.parameters.docs?.source?.transform}
         />
       )}

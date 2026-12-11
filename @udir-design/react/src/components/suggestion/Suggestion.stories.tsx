@@ -661,7 +661,6 @@ export const FetchExternal = meta.story({
       }
     };
 
-    // `useDebounceCallback` is not part of `@udir-design/react`: use a debounce hook of your own
     const debounced = useDebounceCallback(apiCall, 500);
 
     return (

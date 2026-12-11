@@ -1,9 +1,6 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import { CodeToggle } from '.storybook/docs/components';
 
 import * as FiltreringStories from './Filtrering.stories';
-import previewCss from './filtering-preview.module.css?raw';
-import dialogCss from './filtering-dialog.module.css?raw';
 
 <Meta of={FiltreringStories} />
 
@@ -21,29 +18,11 @@ Bruk [`Suggestion`](/docs/components-suggestion--docs) med `display="count"` for
 
 <Canvas of={FiltreringStories.Preview} />
 
-<CodeToggle
-  label="CSS kildekode"
-  files={[
-    { name: 'filtering-preview.module.css', code: previewCss, language: 'css' },
-  ]}
-/>
-
-<br />
-
 ### Visning av aktive filtre
 
 [`Chip`](/docs/components-chip--docs) kan brukes til å vise aktive filtre. Det gir oversikt over valgene og gjør det enkelt å fjerne filtre direkte fra listen.
 
 <Canvas of={FiltreringStories.WithChips} />
-
-<CodeToggle
-  label="CSS kildekode"
-  files={[
-    { name: 'filtering-preview.module.css', code: previewCss, language: 'css' },
-  ]}
-/>
-
-<br />
 
 ### Filtrering i dialog
 
@@ -53,15 +32,6 @@ primære verktøylinjen og gir brukeren et dedikert sted for komplekse filterval
 uten at grensesnittet over tabellen blir uoversiktlig.
 
 <Canvas of={FiltreringStories.WithDialog} sourceState="hidden" />
-
-<CodeToggle
-  label="CSS kildekode"
-  files={[
-    { name: 'filtering-dialog.module.css', code: dialogCss, language: 'css' },
-  ]}
-/>
-
-<br />
 
 ## Søk
 

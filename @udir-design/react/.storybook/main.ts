@@ -8,6 +8,7 @@ import { servePagefindIndexPlugin } from './search/servePagefindIndex.js';
 import { createTierIndexers } from './utils/createTierIndexers.js';
 import { withStoryImports } from './utils/storyDocsImports.js';
 import { storySourceLocationPlugin } from './utils/storySourceLocationPlugin.js';
+import { storySupportFilesPlugin } from './utils/storySupportFilesPlugin.js';
 
 export default defineMain({
   stories: ['../src/**/*.@(mdx|stories.@(js|jsx|ts|tsx))'],
@@ -99,6 +100,7 @@ export default defineMain({
       },
       plugins: [
         storySourceLocationPlugin(),
+        storySupportFilesPlugin(),
         fixStorybookMockerEntryPlugin(),
         servePagefindIndexPlugin(),
       ],

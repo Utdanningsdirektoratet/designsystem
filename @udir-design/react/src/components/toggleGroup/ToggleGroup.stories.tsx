@@ -372,7 +372,7 @@ export const ToggleGroupInColorContext = meta.story({
   args: Primary.input.args,
   render: (args) => (
     <Card data-color="accent" variant="tinted">
-      {Primary.input.render(args)}
+      {renderMailboxes(args)}
     </Card>
   ),
   play: async ({ canvasElement, step }) => {
