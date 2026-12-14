@@ -4,7 +4,6 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import {
   BellIcon,
   DownloadIcon,
-  FilesIcon,
   MenuElipsisVerticalIcon,
   PencilIcon,
   TrashIcon,
@@ -52,102 +51,90 @@ const meta = preview.meta({
   args: { children: undefined },
 });
 
-/* Oppgaver */
+/* Tilskuddsordninger */
 
-type TaskStatus = 'Ny' | 'Pågår' | 'Ferdig';
-type Priority = 'Lav' | 'Middels' | 'Høy';
+type GrantStatus = 'Åpen' | 'Kommende' | 'Avsluttet';
+type GrantArea = 'Barnehage' | 'Grunnopplæring' | 'Fag- og yrkesopplæring';
 
-type Task = {
-  id: number;
+type Grant = {
+  caseNumber: string;
   title: string;
-  status: TaskStatus;
-  priority: Priority;
-  type: string;
-  created: string;
-  changed: string;
-  changedBy: string;
+  status: GrantStatus;
+  area: GrantArea;
+  recipient: string;
+  deadline: string;
+  caseworker: string;
 };
 
-const taskStatusColor: Record<TaskStatus, TagProps['data-color']> = {
-  Ny: 'neutral',
-  Pågår: 'info',
-  Ferdig: 'success',
+const grantStatusColor: Record<GrantStatus, TagProps['data-color']> = {
+  Åpen: 'success',
+  Kommende: 'info',
+  Avsluttet: 'neutral',
 };
 
-const priorityColor: Record<Priority, TagProps['data-color']> = {
-  Lav: 'neutral',
-  Middels: 'warning',
-  Høy: 'danger',
-};
-
-const tasks: Task[] = [
+const grants: Grant[] = [
   {
-    id: 1,
-    title: 'Oppdater personvernerklæringen',
-    status: 'Pågår',
-    priority: 'Lav',
-    type: 'Innhold',
-    created: '13. november',
-    changed: '27. november',
-    changedBy: 'Markus',
+    caseNumber: '0412',
+    title: 'Tilskudd til videreutdanning for lærere',
+    status: 'Åpen',
+    area: 'Grunnopplæring',
+    recipient: 'Skoleeiere',
+    deadline: '15. februar 2027',
+    caseworker: 'Markus',
   },
   {
-    id: 2,
-    title: 'Feil i utregning av karaktersnitt',
-    status: 'Ny',
-    priority: 'Høy',
-    type: 'Feil',
-    created: '14. november',
-    changed: '14. november',
-    changedBy: 'Ingrid',
+    caseNumber: '0587',
+    title: 'Tilskudd til kompetanseutvikling i barnehager',
+    status: 'Kommende',
+    area: 'Barnehage',
+    recipient: 'Barnehageeiere',
+    deadline: '1. mars 2027',
+    caseworker: 'Ingrid',
   },
   {
-    id: 3,
-    title: 'Legg til eksport til Excel',
-    status: 'Pågår',
-    priority: 'Middels',
-    type: 'Forbedring',
-    created: '15. november',
-    changed: '26. november',
-    changedBy: 'Markus',
+    caseNumber: '0633',
+    title: 'Tilskudd til lærlinger i bedrift',
+    status: 'Åpen',
+    area: 'Fag- og yrkesopplæring',
+    recipient: 'Fylkeskommuner',
+    deadline: '31. januar 2027',
+    caseworker: 'Markus',
   },
   {
-    id: 4,
-    title: 'Tekstene på forsiden er utdaterte',
-    status: 'Ferdig',
-    priority: 'Lav',
-    type: 'Innhold',
-    created: '18. november',
-    changed: '22. november',
-    changedBy: 'Sara',
+    caseNumber: '0298',
+    title: 'Tilskudd til leirskoleopplæring',
+    status: 'Avsluttet',
+    area: 'Grunnopplæring',
+    recipient: 'Kommuner',
+    deadline: '1. oktober 2026',
+    caseworker: 'Sara',
   },
 ];
 
 export const Preview = meta.story({
-  args: { 'aria-label': 'Oppgaver' },
+  args: { 'aria-label': 'Tilskuddsordninger' },
   render: (args) => (
     <DataList {...args}>
-      {tasks.map((task) => (
-        <DataList.Item key={task.id}>
+      {grants.map((grant) => (
+        <DataList.Item key={grant.caseNumber}>
           <DataList.Row>
-            <DataList.Title>{task.title}</DataList.Title>
+            <DataList.Title>{grant.title}</DataList.Title>
             <DataList.Value label="Status">
-              <Tag data-color={taskStatusColor[task.status]}>{task.status}</Tag>
-            </DataList.Value>
-            <DataList.Value>Innmeldt {task.created}</DataList.Value>
-          </DataList.Row>
-          <DataList.Row>
-            <DataList.Value label="Prioritet">
-              <Tag data-color={priorityColor[task.priority]}>
-                {task.priority}
+              <Tag data-color={grantStatusColor[grant.status]}>
+                {grant.status}
               </Tag>
             </DataList.Value>
-            <DataList.Value label="Type">{task.type}</DataList.Value>
-            <DataList.Value>Endret {task.changed}</DataList.Value>
-            <DataList.Value>Endret av {task.changedBy}</DataList.Value>
+            <DataList.Value>Søknadsfrist {grant.deadline}</DataList.Value>
+          </DataList.Row>
+          <DataList.Row>
+            <DataList.Value label="Område">{grant.area}</DataList.Value>
+            <DataList.Value label="Mottaker">{grant.recipient}</DataList.Value>
+            <DataList.Value>Saksbehandler {grant.caseworker}</DataList.Value>
           </DataList.Row>
           <DataList.Aside>
-            <DataList.Value label="Id">#{task.id}</DataList.Value>
+            <DataList.Value label="Saksnummer">
+              Sak {grant.caseNumber}
+            </DataList.Value>
           </DataList.Aside>
         </DataList.Item>
       ))}
@@ -156,8 +143,8 @@ export const Preview = meta.story({
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
 
-    await step('Renders a list with one item per task', async () => {
-      const list = canvas.getByRole('list', { name: 'Oppgaver' });
+    await step('Renders a list with one item per grant', async () => {
+      const list = canvas.getByRole('list', { name: 'Tilskuddsordninger' });
       await expect(within(list).getAllByRole('listitem')).toHaveLength(4);
     });
 
@@ -165,47 +152,48 @@ export const Preview = meta.story({
       await expect(
         canvas.getByRole('heading', {
           level: 3,
-          name: 'Oppdater personvernerklæringen',
+          name: 'Tilskudd til videreutdanning for lærere',
         }),
       ).toBeInTheDocument();
     });
 
     await step('Values have labels for screen readers', async () => {
       const [firstItem] = canvas.getAllByRole('listitem');
-      await expect(firstItem).toHaveTextContent('Status: Pågår');
-      await expect(firstItem).toHaveTextContent('Prioritet: Lav');
-      await expect(firstItem).toHaveTextContent('Id: #1');
+      await expect(firstItem).toHaveTextContent('Status: Åpen');
+      await expect(firstItem).toHaveTextContent('Område: Grunnopplæring');
+      await expect(firstItem).toHaveTextContent('Saksnummer: Sak 0412');
     });
   },
 });
 
 export const MultipleTags = meta.story({
-  args: { 'aria-label': 'Oppgaver' },
+  args: { 'aria-label': 'Tilskuddsordninger' },
   render: (args) => (
     <DataList {...args}>
-      {tasks.map((task) => (
-        <DataList.Item key={task.id}>
+      {grants.map((grant) => (
+        <DataList.Item key={grant.caseNumber}>
           <DataList.Row>
-            <DataList.Title>{task.title}</DataList.Title>
+            <DataList.Title>{grant.title}</DataList.Title>
             <DataList.Value label="Status">
-              <Tag data-color={taskStatusColor[task.status]}>{task.status}</Tag>
-            </DataList.Value>
-            <DataList.Value label="Prioritet">
-              <Tag data-color={priorityColor[task.priority]}>
-                {task.priority}
+              <Tag data-color={grantStatusColor[grant.status]}>
+                {grant.status}
               </Tag>
             </DataList.Value>
-            <DataList.Value label="Type">
-              <Tag data-color="neutral">{task.type}</Tag>
+            <DataList.Value label="Område">
+              <Tag data-color="neutral">{grant.area}</Tag>
+            </DataList.Value>
+            <DataList.Value label="Mottaker">
+              <Tag data-color="neutral">{grant.recipient}</Tag>
             </DataList.Value>
           </DataList.Row>
           <DataList.Row>
-            <DataList.Value>Innmeldt {task.created}</DataList.Value>
-            <DataList.Value>Endret {task.changed}</DataList.Value>
-            <DataList.Value>Endret av {task.changedBy}</DataList.Value>
+            <DataList.Value>Søknadsfrist {grant.deadline}</DataList.Value>
+            <DataList.Value>Saksbehandler {grant.caseworker}</DataList.Value>
           </DataList.Row>
           <DataList.Aside>
-            <DataList.Value label="Id">#{task.id}</DataList.Value>
+            <DataList.Value label="Saksnummer">
+              Sak {grant.caseNumber}
+            </DataList.Value>
           </DataList.Aside>
         </DataList.Item>
       ))}
@@ -214,23 +202,25 @@ export const MultipleTags = meta.story({
 });
 
 export const TagInAside = meta.story({
-  args: { 'aria-label': 'Oppgaver' },
+  args: { 'aria-label': 'Tilskuddsordninger' },
   render: (args) => (
     <DataList {...args}>
-      {tasks.map((task) => (
-        <DataList.Item key={task.id}>
+      {grants.map((grant) => (
+        <DataList.Item key={grant.caseNumber}>
           <DataList.Row>
-            <DataList.Title>{task.title}</DataList.Title>
-            <DataList.Value label="Type">{task.type}</DataList.Value>
+            <DataList.Title>{grant.title}</DataList.Title>
+            <DataList.Value>Søknadsfrist {grant.deadline}</DataList.Value>
           </DataList.Row>
           <DataList.Row>
-            <DataList.Value>Innmeldt {task.created}</DataList.Value>
-            <DataList.Value>Endret {task.changed}</DataList.Value>
-            <DataList.Value>Endret av {task.changedBy}</DataList.Value>
+            <DataList.Value label="Område">{grant.area}</DataList.Value>
+            <DataList.Value label="Mottaker">{grant.recipient}</DataList.Value>
+            <DataList.Value>Saksbehandler {grant.caseworker}</DataList.Value>
           </DataList.Row>
           <DataList.Aside>
             <DataList.Value label="Status">
-              <Tag data-color={taskStatusColor[task.status]}>{task.status}</Tag>
+              <Tag data-color={grantStatusColor[grant.status]}>
+                {grant.status}
+              </Tag>
             </DataList.Value>
           </DataList.Aside>
         </DataList.Item>
@@ -239,63 +229,65 @@ export const TagInAside = meta.story({
   ),
 });
 
-const onOpenTask = fn();
-const onTaskAction = fn();
+const onOpenGrant = fn();
+const onGrantAction = fn();
 
-const taskActions: {
+const grantActions: {
   name: string;
   Icon: typeof PencilIcon;
   color?: 'danger';
 }[] = [
   { name: 'Rediger', Icon: PencilIcon },
-  { name: 'Dupliser', Icon: FilesIcon },
   { name: 'Slett', Icon: TrashIcon, color: 'danger' },
 ];
 
 export const WithMenu = meta.story({
-  args: { 'aria-label': 'Oppgaver' },
+  args: { 'aria-label': 'Tilskuddsordninger' },
   render: (args) => (
     <DataList {...args}>
-      {tasks.map((task) => (
-        <DataList.Item key={task.id} clickable>
+      {grants.map((grant) => (
+        <DataList.Item key={grant.caseNumber} clickable>
           <DataList.Row>
             <DataList.Title>
               <Link
-                href={`#oppgave-${task.id}`}
+                href={`#tilskudd-${grant.caseNumber}`}
                 onClick={(event) => {
                   event.preventDefault();
-                  onOpenTask(task.id);
+                  onOpenGrant(grant.caseNumber);
                 }}
               >
-                {task.title}
+                {grant.title}
               </Link>
             </DataList.Title>
             <DataList.Value label="Status">
-              <Tag data-color={taskStatusColor[task.status]}>{task.status}</Tag>
+              <Tag data-color={grantStatusColor[grant.status]}>
+                {grant.status}
+              </Tag>
             </DataList.Value>
+            <DataList.Value>Søknadsfrist {grant.deadline}</DataList.Value>
           </DataList.Row>
           <DataList.Row>
-            <DataList.Value>Innmeldt {task.created}</DataList.Value>
-            <DataList.Value>Endret av {task.changedBy}</DataList.Value>
+            <DataList.Value label="Område">{grant.area}</DataList.Value>
+            <DataList.Value label="Mottaker">{grant.recipient}</DataList.Value>
+            <DataList.Value>Saksbehandler {grant.caseworker}</DataList.Value>
           </DataList.Row>
           <DataList.Aside>
-            <DataList.Value label="Id">#{task.id}</DataList.Value>
             <Dropdown.TriggerContext>
               <Dropdown.Trigger
                 variant="tertiary"
                 data-size="sm"
                 icon
-                aria-label={`Handlinger for ${task.title}`}
+                aria-label={`Handlinger for ${grant.title}`}
               >
                 <MenuElipsisVerticalIcon aria-hidden />
               </Dropdown.Trigger>
               <Dropdown placement="bottom-end">
                 <Dropdown.List>
-                  {taskActions.map(({ name, Icon, color }) => (
+                  {grantActions.map(({ name, Icon, color }) => (
                     <Dropdown.Item key={name}>
                       <Dropdown.Button
                         data-color={color}
-                        onClick={() => onTaskAction(task.id, name)}
+                        onClick={() => onGrantAction(grant.caseNumber, name)}
                       >
                         <Icon aria-hidden />
                         {name}
@@ -312,30 +304,30 @@ export const WithMenu = meta.story({
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    onOpenTask.mockClear();
-    onTaskAction.mockClear();
+    onOpenGrant.mockClear();
+    onGrantAction.mockClear();
 
     await step('Choosing an action does not open the item', async () => {
       await userEvent.click(
         canvas.getByRole('button', {
-          name: 'Handlinger for Legg til eksport til Excel',
+          name: 'Handlinger for Tilskudd til lærlinger i bedrift',
         }),
       );
       await userEvent.click(
-        await canvas.findByRole('button', { name: 'Dupliser' }),
+        await canvas.findByRole('button', { name: 'Rediger' }),
       );
-      await expect(onTaskAction).toHaveBeenCalledWith(3, 'Dupliser');
-      await expect(onOpenTask).not.toHaveBeenCalled();
+      await expect(onGrantAction).toHaveBeenCalledWith('0633', 'Rediger');
+      await expect(onOpenGrant).not.toHaveBeenCalled();
     });
   },
 });
 
 export const Loading = meta.story({
-  args: { 'aria-label': 'Oppgaver', 'aria-busy': true },
+  args: { 'aria-label': 'Tilskuddsordninger', 'aria-busy': true },
   render: (args) => (
     <DataList {...args}>
-      {tasks.map((task) => (
-        <DataList.Item key={task.id}>
+      {grants.map((grant) => (
+        <DataList.Item key={grant.caseNumber}>
           {/* One skeleton per row, so no dots are shown between them. No
               `DataList.Title`, since an empty heading would be read out. */}
           <DataList.Row>
@@ -374,29 +366,29 @@ type Caseworker = {
 const caseworkers: Caseworker[] = [
   {
     id: 1,
-    name: 'Ingrid Hansen',
-    initials: 'IH',
+    name: 'Kari Nordmann',
+    initials: 'KN',
     role: 'Seniorrådgiver',
     department: 'Avdeling for eksamen',
-    email: 'ingrid.hansen@udir.no',
+    email: 'kari.nordmann@udir.no',
     unread: 3,
   },
   {
     id: 2,
-    name: 'Markus Berg',
-    initials: 'MB',
+    name: 'Ola Nordmann',
+    initials: 'ON',
     role: 'Rådgiver',
     department: 'Avdeling for læreplaner',
-    email: 'markus.berg@udir.no',
+    email: 'ola.nordmann@udir.no',
     unread: 0,
   },
   {
     id: 3,
-    name: 'Sara Johansen',
-    initials: 'SJ',
-    role: 'Fagdirektør',
+    name: 'Per Hansen',
+    initials: 'PH',
+    role: 'Seniorrådgiver',
     department: 'Avdeling for tilsyn',
-    email: 'sara.johansen@udir.no',
+    email: 'per.hansen@udir.no',
     unread: 12,
   },
 ];
@@ -550,118 +542,122 @@ export const ClickableRows = meta.story({
   },
 });
 
-/* Eksamensoppgaver */
+/* Høringssvar */
 
-type Exam = {
-  code: string;
-  subject: string;
-  level: string;
-  term: string;
-  duration: string;
+type Response = {
+  id: string;
+  hearing: string;
+  respondent: string;
+  status: 'Utkast' | 'Sendt inn';
+  changed: string;
 };
 
-const exams: Exam[] = [
+const responses: Response[] = [
   {
-    code: 'MAT0010',
-    subject: 'Matematikk',
-    level: '10. trinn',
-    term: 'Vår 2026',
-    duration: '5 timer',
+    id: '2026-1187-1',
+    hearing: 'Forslag til endringer i forskrift til opplæringsloven',
+    respondent: 'Oslo kommune',
+    status: 'Utkast',
+    changed: '27. november',
   },
   {
-    code: 'MAT1021',
-    subject: 'Matematikk 1T',
-    level: 'Vg1 studieforberedende',
-    term: 'Vår 2026',
-    duration: '5 timer',
+    id: '2026-1187-2',
+    hearing: 'Forslag til endringer i forskrift til opplæringsloven',
+    respondent: 'Bergen kommune',
+    status: 'Sendt inn',
+    changed: '20. november',
   },
   {
-    code: 'ENG1007',
-    subject: 'Engelsk',
-    level: 'Vg1 studieforberedende',
-    term: 'Vår 2026',
-    duration: '5 timer',
-  },
-  {
-    code: 'NOR1211',
-    subject: 'Norsk hovedmål',
-    level: 'Vg3 studieforberedende',
-    term: 'Vår 2026',
-    duration: '5 timer',
+    id: '2026-0954-1',
+    hearing: 'Forslag til ny læreplan i matematikk',
+    respondent: 'Trondheim kommune',
+    status: 'Utkast',
+    changed: '26. november',
   },
 ];
 
-const onOpenExam = fn();
-const onDownload = fn();
+const onOpenResponse = fn();
+const onResponseAction = fn();
 
 export const WithActions = meta.story({
-  args: { 'aria-label': 'Eksamensoppgaver' },
+  args: { 'aria-label': 'Høringssvar' },
   render: (args) => (
     <DataList {...args}>
-      {exams.map((exam) => (
-        <DataList.Item key={exam.code} clickable>
+      {responses.map((response) => (
+        <DataList.Item key={response.id} clickable>
           <DataList.Row>
             <DataList.Title>
               <Link
-                href={`#eksamen-${exam.code}`}
+                href={`#svar-${response.id}`}
                 onClick={(event) => {
                   event.preventDefault();
-                  onOpenExam(exam.code);
+                  onOpenResponse(response.id);
                 }}
               >
-                {exam.subject}
+                {response.hearing}
               </Link>
             </DataList.Title>
-            <DataList.Value label="Fagkode">{exam.code}</DataList.Value>
-            <DataList.Value>{exam.term}</DataList.Value>
+            <DataList.Value label="Status">
+              <Tag
+                data-color={
+                  response.status === 'Utkast' ? 'neutral' : 'success'
+                }
+              >
+                {response.status}
+              </Tag>
+            </DataList.Value>
           </DataList.Row>
           <DataList.Row>
-            <DataList.Value label="Trinn">{exam.level}</DataList.Value>
-            <DataList.Value label="Varighet">{exam.duration}</DataList.Value>
+            <DataList.Value label="Avsender">
+              {response.respondent}
+            </DataList.Value>
+            <DataList.Value>Endret {response.changed}</DataList.Value>
           </DataList.Row>
-          <DataList.Aside>
-            {['Oppgave', 'Sensorveiledning'].map((file) => (
-              <Button key={file} asChild variant="tertiary" data-size="sm">
-                <a
-                  href={`#${exam.code}-${file.toLowerCase()}.pdf`}
-                  download
-                  onClick={(event) => {
-                    event.preventDefault();
-                    onDownload(exam.code, file);
-                  }}
+          {response.status === 'Utkast' && (
+            <DataList.Aside>
+              {[
+                { name: 'Rediger', Icon: PencilIcon },
+                { name: 'Slett', Icon: TrashIcon, color: 'danger' as const },
+              ].map(({ name, Icon, color }) => (
+                <Button
+                  key={name}
+                  variant="tertiary"
+                  data-size="sm"
+                  data-color={color}
+                  onClick={() => onResponseAction(response.id, name)}
                 >
-                  <DownloadIcon aria-hidden />
-                  {file}
+                  <Icon aria-hidden />
+                  {name}
                   {/* Makes the name unique, and still starts with the
                       visible text */}
                   <span className="ds-sr-only">
                     {' '}
-                    for {exam.code} {exam.subject}
+                    svar fra {response.respondent}
                   </span>
-                </a>
-              </Button>
-            ))}
-          </DataList.Aside>
+                </Button>
+              ))}
+            </DataList.Aside>
+          )}
         </DataList.Item>
       ))}
     </DataList>
   ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    onOpenExam.mockClear();
-    onDownload.mockClear();
+    onOpenResponse.mockClear();
+    onResponseAction.mockClear();
 
     await step('Actions do not trigger the link of the item', async () => {
       await userEvent.click(
-        canvas.getByRole('link', {
-          name: 'Sensorveiledning for MAT1021 Matematikk 1T',
+        canvas.getByRole('button', {
+          name: 'Rediger svar fra Trondheim kommune',
         }),
       );
-      await expect(onDownload).toHaveBeenCalledWith(
-        'MAT1021',
-        'Sensorveiledning',
+      await expect(onResponseAction).toHaveBeenCalledWith(
+        '2026-0954-1',
+        'Rediger',
       );
-      await expect(onOpenExam).not.toHaveBeenCalled();
+      await expect(onOpenResponse).not.toHaveBeenCalled();
     });
   },
 });
@@ -781,7 +777,7 @@ type Hearing = {
 
 const hearings: Hearing[] = [
   {
-    caseNumber: '2026/1187',
+    caseNumber: '1187',
     title: 'Høring om nye læreplaner i kroppsøving',
     open: true,
     deadline: '1. februar 2027',
@@ -789,7 +785,7 @@ const hearings: Hearing[] = [
     published: '2. november 2026',
   },
   {
-    caseNumber: '2026/0954',
+    caseNumber: '0954',
     title: 'Høring om endringer i rammeplanen for SFO',
     open: false,
     deadline: '1. oktober 2026',
@@ -878,7 +874,7 @@ export const MuchContent = meta.story({
         <DataList.Item key={hearing.caseNumber} clickable>
           <DataList.Row>
             <DataList.Title>
-              <Link href={`#hoering-${hearing.caseNumber.replace('/', '-')}`}>
+              <Link href={`#hoering-${hearing.caseNumber}`}>
                 {hearing.title}
               </Link>
             </DataList.Title>
