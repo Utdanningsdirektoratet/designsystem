@@ -1,12 +1,14 @@
 import cl from 'clsx/lite';
 import type { HTMLAttributes } from 'react';
 import { useMemo, useState } from 'react';
+import { ArrowsUpDownIcon } from '@udir-design/icons';
 import { Alert } from 'src/components/alert';
 import { Avatar } from 'src/components/avatar';
 import { Checkbox } from 'src/components/checkbox';
 import { Chip } from 'src/components/chip';
 import { DataList } from 'src/components/dataList';
 import { Divider } from 'src/components/divider';
+import { Dropdown } from 'src/components/dropdown';
 import { ErrorSummary } from 'src/components/errorSummary';
 import { Fieldset } from 'src/components/fieldset';
 import { Search } from 'src/components/search';
@@ -14,6 +16,7 @@ import { Table } from 'src/components/table';
 import { Tag } from 'src/components/tag';
 import { ToggleGroup } from 'src/components/toggleGroup';
 import { Heading } from 'src/components/typography/heading';
+import { Paragraph } from 'src/components/typography/paragraph';
 import { useCheckboxGroup } from 'src/hooks/useCheckboxGroup';
 import classes from './TableDemo.module.css';
 import { DeleteDialog } from './components/DeleteDialog';
@@ -22,7 +25,36 @@ import PaginationControls from './components/PaginationControls';
 import type { Student } from './data/students';
 import { STUDENTS } from './data/students';
 import { useFilterData } from './utilities/useFilterData';
-import useSortableData from './utilities/useSortableData';
+import useSortableData, {
+  type SortDirection,
+} from './utilities/useSortableData';
+
+// Ordered from lowest to highest, which is also the sort order
+const levels = ['Barnehage', 'Grunnskole', 'Videregående'];
+
+const sortValues = {
+  educationLevel: (student: Student) => levels.indexOf(student.educationLevel),
+};
+
+const sortOptions: {
+  label: string;
+  field: keyof Student | null;
+  direction: SortDirection;
+}[] = [
+  { label: 'Ingen sortering', field: null, direction: undefined },
+  { label: 'Navn (A–Å)', field: 'name', direction: 'ascending' },
+  { label: 'Navn (Å–A)', field: 'name', direction: 'descending' },
+  {
+    label: 'Utdanningsnivå (lavt–høyt)',
+    field: 'educationLevel',
+    direction: 'ascending',
+  },
+  {
+    label: 'Utdanningsnivå (høyt–lavt)',
+    field: 'educationLevel',
+    direction: 'descending',
+  },
+];
 
 type TableDemoProps = HTMLAttributes<HTMLDivElement>;
 
@@ -34,7 +66,7 @@ export const TableDemo = ({ ...props }: TableDemoProps) => {
   const [showErrorSummary, setShowErrorSummary] = useState(false);
   const [selectedStudentIds, setSelectedStudentIds] = useState<string[]>([]);
   const [view, setView] = useState('tabell');
-  const levels = ['Barnehage', 'Grunnskole', 'Videregående'];
+  const [sortMenuOpen, setSortMenuOpen] = useState(false);
 
   // Merge selected students from different pages.
   const handleCheckboxChange = (newSelectedStudentIds: string[]) => {
@@ -86,8 +118,13 @@ export const TableDemo = ({ ...props }: TableDemoProps) => {
   }, [searchQuery, filteredByEducation]);
 
   // Hook for sorting the users.
-  const { sortedData, sortField, sortDirection, handleSort } =
-    useSortableData(filteredStudents);
+  const { sortedData, sortField, sortDirection, handleSort, setSort } =
+    useSortableData(filteredStudents, null, sortValues);
+
+  const activeSortOption = sortOptions.find(
+    ({ field, direction }) =>
+      field === sortField && direction === sortDirection,
+  );
 
   const totalPages = Math.ceil(sortedData.length / itemsPerPage);
 
@@ -161,14 +198,58 @@ export const TableDemo = ({ ...props }: TableDemoProps) => {
         </div>
         {view === 'liste' ? (
           <div className={classes.list}>
-            <Checkbox
-              id="checkbox-select-all"
-              label="Velg alle på siden"
-              {...getCheckboxProps({
-                allowIndeterminate: true,
-                value: 'all',
-              })}
-            />
+            <div className={classes.listHeader}>
+              <Checkbox
+                id="checkbox-select-all"
+                label="Velg alle på siden"
+                {...getCheckboxProps({
+                  allowIndeterminate: true,
+                  value: 'all',
+                })}
+              />
+              <div className={classes.listSort}>
+                {/* Always rendered so screen readers announce sort changes */}
+                <Paragraph data-size="sm">
+                  {activeSortOption?.field &&
+                    `Sortert etter: ${activeSortOption.label}`}
+                </Paragraph>
+                <Dropdown.TriggerContext>
+                  <Dropdown.Trigger
+                    variant="secondary"
+                    onClick={() => setSortMenuOpen(!sortMenuOpen)}
+                  >
+                    Sorter
+                    <ArrowsUpDownIcon aria-hidden />
+                  </Dropdown.Trigger>
+                  <Dropdown
+                    placement="bottom-end"
+                    open={sortMenuOpen}
+                    onClose={() => setSortMenuOpen(false)}
+                  >
+                    <Dropdown.Heading>Sorter etter</Dropdown.Heading>
+                    <Dropdown.List>
+                      {sortOptions.map((option) => (
+                        <Dropdown.Item
+                          key={option.label}
+                          aria-current={
+                            option === activeSortOption || undefined
+                          }
+                        >
+                          <Dropdown.Button
+                            onClick={() => {
+                              setSort(option.field, option.direction);
+                              setSortMenuOpen(false);
+                            }}
+                          >
+                            {option.label}
+                          </Dropdown.Button>
+                        </Dropdown.Item>
+                      ))}
+                    </Dropdown.List>
+                  </Dropdown>
+                </Dropdown.TriggerContext>
+              </div>
+            </div>
             <DataList aria-label="Elever">
               {currentUsers.map((student) => (
                 <DataList.Item
