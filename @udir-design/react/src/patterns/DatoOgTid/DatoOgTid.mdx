@@ -1,0 +1,135 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as DatoOgTidStories from './DatoOgTid.stories';
+
+<Meta of={DatoOgTidStories} />
+
+{/* Kilde: Digdirs bruksmønster «Spør brukerne om dato og klokkeslett», apps/www/app/content/patterns/no/date-and-time.mdx og date-and-time.stories.tsx i https://github.com/digdir/designsystemet */}
+
+{/* Hentet fra commit 1ddeef04f461beffded0a8643908318195e112a2 (datert 2026-11-23 i front matter). Teksten følger Digdir, og alle endringer er markert med en «Udir:»-kommentar. Sammenlign med ny versjon hos Digdir når bruksmønsteret oppdateres der. */}
+
+{/* Udir: Overskriften er «Dato og tid», som i menyen, i stedet for «Spør brukerne om dato og klokkeslett». */}
+
+# Dato og tid
+
+Hvordan du ber brukerne om dato og klokkeslett, bør ta utgangspunkt i hvilken informasjon du faktisk trenger. Noen datoer er enkle å huske, som fødselsdatoer, mens andre datoer må brukerne lese fra dokumenter eller kort. I noen situasjoner holder det med en omtrentlig dato, eller et tidspunkt i forhold til i dag. Andre ganger skal brukerne velge en dato eller et tidspunkt fra et forhåndsdefinert utvalg.
+
+Unngå å gjøre oppgaven mer komplisert enn nødvendig. Et vanlig tekstfelt, separate felt for dag, måned og år, nettleserens innebygde datovelger eller ferdige valg kan alle være gode løsninger i ulike situasjoner. Velg løsning ut fra brukerens oppgave og hvilken funksjonalitet og styring den krever.
+
+## Kjente datoer
+
+{/* Udir: «som fødselsdato eller bryllupsdato» er endret til «som fødselsdato», fordi bryllupsdato ikke er aktuelt i Udirs tjenester. */}
+
+Når du spør om kjente datoer, som fødselsdato, bør brukerne kunne skrive datoen direkte uten å måtte navigere i en kalender.
+
+Du kan bruke ett felt for hele datoen eller separate felt for dag, måned og år. Separate felt viser tydelig hvilke deler brukerne skal fylle ut. Samtidig må brukerne flytte seg mellom flere felt, og det blir vanskeligere å lime inn en hel dato. Hvis du bruker separate felt, bør du gruppere dem med `fieldset` og `legend`, slik at det er tydelig at de hører sammen.
+
+{/* Udir: «bankkort, pass eller annet dokument» er endret til «vitnemål, kompetansebevis eller annet dokument», som er dokumentene brukerne våre oftest leser datoer fra. */}
+
+Når du ber brukerne om en dato slik den står i et vitnemål, kompetansebevis eller annet dokument, bør rekkefølgen og formatet samsvare med dokumentet. Det gjør det enklere å overføre datoen korrekt og reduserer risikoen for feil.
+
+Gjør det tydelig hvilket datoformat du forventer. Du kan for eksempel angi datoformatet i ledeteksten eller beskrivelsen, slik at informasjonen også er tilgjengelig for brukere av skjermleser.
+
+{/* Udir: Eksempelet validerer datoen. Digdirs eksempel har ingen validering. */}
+
+<Canvas of={DatoOgTidStories.KnownDates} />
+
+I eksempelet over bruker vi `inputmode="numeric"` for å gi brukeren numerisk tastatur på mobil og nettbrett. Vi velger bevisst å ikke bruke `type="number"` for dag, måned og år. `type="number"` er utviklet for numeriske verdier som kan økes og reduseres. Det gir funksjonalitet som spinnknapper og automatisk validering. Dette er ikke hensiktsmessig når brukeren skal skrive inn en dato, og kan gi [tilgjengelighetsutfordringer (mozilla.org)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number#accessibility).
+
+Legg til rette for fleksibilitet i hva brukerne kan skrive inn. Godta for eksempel både «5» og «05» for dag og måned, og både «90» og «1990» for år når det er entydig hvilket år brukeren mener. Hvis du krever et bestemt format, må dette fremgå tydelig, og feilmeldinger bør forklare nøyaktig hva som er galt.
+
+{/* Udir: Avsnittet under er lagt til for å forklare valideringen i eksempelet. */}
+
+Eksempelet validerer datoen når brukeren forlater feltgruppen. Feilmeldingen sier hva som er galt, for eksempel at 30. februar ikke finnes, og forsvinner så snart feilen er rettet. Når datoen er gyldig, vises den med måned skrevet med bokstaver, slik at brukeren kan se hvordan for eksempel «90» er tolket.
+
+## Dato fra et forhåndsdefinert utvalg
+
+{/* Udir: «ledige timer den kommende uken» er endret til «ledige tidspunkter for et webinar», som passer eksempelet. Lenkene går til komponentene i Udirs designsystem. */}
+
+Hvis du vet at brukerne skal velge en dato eller et tidspunkt fra et begrenset utvalg, for eksempel ledige tidspunkter for et webinar, kan det være mer effektivt å tilby disse datoene som ferdige valg.
+
+Når utvalget er svært begrenset, for eksempel noen få datoer eller tidspunkter, kan [`Radio`](/docs/components-radio--docs) være et godt valg. Det gjør det raskt og enkelt å velge et alternativ, uten å måtte skrive noe selv.
+
+<Canvas of={DatoOgTidStories.PredefinedOptions1} />
+
+### La brukerne begrense utvalget
+
+{/* Udir: Digdirs eksempel er statisk, og teksten sa at det ikke fungerer. Vårt eksempel filtrerer en liste med ledige tidspunkter, så den setningen er fjernet. */}
+
+Når antall valg øker, kan en [`Select`](/docs/components-select--docs) være nyttig for å begrense utvalget. Da kan brukerne velge blant uker, dager eller klokkeslett de foretrekker, og deretter se de tilgjengelige alternativene for det valget.
+
+<Canvas of={DatoOgTidStories.PredefinedOptions2} />
+
+Du bør kun vise valg som har ledige timer. Unngå for eksempel å deaktivere uker som ikke har ledige timer, da det kan skape forvirring. Forklar på forhånd at brukerne kun ser uker med ledige tidspunkt, slik at de forstår hvorfor det er noen uker de ikke kan velge.
+
+## Konkret dato i nær fremtid eller fortid
+
+Når brukerne skal velge en konkret dato tett opp mot dagens dato, kan visuell støtte i form av en kalender være nyttig.
+
+En [`Input`](/docs/components-input--docs) med `type="date"` er ett alternativ. Den lar brukerne skrive datoen direkte eller bruke nettleserens innebygde datovelger. Du kan dermed bruke funksjonalitet som allerede finnes i nettleseren, uten å utvikle og vedlikeholde en egen kalenderkontroll.
+
+<Canvas of={DatoOgTidStories.NearFuturePast} />
+
+Vær oppmerksom på at `type="date"` styres av brukerens operativsystem og regionale innstillinger, ikke av språket på nettsiden. Det kan føre til at datoen vises i et annet format enn brukeren forventer. Vurder om det er behov for ekstra tydelighet, for eksempel ved å vise valgt dato i klartekst med måned skrevet med bokstaver, eller på annen måte bekrefte datoen før den lagres.
+
+{/* Udir: Digdir sier at «en egenutviklet datovelger» kan være et bedre valg. Vi anbefaler ikke at hvert team lager sin egen, men å bruke react-datepicker tilpasset designsystemet. Lenken viser til siden «Datovelger». */}
+
+Vær også oppmerksom på at funksjonalitet, utseende og interaksjon varierer mellom nettlesere, operativsystemer og enheter. Du har også begrenset kontroll over presentasjon, inntasting og validering. Vurder derfor om den innebygde datovelgeren dekker behovet. Trenger du for eksempel mer presis styring av hvilke datoer som kan velges og hvordan inntastingen fungerer, kan en [tilpasset datovelger](/docs/patterns-dato-og-tid-datovelger--docs#når-en-datovelger-er-riktig) være et bedre valg. Uansett hvilken løsning du velger, bør brukerne så langt det er mulig kunne skrive inn datoen direkte når de kjenner den.
+
+{/* Udir: Avsnittet under er lagt til etter tilbakemeldinger fra team i Udir. */}
+
+Chrome kan sende `change`-hendelser for `type="date"` mens brukeren blar mellom måneder i den innebygde velgeren. Valider derfor verdien når brukeren forlater feltet eller sender inn skjemaet, ikke ved hver endring.
+
+## Start- og sluttdato
+
+Når brukerne skal oppgi en periode, bør startdato og sluttdato vises tydelig sammen. Bruk to separate felt, og gjør det klart hvilken dato som er hvilken.
+
+Plasser feltene i logisk rekkefølge. Hvis datoene avhenger av hverandre, må valideringen fungere begge veier. Endrer brukeren startdatoen, kan sluttdatoen bli ugyldig, og endrer brukeren sluttdatoen, kan startdatoen bli ugyldig. Feilmeldinger bør forklare hva som er galt og hvordan brukerne kan rette det.
+
+{/* Udir: Eksempelet validerer i begge retninger, og avsnittet under er lagt til for å forklare det. Digdirs eksempel har ingen validering. */}
+
+I eksempelet under vises feilmeldingen ved feltet brukeren endret sist. Den forsvinner når brukeren retter en av datoene. Prøv for eksempel å sette sluttdatoen før startdatoen.
+
+<Canvas of={DatoOgTidStories.StartEndDate} />
+
+{/* Udir: Siste setning er lagt til. Vi anbefaler react-datepicker i stedet for at hvert team lager en egen kalenderkontroll for perioder. */}
+
+Noen brukere opplever det som mer effektivt å velge start- og sluttdato i én samlet kalenderkontroll. Siden dette ikke finnes som en innebygd HTML-kontroll, må løsningen utvikles spesielt for formålet. Vær oppmerksom på at en slik løsning kan være vanskeligere å forstå for enkelte brukere. Trenger dere likevel en slik løsning, bruk react-datepicker med `selectsRange`, [tilpasset designsystemet](/docs/patterns-dato-og-tid-datovelger--docs#tilpasning-til-designsystemet).
+
+## Start- og sluttid
+
+Når brukerne skal oppgi et tidsintervall, som åpningstid eller varighet på et møte, kan du bruke en [`Input`](/docs/components-input--docs) med `type="time"`. Det lar brukerne skrive klokkeslettet direkte, samtidig som nettleseren tilbyr støtte for å velge klokkeslett.
+
+Bruk separate felt for start- og sluttid, og vis dem tydelig sammen.
+
+<Canvas of={DatoOgTidStories.StartEndTime} />
+
+## Omtrentlig tidspunkt
+
+Hvis brukerne bare trenger å oppgi måned og år, bør det være mulig å gjøre nettopp det. Dette er særlig relevant når hendelsen ligger langt tilbake i tid, og brukerne ikke nødvendigvis vet nøyaktig tidspunkt.
+
+For eksempel kan du la brukerne oppgi omtrentlig tid i et fritekstfelt, eller tilby egne felt for kun måned og år, som i eksempelet under.
+
+<Canvas of={DatoOgTidStories.ApproximateDate} />
+
+{/* Udir: Avsnittet under er lagt til etter tilbakemeldinger fra team i Udir. */}
+
+Bruk `Select` for måned og år, ikke `type="month"` eller `type="week"`. Firefox har ingen innebygd velger for disse, og `type="year"` finnes ikke i noen nettleser.
+
+## Dato relativt til en annen dato
+
+{/* Udir: Eksempelet viser eksamensdagen med ukedag i beskrivelsen, slik teksten anbefaler. Digdirs eksempel viser ikke datoen det gjelder. */}
+
+I noen situasjoner er det mer naturlig å spørre om tidspunkter relativt til en annen dato, for eksempel når brukerne setter opp en påminnelse. Da kan det være bedre å bruke en [`Select`](/docs/components-select--docs) for å gi brukerne valg som «1 time før», «1 dag før» eller «1 uke før». Hvis ukedag er viktig for oppgaven, bør denne vises tydelig i tillegg.
+
+<Canvas of={DatoOgTidStories.RelativeDate} />
+
+## Oppsummering
+
+Start med behovet, og velg den løsningen som lar brukerne løse oppgaven raskest mulig. Det finnes ikke én løsning som passer best i alle situasjoner.
+
+{/* Udir: Siste punkt viser til react-datepicker som siste utvei, i stedet for «en egenutviklet datovelger». */}
+
+- Vis ferdige valg når alternativene er begrensede
+- La brukerne skrive datoen direkte når de allerede kjenner den
+- Spør bare om så presis dato og tid som situasjonen krever
+- Vurder om nettleserens innebygde støtte (`type="date"` og `type="time"`) dekker behovet ditt. Trenger du mer funksjonalitet, bruk [react-datepicker tilpasset designsystemet](/docs/patterns-dato-og-tid-datovelger--docs) som siste utvei

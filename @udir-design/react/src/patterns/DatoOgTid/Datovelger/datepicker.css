@@ -1,0 +1,141 @@
+.react-datepicker-wrapper {
+  display: block;
+}
+
+.uds-datepicker {
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-body-short-md-font-size);
+  background-color: var(--ds-color-background-default);
+  color: var(--ds-color-neutral-text-default);
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--ds-border-radius-md);
+  box-shadow: var(--ds-shadow-md);
+  padding: var(--ds-size-4);
+  margin-block: var(--ds-size-3);
+}
+
+/* The header is replaced by CustomHeader, so only its wrapper styling remains */
+.uds-datepicker .react-datepicker__header {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.uds-datepicker .react-datepicker__day-names {
+  margin-top: var(--ds-size-2);
+  border-top: 1px solid var(--ds-color-border-subtle);
+  padding-top: var(--ds-size-1);
+}
+
+.uds-datepicker .react-datepicker__day-name {
+  color: var(--ds-color-neutral-text-subtle);
+  font-size: var(--ds-body-short-sm-font-size);
+  width: var(--ds-size-8);
+  line-height: var(--ds-size-8);
+}
+
+.uds-datepicker .react-datepicker__day {
+  width: var(--ds-size-8);
+  line-height: var(--ds-size-8);
+  border-radius: var(--ds-border-radius-sm);
+  color: var(--ds-color-neutral-text-default);
+}
+
+.uds-datepicker .react-datepicker__day:hover {
+  background-color: var(--ds-color-neutral-surface-hover);
+}
+
+.uds-datepicker .react-datepicker__day--selected {
+  background-color: var(--ds-color-base-default);
+  color: var(--ds-color-base-contrast-default);
+}
+
+.uds-datepicker .react-datepicker__day--selected:hover {
+  background-color: var(--ds-color-accent-base-hover);
+  color: var(--ds-color-accent-base-contrast-default);
+}
+
+.uds-datepicker .react-datepicker__day--keyboard-selected {
+  background-color: var(--ds-color-accent-surface-default);
+  color: var(--ds-color-neutral-text-default);
+}
+
+.uds-datepicker .react-datepicker__day--today {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.uds-datepicker .react-datepicker__day--outside-month {
+  color: var(--ds-color-neutral-text-subtle);
+}
+
+/* Days that can't be selected (outside min/max, filterDate, excludeDates) */
+.uds-datepicker .react-datepicker__day--disabled,
+.uds-datepicker .react-datepicker__day--excluded {
+  color: var(--ds-color-neutral-text-subtle);
+  text-decoration: line-through;
+  cursor: not-allowed;
+
+  &:hover {
+    background-color: transparent;
+    color: var(--ds-color-neutral-text-subtle);
+  }
+}
+
+/* Days with extra information (holidays prop): a dot, and the name on hover or focus */
+.uds-datepicker .react-datepicker__day--holidays {
+  background-color: var(--ds-color-info-surface-tinted);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-end: 3px;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--ds-color-info-border-default);
+  }
+
+  &:not([aria-disabled='true']):hover {
+    background-color: var(--ds-color-neutral-surface-hover);
+  }
+
+  &.react-datepicker__day--selected {
+    background-color: var(--ds-color-base-default);
+
+    &::after {
+      background-color: currentColor;
+    }
+  }
+}
+
+.uds-datepicker .react-datepicker__day .overlay {
+  z-index: 1;
+  background-color: var(--ds-color-neutral-base-default);
+  color: var(--ds-color-neutral-base-contrast-default);
+  font-size: var(--ds-body-short-sm-font-size);
+  line-height: normal;
+  padding: var(--ds-size-1) var(--ds-size-2);
+  border-radius: var(--ds-border-radius-sm);
+}
+
+.uds-datepicker .react-datepicker__day:focus-visible .overlay {
+  visibility: visible;
+  opacity: 1;
+}
+
+.uds-datepicker .react-datepicker__day:focus-visible {
+  outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+  outline-offset: var(--ds-border-width-focus);
+  box-shadow: 0 0 0 var(--ds-border-width-focus) var(--ds-color-focus-inner);
+}
+
+.uds-datepicker .uds-datepicker__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-size-2);
+}
