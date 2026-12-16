@@ -18,7 +18,17 @@ const meta = preview.meta({
   title: 'Patterns/Dato og tid',
   tags: ['alpha', 'udir'],
   parameters: {
-    componentOrigin: { originator: 'self' },
+    componentOrigin: {
+      originator: 'digdir',
+      details: (
+        <>
+          Tekst og eksempler er tilpasset Udir.{' '}
+          <Link href="https://designsystemet.no/no/patterns/date-and-time">
+            Se Digdirs mønster om dato og tid.
+          </Link>
+        </>
+      ),
+    },
     layout: 'centered',
   },
 });
