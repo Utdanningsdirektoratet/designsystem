@@ -45,7 +45,10 @@ export const KnownDates = meta.story({
         return { error: 'Måned må være et tall fra 1 til 12.' };
       }
       if (!/^(\d{2}|\d{4})$/.test(year)) {
-        return { error: 'Skriv året med fire siffer, for eksempel 1987.' };
+        return {
+          error:
+            'Skriv året med fire eller to siffer, for eksempel 1987 eller 87.',
+        };
       }
       const today = new Date();
       const currentYear = today.getFullYear();
