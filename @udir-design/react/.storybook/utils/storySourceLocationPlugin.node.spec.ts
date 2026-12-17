@@ -117,7 +117,12 @@ describe('storySourceLocationPlugin', () => {
         { warn } as never,
         'not valid JavaScript!',
         'Example.stories.ts',
-        { moduleType: 'ts', rawId: 'Example.stories.ts', attributes: {} },
+        {
+          moduleType: 'ts',
+          rawId: 'Example.stories.ts',
+          attributes: {},
+          phase: 'evaluation',
+        },
       ),
     ).toBeUndefined();
     expect(warn).toHaveBeenCalledWith(
@@ -129,7 +134,12 @@ describe('storySourceLocationPlugin', () => {
         { warn } as never,
         'not valid JavaScript!',
         'Example.ts',
-        { moduleType: 'ts', rawId: 'Example.ts', attributes: {} },
+        {
+          moduleType: 'ts',
+          rawId: 'Example.ts',
+          attributes: {},
+          phase: 'evaluation',
+        },
       ),
     ).toBeUndefined();
     expect(warn).not.toHaveBeenCalled();
