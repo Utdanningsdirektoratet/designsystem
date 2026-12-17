@@ -10,7 +10,7 @@ on:
         type: string
   push:
     branches:
-      - main
+      - release/latest
 
 env:
   STORAGE_ACCOUNT: stdsillustrations
@@ -53,7 +53,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: illustrations
     # One deploy at a time for every branch and trigger: they share the storage account, and the
-    # cleanup must see `live` as the last finished deploy left it. A running deploy is never cancelled.
+    # cleanup and the rollback check must see the storage as the last finished deploy left it. A
+    # running deploy is never cancelled.
     concurrency:
       group: illustrations-deploy
       cancel-in-progress: false
@@ -64,6 +65,10 @@ jobs:
     steps:
       - name: Check out repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The rollback check needs the commit history.
+          fetch-depth: 0
+          filter: tree:0
 
       - uses: ./.github/actions/pnpm-setup
 
@@ -89,9 +94,41 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
+      # An automatic deploy must not replace an app built from a commit that HEAD lacks, such as a
+      # manual deploy from `main` that `release/latest` has not got yet: the cleanup would then delete
+      # the newer artwork. This runs inside the concurrency group, so it sees what the previous deploy
+      # published. A rollback skips the rest of the job instead of failing it, since nothing broke, but
+      # GitHub still lists the run as a deployment.
+      - name: Check that the deploy does not roll back the app
+        id: guard
+        if: github.event_name == 'push'
+        run: |
+          publish=$(./@internal/ci/bin/contains-published-illustrations.ts)
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          if [[ $publish == false ]]; then
+            echo "::warning::Not deployed: the live app is built from a commit that $GITHUB_REF_NAME does not contain, and deploying would undo that commit's changes, such as new illustrations. To get these changes into the app, merge $GITHUB_REF_NAME into main and run the deploy from main. A later merge of main into $GITHUB_REF_NAME only deploys them if that merge also changes the app."
+          fi
+
+      # The skipped changes, typically a hotfix straight into `release/latest`, stay out of the app
+      # until someone deploys them by hand, or a later push to `release/latest` changes the app too,
+      # which can be weeks away. So tell the developers.
+      - name: Report the skipped deploy
+        if: steps.guard.outputs.publish == 'false'
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
+        with:
+          webhook: ${{ secrets.SLACK_DS_UDIR_DEV_WEBHOOK }}
+          webhook-type: incoming-webhook
+          errors: true
+          retries: RAPID
+          payload: |
+            {
+              "text": "⚠️ Skipped the illustrations deploy from *${{ github.ref_name }}*: the live app is built from a commit that this branch does not contain, and deploying would undo that commit's changes, such as new illustrations. To get these changes into the app, merge *${{ github.ref_name }}* into *main* and run the deploy from *main*. A later merge of *main* into *${{ github.ref_name }}* only deploys them if that merge also changes the app: <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View run>"
+            }
+
       # The `complete` blob is uploaded last, so its presence means the artwork version is complete.
       - uses: azure/cli@9eb25b8360668fb0ecbafa808d40e2197b2f5f52 # v3.0.0
         name: Check if the artwork version is already uploaded
+        if: steps.guard.outputs.publish != 'false'
         id: uploaded
         env:
           VERSION: ${{ steps.version.outputs.value }}
@@ -106,7 +143,7 @@ jobs:
       # do: it drops a cache after 7 days without use, and deploys are further apart.
       # Raising the artwork revision starts from an empty folder.
       - name: Restore raw SVGs
-        if: steps.uploaded.outputs.exists != 'true'
+        if: steps.guard.outputs.publish != 'false' && steps.uploaded.outputs.exists != 'true'
         env:
           AZCOPY_AUTO_LOGIN_TYPE: AZCLI
         run: |
@@ -114,7 +151,7 @@ jobs:
           azcopy copy "https://$STORAGE_ACCOUNT.blob.core.windows.net/$CONTAINER/source/r$ASSET_REVISION/*" apps/illustrations/source/catalog/svg/ --output-level essential
 
       - name: Fetch missing SVGs from Figma
-        if: steps.uploaded.outputs.exists != 'true'
+        if: steps.guard.outputs.publish != 'false' && steps.uploaded.outputs.exists != 'true'
         run: pnpm --filter @udir-design/apps-illustrations run fetch:svgs
         env:
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
@@ -123,13 +160,13 @@ jobs:
       # Also after a failed fetch, so the SVGs it did download are not fetched from Figma again.
       # --overwrite false skips the ones already stored.
       - name: Store new raw SVGs
-        if: ${{ !cancelled() && steps.uploaded.outputs.exists != 'true' }}
+        if: ${{ !cancelled() && steps.guard.outputs.publish != 'false' && steps.uploaded.outputs.exists != 'true' }}
         env:
           AZCOPY_AUTO_LOGIN_TYPE: AZCLI
         run: azcopy copy "apps/illustrations/source/catalog/svg/*" "https://$STORAGE_ACCOUNT.blob.core.windows.net/$CONTAINER/source/r$ASSET_REVISION/" --include-pattern '*.svg' --overwrite false --content-type image/svg+xml --output-level essential
 
       - name: Render PNGs
-        if: steps.uploaded.outputs.exists != 'true'
+        if: steps.guard.outputs.publish != 'false' && steps.uploaded.outputs.exists != 'true'
         run: pnpm turbo run build:assets --filter=@udir-design/apps-illustrations
         env:
           ILLUSTRATIONS_CATEGORY: ${{ env.CATEGORY }}
@@ -139,7 +176,7 @@ jobs:
       # The files are stored uncompressed: Front Door compresses them on the way to the browser (see the
       # `illustrations-artwork` route in .azure/designsystem-docs.bicep).
       - name: Upload artwork
-        if: steps.uploaded.outputs.exists != 'true'
+        if: steps.guard.outputs.publish != 'false' && steps.uploaded.outputs.exists != 'true'
         env:
           VERSION: ${{ steps.version.outputs.value }}
           AZCOPY_AUTO_LOGIN_TYPE: AZCLI
@@ -151,10 +188,27 @@ jobs:
           echo complete > apps/illustrations/complete.txt
           azcopy copy apps/illustrations/complete.txt "$DESTINATION/complete" --overwrite true --content-type text/plain --output-level essential
 
+      # `published-commit` names the commit whose changes the app shows, for the rollback check. A
+      # metadata-only change keeps the artwork version, so `Upload metadata` overwrites the live
+      # version's metadata.json. The marker is written before that, so a deploy that fails after
+      # changing what the app shows still blocks automatic deploys from commits that lack it.
+      # A single-category run uploads to its own version and leaves the app, so it leaves the marker.
+      - uses: azure/cli@9eb25b8360668fb0ecbafa808d40e2197b2f5f52 # v3.0.0
+        name: Record the published commit
+        if: steps.guard.outputs.publish != 'false' && env.CATEGORY == ''
+        env:
+          COMMIT: ${{ github.sha }}
+        with:
+          azcliversion: 2.78.0
+          inlineScript: |
+            printf '%s' "$COMMIT" > apps/illustrations/published-commit.txt
+            az storage blob upload --auth-mode login --account-name "$STORAGE_ACCOUNT" --container-name "$CONTAINER" --name published-commit --file apps/illustrations/published-commit.txt --overwrite true --content-type text/plain --content-cache-control no-cache
+
       # Runs on every deploy: tag and name changes only update this small file. It is the same artwork
       # version, so the app and the files it refers to stay compatible. no-cache makes browsers revalidate.
       - uses: azure/cli@9eb25b8360668fb0ecbafa808d40e2197b2f5f52 # v3.0.0
         name: Upload metadata
+        if: steps.guard.outputs.publish != 'false'
         env:
           VERSION: ${{ steps.version.outputs.value }}
         with:
@@ -163,6 +217,7 @@ jobs:
             az storage blob upload --auth-mode login --account-name "$STORAGE_ACCOUNT" --container-name "$CONTAINER" --name "$VERSION/metadata.json" --file apps/illustrations/metadata.upload.json --overwrite true --content-type application/json --content-cache-control no-cache
 
       - name: Build app
+        if: steps.guard.outputs.publish != 'false'
         run: pnpm turbo run build --filter=@udir-design/apps-illustrations
         env:
           VITE_AUTH_CLIENT_ID: ${{ vars.ILLUSTRATIONS_CLIENT_ID }}
@@ -178,7 +233,7 @@ jobs:
       # A single-category run is a test, so it leaves the app and `live` as they are.
       - uses: azure/cli@9eb25b8360668fb0ecbafa808d40e2197b2f5f52 # v3.0.0
         name: Upload app
-        if: env.CATEGORY == ''
+        if: steps.guard.outputs.publish != 'false' && env.CATEGORY == ''
         env:
           VERSION: ${{ steps.version.outputs.value }}
         with:
@@ -192,6 +247,7 @@ jobs:
       # Retires versions that are no longer live and deletes those retired for a week; see
       # @internal/ci/src/illustration-cleanup.ts.
       - name: Clean up old artwork versions
+        if: steps.guard.outputs.publish != 'false'
         run: ./@internal/ci/bin/cleanup-illustrations.ts
         env:
           AZCOPY_AUTO_LOGIN_TYPE: AZCLI

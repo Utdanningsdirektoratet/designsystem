@@ -43,6 +43,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import { git, isAncestorOfHead } from '../src/git.js';
 
 /** Write to stderr so diagnostics appear in CI logs without affecting captured stdout. */
 function log(msg: string) {
@@ -72,27 +73,6 @@ function ghApi(path: string) {
   return JSON.parse(
     execFileSync('gh', ['api', path], { encoding: 'utf8', stdio: 'pipe' }),
   );
-}
-
-/** Runs git and returns its output without the trailing newline. */
-function git(args: string[]): string {
-  return execFileSync('git', args, { encoding: 'utf8', stdio: 'pipe' }).trim();
-}
-
-/**
- * Runs a git command that answers a yes/no question with its exit code: 0 for
- * yes, 1 for no. Throws if git fails in any other way.
- */
-function gitAnswers(args: string[]): boolean {
-  try {
-    git(args);
-    return true;
-  } catch (error) {
-    if (error instanceof Error && 'status' in error && error.status === 1) {
-      return false;
-    }
-    throw error;
-  }
 }
 
 /** Recent completed workflow runs on the branch, newest first. */
@@ -170,19 +150,8 @@ function resolveBase(): string {
   runs
     .values()
     .filter((run) => run.head_sha !== head && !candidates.has(run.head_sha))
-    // Keep commits that are in the local clone (rev-parse exits 1 without a
-    // message if not) and are ancestors of HEAD (merge-base exits 1 if not).
-    .filter((run) =>
-      gitAnswers([
-        'rev-parse',
-        '--verify',
-        '--quiet',
-        `${run.head_sha}^{commit}`,
-      ]),
-    )
-    .filter((run) =>
-      gitAnswers(['merge-base', '--is-ancestor', run.head_sha, 'HEAD']),
-    )
+    // Keep commits that are in the local clone and are ancestors of HEAD.
+    .filter((run) => isAncestorOfHead(run.head_sha))
     .filter((run) => chromaticSucceeded(run.id))
     .take(MAX_CANDIDATES)
     .forEach((run) => {
