@@ -220,6 +220,7 @@ overrides:
   postcss@<8.5.10: ^8.5.10
   semver@<7: ^7
   sharp@<0.35.0: ^0.35.0
+  css-what@>=2.0.0 <8.1.0: ^8.1.0
 
 packageExtensions:
   # These ESLint-related packages support the Storybook rules loaded through
