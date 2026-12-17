@@ -101,19 +101,42 @@ For en ekstern JavaScript-fil bruker du Cookie Informations mekanisme for å blo
 
 #### Kode direkte i sidens HTML
 
-For JavaScript direkte i sidens HTML skal du vente på `CookieInformationConsentGiven` og kontrollere samtykket før du starter integrasjonen:
+For JavaScript direkte i sidens HTML skal du vente på `CookieInformationConsentGiven` og kontrollere samtykket før du starter integrasjonen. Hendelsen sendes ved sidelasting når brukeren allerede har tatt et valg, og hver gang brukeren endrer samtykket. Håndter derfor også at brukeren trekker samtykket tilbake, for eksempel ved å stoppe integrasjonen og slette informasjonskapslene den har satt:
 
 ```html
 <script>
   window.addEventListener('CookieInformationConsentGiven', () => {
     if (CookieInformation.getConsentGivenFor('cookie_cat_statistic')) {
       // Start integrasjonen her.
+    } else {
+      // Stopp integrasjonen og fjern det den har lagret her.
     }
   });
 </script>
 ```
 
 Bruk det faktiske kategorinavnet fra tjenestens oppsett, for eksempel `cookie_cat_statistic` eller `cookie_cat_functional`.
+
+#### TypeScript
+
+`CookieInformation` og `renewCookieConsent()` er globale verdier fra Cookie Information og malen. I TypeScript må du deklarere dem selv, for eksempel i `cookie-information.d.ts`:
+
+```ts
+export {};
+
+interface CookieInformationApi {
+  getConsentGivenFor(category: string): boolean;
+}
+
+declare global {
+  interface Window {
+    CookieInformation?: CookieInformationApi;
+    renewCookieConsent?: () => void;
+  }
+}
+```
+
+Bruk dem via `window`, for eksempel `window.CookieInformation?.getConsentGivenFor('cookie_cat_statistic')`, fordi skriptet fra Cookie Information kan være blokkert eller ikke ferdig lastet.
 
 ## Når tjenesten endrer informasjonskapsler
 
