@@ -15,22 +15,25 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   type CleanupAction,
   planCleanup,
 } from '../src/illustration-cleanup.js';
+import {
+  illustrationStorage,
+  requiredEnv,
+  temporaryFolder,
+} from '../src/illustration-storage.js';
 
 /** How long a version stays after it stops being live, for tabs still using it. */
 const GRACE_DAYS = 7;
 
-const account = requiredEnv('STORAGE_ACCOUNT');
-const container = requiredEnv('CONTAINER');
+const { account, container, az, readBlob } = illustrationStorage();
 const currentRevision = `r${requiredEnv('ASSET_REVISION')}`;
 
-const live = readLive();
+const live = readBlob('live');
 if (live === undefined) {
   console.log('No live pointer yet, so nothing is cleaned up.');
 } else {
@@ -100,49 +103,6 @@ function run(action: CleanupAction) {
       removeFolder(`source/${action.revision}`);
       return;
   }
-}
-
-/** The version named by the `live` pointer, or undefined if there is none yet. */
-function readLive() {
-  const exists = az(
-    'storage',
-    'blob',
-    'exists',
-    '--container-name',
-    container,
-    '--name',
-    'live',
-    '--query',
-    'exists',
-    '--output',
-    'tsv',
-  ).trim();
-  if (exists !== 'true') return undefined;
-  using folder = temporaryFolder();
-  const file = join(folder.path, 'live');
-  az(
-    'storage',
-    'blob',
-    'download',
-    '--container-name',
-    container,
-    '--name',
-    'live',
-    '--file',
-    file,
-    '--output',
-    'none',
-  );
-  return readFileSync(file, 'utf8').trim();
-}
-
-/** A temporary folder, removed when disposed. */
-function temporaryFolder() {
-  const path = mkdtempSync(join(tmpdir(), 'illustrations-cleanup-'));
-  return {
-    path,
-    [Symbol.dispose]: () => rmSync(path, { recursive: true, force: true }),
-  };
 }
 
 /** The names of the folders directly under `prefix`, without the prefix and trailing slash. */
@@ -215,25 +175,4 @@ function removeFolder(path: string) {
     ],
     { stdio: 'inherit' },
   );
-}
-
-function az(...args: string[]) {
-  return execFileSync(
-    'az',
-    [
-      ...args,
-      '--account-name',
-      account,
-      '--auth-mode',
-      'login',
-      '--only-show-errors',
-    ],
-    { encoding: 'utf8', stdio: 'pipe' },
-  );
-}
-
-function requiredEnv(name: string) {
-  const value = process.env[name];
-  if (!value) throw new Error(`${name} is not set`);
-  return value;
 }

@@ -39,8 +39,9 @@ Each step is safe to run when nothing has changed.
 4. `pnpm build:assets` downloads missing SVGs and renders the PNGs into `public/illustrations-assets/`.
 5. Check the result in the gallery: run `pnpm dev`
    and open `http://localhost:4400/` (see [Running locally](#running-locally)).
-6. Commit the changed files in `source/` and open a PR. After merge, the deploy workflow downloads
-   the artwork from Figma and publishes it.
+6. Commit the changed files in `source/` and open a PR.
+7. After merge, run the deploy workflow from `main` in GitHub Actions. It downloads the artwork from
+   Figma and publishes it.
 
 To work on one category, which is faster, add it to each step:
 
@@ -65,8 +66,8 @@ illustration needs two extra steps:
 1. Run the routine, but run `pnpm fetch:svgs --force --category=<id>` before `pnpm build:assets`. It
    downloads that category's SVGs again.
 2. Increase the number in [source/artwork-revision.txt](./source/artwork-revision.txt) by one and
-   commit it with the rest. After merge, the deploy starts from an empty folder of raw SVGs and
-   downloads every SVG from Figma again, so it takes about 45 minutes longer than usual.
+   commit it with the rest. The next deploy starts from an empty folder of raw SVGs and downloads
+   every SVG from Figma again, so it takes about 45 minutes longer than usual.
 
 If the frame was resized, `sync:figma` also updates its size in `figma-snapshot.json`. The steps are
 the same.
@@ -233,10 +234,23 @@ repository variable `ILLUSTRATIONS_CLIENT_ID`), so the deployed app has login an
 - [.azure/README.md](../../.azure/README.md#illustrations-infrastructure): the storage account, the
   Front Door routes and the role assignments, and how to recreate them.
 - [.github/workflows/azure-illustrations-deploy.yml](../../.github/workflows/azure-illustrations-deploy.yml):
-  runs on push to `main` and on manual dispatch. A push only deploys when the app (or something it
-  depends on) or the workflow changed, which `@internal/ci/bin/should-deploy-illustrations.ts` decides.
-  Dispatch always deploys. Its optional `category` input only fetches and uploads that category's
-  artwork, as a small test, and leaves the app as it is. Deploys run one at a time.
+  runs on push to `release/latest` and on manual dispatch. A push only deploys when the app (or
+  something it depends on) or the workflow changed since the previous push to `release/latest`, which
+  `@internal/ci/bin/should-deploy-illustrations.ts` decides. Dispatch always deploys. Its optional
+  `category` input only fetches and uploads that category's artwork, as a small test, and leaves the
+  app as it is. Deploys run one at a time.
+
+A push also stops before it changes anything if `release/latest` does not contain the commit the
+published app was built from, for example after a manual deploy from `main`. Otherwise it would
+undo that commit's changes, such as new illustrations, and the cleanup would delete the newer
+artwork. The run then shows a warning, posts a message to Slack and still counts as a successful
+deployment in GitHub. To get the changes on `release/latest`, typically a hotfix, into the app,
+merge `release/latest` into `main` and run the deploy from `main`. A later merge of `main` into
+`release/latest` only deploys them if that merge also changes the app, since the push is compared
+with the previous push to `release/latest`, which already had them. Every deploy that publishes the
+app writes its commit to the `published-commit` blob in the `illustrations` container before it
+changes anything the app shows, starting with `metadata.json`, and
+`@internal/ci/bin/contains-published-illustrations.ts` compares `HEAD` with it.
 
 The deploy uploads artwork to `<hash>-r<revision>/` in the `illustrations` container and the app to
 `$web/illustrasjoner`. The hash (`scripts/version.ts`) covers only what shapes the files: each
