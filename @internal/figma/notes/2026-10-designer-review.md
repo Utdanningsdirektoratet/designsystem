@@ -53,6 +53,19 @@ After the review, Udir's library was fixed on a Figma branch: the fix plugin mad
   - FormNavigation: the button texts lost since 2026-10-22 are back ("Steg X", "Seksjonsoversikt", "Frittstående steg", and "Første steg" to "Femte steg").
   - FormSummary follows the Color mode, as in code: card border and dividers `Color/border-subtle`, header and subgroups `Color/surface-tinted`, sections `Color/background-default` and texts `Color/text-default`. Only the "Endre svar" links are neutral. The example texts are replaced by a generic "Label" and "Verdi", and the hidden `.Anchor link` instances, which nothing used, are removed.
   - ButtonGroup and Popover: instance overrides reset; Popover's primary button says "Handling".
+- **Rebuilt with slots (section 7):** `.Details.Header`, Dialog and `.cell and header` are marked as rebuilt in `udir-to-digdir.json`, like Card. Udir's versions have slot properties, while Digdir's `.Details.Header` and Dialog have a `.Slot component` placeholder instead. Their differences from Digdir are now only counted (1,220 facts), but instances of color-restricted components in them are still checked.
+
+Still open, counted on `snapshots/udir/2026-12-19` from the bindings each component sets itself (on its own layers or as overrides on its instances):
+
+- **Components with both fixed colors and colors that follow the mode:**
+  - `.Details.Header`: the root fill and stroke and the `Accordion-header` fill follow the mode, while the title, the additional info and the chevrons are fixed to `neutral`. Decided: follow the mode, as Details does in code (`--dsc-details-summary-color` and the backgrounds and border use `--ds-color-*`, and Udir doesn't reset `.ds-details` to neutral). This replaces "converted to fixed" in section 3. Digdir's version binds the title and chevron to `Color/text-default` and the additional info to `Semantic/color/neutral/text-default`; the additional info has no counterpart in code.
+  - `.input and label` on the Radio page: the root stroke in `checked=true, outline=true, state=default` is `Color/border-default`. On the Checkbox page it is `Semantic/color/neutral/border-default`, which matches code, where `.ds-field` and `.ds-input` are reset to neutral.
+  - Tabs: the `underline` stroke in the `variant=Default` variants is `Color/border-subtle`. The variants don't set a Color mode, so in `Color=Accent` it follows the file's mode instead of accent. In code it follows `data-color`. Bind it to `Semantic/color/accent/border-subtle` and `Semantic/color/neutral/border-subtle`.
+  - `SkipLink/neutral`: the background is `neutral`, but the link text and underline inside are overridden to `Color/text-default`. The link is an instance of the deleted `Link/default/main` (see the table above), so `check` doesn't apply Link's rule to it. Swapping it to Link and removing the overrides fixes both.
+- **FileUpload's overrides:** 15 of the 18 color overrides on its Button instances set the same value as Button itself and can be removed. The other 3 set the secondary Button's icon to `text-default` (`state=default` twice, `disabled` once), where Button uses `text-subtle`: decide whether that is intended. The overrides on Paragraph, `PadlockLocked` and `CircleSlash` are needed, since they make those layers neutral.
+- **Code:**
+  - Dropdown and SkipLink are neutral in Figma, which section 2 says is correct, but `postprocess-css-colors.ts` doesn't reset them to neutral. Which classes they render hasn't been checked.
+  - Table: with `data-sticky-header`, `th[scope='row']` gets `--ds-color-neutral-background-default`, so a row header still removes the zebra stripe unless tinted row headers are on.
 
 ## 1. Instances that break the color rules (29)
 
