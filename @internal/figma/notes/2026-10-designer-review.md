@@ -27,6 +27,33 @@ Without `--summary`, `compare` lists every differing fact; add `--ignore` for co
 - Udir already has 6,566 of the facts Digdir changed since 1.19.0, 6,493 of them in the Select list: Udir's Select matches Digdir's v1.23.0 Select (586 Select facts still differ).
 - Every difference needs one of three outcomes: **a Udir decision** (add a rule, so it stops showing up), **to be changed in Udir's library**, or **a Digdir change to apply**.
 
+## Status on 2026-12-19
+
+After the review, Udir's library was fixed on a Figma branch: the fix plugin made the changes decided in sections 5 and 6, and the rest was fixed by hand. `snapshots/udir/2026-12-18-before-fixes` is Figma main before the plugin, and `snapshots/udir/2026-12-19` is the branch afterwards.
+
+- **Color rules:** `check` reports 15 overrides, all on internal reuse of Button that section 1 marks as expected: `.Section` 10, `.Step` 2, `.ReadMoreButton` 2 and ReadMore 1. FileCard (now FileUploadItem) and `.Anchor link` are fixed, and so are Link overrides in FormSummary that appeared after 2026-11-26.
+- **Deleted variables (section 5):** every component binding with a replacement is rebound. Two deleted bindings are left in an override on DemoBanner's `Heading` (`Theme/font-family` and `Size/font-size/7`); they aren't on any text range, so the plugin can't reach them, and Figma's panel doesn't show them. 30 bindings in example frames on the component pages have no replacement (`Size/size/N`, `Semantic/sizing/N` and `Semantic/border-radius/3xl`); the plugin's Preview lists them.
+- **Variables (section 6):** code syntax is set on 161 variables, and Digdir's scopes on 246.
+- **Overrides from the plugin:** its first run added 92 overrides to instances and was discarded. The second added 39, all on instances of components that aren't on any page. Those instances were swapped to current components or reset. The one override kept is on the `Paragraph` in `.Step` `State=Selected`, which makes "Steg X" look like the Button text in the other states.
+- **Instances of components that aren't on any page,** still left. They are most likely instances of deleted components, which Figma keeps working. Swapping them keeps some overrides and may lose others, so check the overrides afterwards.
+
+| Page            | Component                           | Main component of the instance                                     | Instances |
+| --------------- | ----------------------------------- | ------------------------------------------------------------------ | --------- |
+| Base components | `_spacingruler`                     | `.spacingruler/Size3`                                              | 13        |
+| Base components | `_⚙️Bracket and text`, `… Vertical` | `_⚙️Bracket`                                                       | 2         |
+| Avatar          | Avatar                              | `Badge/base/danger/true`                                           | 2         |
+| Dropdown        | `_Button`                           | `Badge/base/main/false`                                            | 3         |
+| ErrorSummary    | ErrorSummary                        | `Link/default/main`, in `liste > 1.–6. punkt` in a `List` instance | 6         |
+| FileUpload      | FileUploadList                      | `FileCard/Default`                                                 | 2         |
+| SkipLink        | `SkipLink/neutral`                  | `Link/default/main`                                                | 1         |
+| Table           | `.cell and header`                  | `Paragraph/medium/default/medium`                                  | 5         |
+| ToggleGroup     | IconToggleGroup                     | `.ToggleGroup.IconButton/…`                                        | 6         |
+
+- **Other fixes on the branch:**
+  - FormNavigation: the button texts lost since 2026-10-22 are back ("Steg X", "Seksjonsoversikt", "Frittstående steg", and "Første steg" to "Femte steg").
+  - FormSummary follows the Color mode, as in code: card border and dividers `Color/border-subtle`, header and subgroups `Color/surface-tinted`, sections `Color/background-default` and texts `Color/text-default`. Only the "Endre svar" links are neutral. The example texts are replaced by a generic "Label" and "Verdi", and the hidden `.Anchor link` instances, which nothing used, are removed.
+  - ButtonGroup and Popover: instance overrides reset; Popover's primary button says "Handling".
+
 ## 1. Instances that break the color rules (29)
 
 `check` reports overrides on instances of Button, IconButton and Link that break those components' color rules:
