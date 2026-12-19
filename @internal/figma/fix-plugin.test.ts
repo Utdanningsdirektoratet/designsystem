@@ -203,20 +203,26 @@ function library() {
       paddingLeft: alias('old-spacing-9'),
     },
   );
-  const textfield = node('Textfield', 'COMPONENT', {}, {}, [
-    node(
-      'label and description',
-      'FRAME',
-      { itemSpacing: 20 },
-      {
-        itemSpacing: alias('old-spacing-5'),
-      },
-      [label],
-    ),
-    paragraph,
-    box,
-    odd,
-  ]);
+  const textfield = node(
+    'Textfield',
+    'COMPONENT',
+    { strokeTopWeight: 2 },
+    { strokeTopWeight: alias('old-highlight') },
+    [
+      node(
+        'label and description',
+        'FRAME',
+        { itemSpacing: 20 },
+        {
+          itemSpacing: alias('old-spacing-5'),
+        },
+        [label],
+      ),
+      paragraph,
+      box,
+      odd,
+    ],
+  );
 
   // An instance: `Box` inherits everything; `Note` has its own override bound to a deleted
   // variable.
@@ -232,9 +238,26 @@ function library() {
   );
   note.source = node('Note', 'FRAME', { itemSpacing: 8 });
   const instance = node('Textfield', 'INSTANCE', {}, {}, [instanceBox, note]);
+  instance.source = textfield;
+  const card = node('Card', 'COMPONENT', {}, {}, [instance]);
 
-  // The instance is on a page before its main component's, as on Udir's example pages.
-  const examples = node('Examples', 'PAGE', {}, {}, [instance]);
+  // An instance of Card, so its Textfield and the Textfield's layers inherit from the Textfield
+  // instance in Card, not from Textfield itself.
+  const nestedBox = node('Box', 'FRAME');
+  nestedBox.source = instanceBox;
+  const nestedNote = node('Note', 'FRAME');
+  nestedNote.source = note;
+  const nestedTextfield = node('Textfield', 'INSTANCE', {}, {}, [
+    nestedBox,
+    nestedNote,
+  ]);
+  nestedTextfield.source = instance;
+  const cardInstance = node('Card', 'INSTANCE', {}, {}, [nestedTextfield]);
+  cardInstance.source = card;
+
+  // The instances come before their main components, on an earlier page and earlier on their
+  // own page, as on Udir's example pages.
+  const examples = node('Examples', 'PAGE', {}, {}, [cardInstance, card]);
   const page = node('Components', 'PAGE', {}, {}, [textfield]);
   const descendants = (parent: MockNode): MockNode[] =>
     parent.children.flatMap((child) => [child, ...descendants(child)]);
@@ -281,7 +304,18 @@ function library() {
     messages,
     variables,
     overrides,
-    nodes: { box, label, paragraph, odd, textfield, instanceBox, note },
+    nodes: {
+      box,
+      label,
+      paragraph,
+      odd,
+      textfield,
+      instance,
+      instanceBox,
+      note,
+      nestedTextfield,
+      nestedNote,
+    },
   };
 }
 
@@ -347,13 +381,22 @@ test('applying sets the code syntax and scopes in the plan', async () => {
   expect(fontSize?.scopes).toEqual(['FONT_SIZE']);
 });
 
-test('layers inside instances keep following their main component unless they had an override', async () => {
+test('instances, also nested ones, keep following their main component unless they had an override', async () => {
   const { lib } = await run('apply');
-  expect(lib.overrides.filter((o) => o.node === 'Box')).toEqual([]);
-  expect(lib.nodes.instanceBox.boundVariables).toEqual(
+  const { nodes } = lib;
+  // `Note`'s binding was its own override, so it is the only one fixed in place.
+  expect(lib.overrides).toEqual([{ node: 'Note', field: 'itemSpacing' }]);
+  expect(nodes.note.bound.itemSpacing).toEqual(alias('size-5'));
+  expect(nodes.nestedNote.boundVariables).toEqual(
+    expect.objectContaining({ itemSpacing: alias('size-5') }),
+  );
+  expect(nodes.instanceBox.boundVariables).toEqual(
     expect.objectContaining({ fills: [alias('accent-bg')] }),
   );
-  expect(lib.nodes.note.bound.itemSpacing).toEqual(alias('size-5'));
+  for (const root of [nodes.instance, nodes.nestedTextfield]) {
+    expect(root.boundVariables).not.toHaveProperty('strokeTopWeight');
+    expect(root.strokeTopWeight).toBe(2);
+  }
 });
 
 test('a deleted variable without a replacement is reported and left bound', async () => {

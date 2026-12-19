@@ -5,12 +5,13 @@
  * of `plan.json` (made by `fix-plan.ts`).
  *
  * "Preview" only reads and reports what "Apply" would change. "Apply" makes the changes and
- * reports them. Bindings are fixed in two passes over the whole file: first on layers outside
- * instances, then on layers inside instances. After the first pass, a layer inside an instance
- * only still has a deleted binding when it is its own override, so fixing a main component
- * doesn't add overrides to its instances, wherever they are. A preview can't tell inherited
- * bindings from overrides, so it lists layers inside instances separately; Apply's report has
- * the final numbers.
+ * reports them. Bindings are fixed in passes over the whole file, one per instance depth: the
+ * number of instances a layer is in, counting an instance's root layer as inside it. A layer
+ * inherits from a layer one level shallower in a main component, so by the time a layer's pass
+ * comes, it only still has a deleted binding when that binding is its own override, and fixing
+ * a main component doesn't add overrides to its instances, wherever they are. A preview can't
+ * tell inherited bindings from overrides, so it lists layers inside instances separately;
+ * Apply's report has the final numbers.
  */
 
 figma.showUI(__html__, { width: 440, height: 520, themeColors: true });
@@ -56,16 +57,23 @@ async function run(apply) {
   for (const [index, page] of figma.root.children.entries()) {
     progress(`Loading page ${index + 1} of ${figma.root.children.length}`);
     await page.loadAsync();
-    pages.push({ page, nodes: page.findAll(() => true) });
+    const nodes = page.findAll(() => true);
+    pages.push({ page, nodes, depths: nodes.map(instanceDepth) });
   }
-  for (const [pass, inside] of [false, true].entries()) {
-    context.insideInstances = inside;
-    for (const [index, { page, nodes }] of pages.entries()) {
+  // `reduce`, since spreading every layer's depth into `Math.max` can overflow the stack.
+  const passes =
+    pages.reduce(
+      (max, { depths }) => depths.reduce((a, b) => Math.max(a, b), max),
+      0,
+    ) + 1;
+  for (let depth = 0; depth < passes; depth++) {
+    context.insideInstances = depth > 0;
+    for (const [index, { page, nodes, depths }] of pages.entries()) {
       progress(
-        `Pass ${pass + 1} of 2, page ${index + 1} of ${pages.length}: ${page.name}`,
+        `Pass ${depth + 1} of ${passes}, page ${index + 1} of ${pages.length}: ${page.name}`,
       );
-      for (const node of nodes) {
-        if (insideInstance(node) === inside) await fixNode(node, page, context);
+      for (const [nodeIndex, node] of nodes.entries()) {
+        if (depths[nodeIndex] === depth) await fixNode(node, page, context);
       }
     }
   }
@@ -315,11 +323,13 @@ async function loadFamily(family, context) {
 // ---------------------------------------------------------------------------------------------
 // Helpers
 
-function insideInstance(node) {
-  for (let parent = node.parent; parent; parent = parent.parent) {
-    if (parent.type === 'INSTANCE') return true;
+/** The number of instances a layer is in, counting an instance as inside itself. */
+function instanceDepth(node) {
+  let depth = 0;
+  for (let current = node; current; current = current.parent) {
+    if (current.type === 'INSTANCE') depth++;
   }
-  return false;
+  return depth;
 }
 
 function where(page, node, field) {
