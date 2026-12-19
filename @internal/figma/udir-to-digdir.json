@@ -1,7 +1,8 @@
 {
   "notes": [
     "Draft from `compare-snapshots.ts suggest` on Digdir v1.23.0 and Udir 2026-10-22, limited to cases supported by code or certain from the names. To be confirmed with the designer.",
-    "Not included yet: `.Scalable checkmark` (maybe Digdir's `.Scalable checkmark/medium`), `.input radio` (variant names differ), `_tab elements base` (case of state values), Dropdown, SkipLink/neutral and `.BaseTekst og understrek` (fixed to neutral in Figma, but not restricted to neutral in code), and the components using slots besides Card."
+    "Not included yet: `.Scalable checkmark` (maybe Digdir's `.Scalable checkmark/medium`), `.input radio` (variant names differ), `_tab elements base` (case of state values), and Dropdown and SkipLink/neutral (fixed to neutral in Figma, but not restricted to neutral in code).",
+    "`.BaseTekst og understrek` has no rule of its own: it is only used inside Link, whose rule applies to it, and in code it is part of `.ds-link`."
   ],
   "components": {
     "AvatarStack": "Avatar stack",
@@ -108,6 +109,9 @@
     }
   },
   "restructured": {
-    "Card": "Rebuilt with Figma slots (Container slot 1, Container slot 2, Image slot); Digdir's library doesn't use slots"
+    "Card": "Rebuilt with Figma slots (Container slot 1, Container slot 2, Image slot); Digdir's library doesn't use slots",
+    ".Details.Header": "Rebuilt with a Figma slot (Accordion content); Digdir's has a `.Slot component` placeholder instead",
+    "Dialog": "Rebuilt with a Figma slot (Content); Digdir's has a `.Slot component` placeholder instead",
+    ".cell and header": "Rebuilt with Figma slots (Data celle, Heading); Digdir's library doesn't use slots"
   }
 }
