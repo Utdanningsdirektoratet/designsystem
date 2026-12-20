@@ -49,28 +49,28 @@ catalog:
   "@digdir/designsystemet-types": 1.23.0
   "@digdir/designsystemet-web": 1.23.0
   "@figma/rest-api-spec": ^0.47.0
-  "@hookform/resolvers": ^7.0.15
+  "@hookform/resolvers": ^7.0.23
   "@navikt/aksel-icons": 8.21.0
   "@pagefind/component-ui": ^1.6.0
-  "@radix-ui/react-slot": ^1.5.3
-  "@storybook/addon-a11y": ^10.6.10
-  "@storybook/addon-docs": ^10.6.10
-  "@storybook/addon-vitest": ^10.6.10
+  "@radix-ui/react-slot": ^1.5.4
+  "@storybook/addon-a11y": ^10.6.11
+  "@storybook/addon-docs": ^10.6.11
+  "@storybook/addon-vitest": ^10.6.11
   "@storybook/icons": ^2.2.0
-  "@storybook/react-vite": ^10.6.10
+  "@storybook/react-vite": ^10.6.11
   "@svgr/cli": 8.1.0
   "@svgr/core": ^8.1.0
-  "@tanstack/react-virtual": ^3.14.34
+  "@tanstack/react-virtual": ^3.15.4
   "@testing-library/react": ^16.3.3
   "@tokens-studio/sd-transforms": ^2.0.3
   "@types/diffable-html": ^5.0.2
   "@types/mdast": ^4.0.4
   "@types/node": ^26.6.12
   "@types/ramda": ^0.32.0
-  "@types/react": ^19.3.3
+  "@types/react": ^19.3.4
   "@types/react-dom": ^19.3.0
   "@types/yargs": ^17.0.35
-  "@typescript/native": npm:typescript@^7.0.2
+  "@typescript/native": npm:typescript@^7.1.2
   "@u-elements/u-details": ^1.0.0
   "@u-elements/u-progress": ^1.1.1
   "@vitejs/plugin-react": ^6.3.1
@@ -81,12 +81,12 @@ catalog:
   autoprefixer: ^10.7.1
   axe-core: ^4.14.1
   axe-playwright: ^2.2.2
-  camelcase: ^10.0.0
+  camelcase: ^10.0.1
   chromatic: ^18.19.1
   clsx: ^2.1.1
   cssnano: ^9.9.0
   diffable-html: ^6.0.1
-  eslint-plugin-storybook: ^10.6.10
+  eslint-plugin-storybook: ^10.6.11
   fuse.js: ^7.5.0
   github-slugger: ^2.0.0
   hast-util-from-html: ^2.1.0
@@ -95,12 +95,12 @@ catalog:
   highcharts: ^13.1.1
   highcharts-react-official: ^3.2.4
   husky: ^9.1.7
-  js-yaml: ^5.6.0
+  js-yaml: ^5.6.1
   jsdom: ^29.1.1
   mdast-util-to-hast: ^13.2.2
-  next: ^16.5.1
+  next: ^16.5.3
   pagefind: ^1.6.0
-  playwright: ^1.66.0
+  playwright: ^1.66.1
   postcss: ^8.5.35
   postcss-cli: ^12.0.0
   postcss-easy-import: ^4.0.0
@@ -108,12 +108,12 @@ catalog:
   postcss-nesting: ^14.0.3
   postcss-svgo: ^9.1.0
   oxfmt: 0.82.0
-  prettier: ^3.10.2
+  prettier: ^3.10.3
   ramda: ^0.32.0
   react: ^19.3.1
   react-dom: ^19.3.1
-  react-dropzone: ^20.2.2
-  react-hook-form: ^7.93.0
+  react-dropzone: ^20.2.3
+  react-hook-form: ^7.94.0
   react-style-stringify: ^1.2.1
   remark-gfm: ^4.0.1
   remark-parse: ^11.0.0
@@ -122,11 +122,11 @@ catalog:
   sass: ^1.109.0
   sharp: ^0.35.6
   shx: ^0.4.0
-  storybook: ^10.6.10
-  storybook-addon-pseudo-states: ^10.6.10
-  style-dictionary: ^5.8.0
+  storybook: ^10.6.11
+  storybook-addon-pseudo-states: ^10.6.11
+  style-dictionary: ^5.8.1
   svgo: ^4.1.0
-  tsdown: ^0.23.10
+  tsdown: ^0.23.11
   tslib: ^2.9.1
   tsx: ^4.23.16
   type-fest: ^5.10.0
@@ -135,23 +135,23 @@ catalog:
   unified: ^11.0.5
   unist-util-remove: ^4.0.0
   unist-util-visit: ^5.2.0
-  vite: ^8.4.2
+  vite: ^8.4.4
   vitest: ^5.1.2
   yargs: ^18.2.1
   zod: ^4.6.7
-  turbo: ^2.11.14
-  semantic-release: ^26.0.2
+  turbo: ^2.11.17
+  semantic-release: ^26.0.3
   "@semantic-release/exec": ^7.1.0
   # Keep in step with the versions `semantic-release` depends on
-  "@semantic-release/commit-analyzer": ^14.0.0-beta.6
-  "@semantic-release/release-notes-generator": ^15.0.0-beta.5
-  conventional-changelog-conventionalcommits: ^10.4.1
+  "@semantic-release/commit-analyzer": ^14.0.0
+  "@semantic-release/release-notes-generator": ^15.0.1
+  conventional-changelog-conventionalcommits: ^10.4.2
   conventional-changelog-writer: ^9.3.0
   dpdm: ^4.3.0
   unplugin-dts: ^1.1.2
-  oxlint: ^1.97.0
-  oxlint-tsgolint: ^7.0.2009
-  react-router: ^8.5.4
+  oxlint: ^1.98.0
+  oxlint-tsgolint: ^7.1.2000
+  react-router: ^8.5.5
   express: ^5.3.0
   express-rate-limit: ^8.7.6
   handlebars: ^4.7.10
@@ -160,7 +160,7 @@ catalog:
   micromark-extension-gfm: ^3.0.0
   "@types/proper-lockfile": ^4.1.4
   proper-lockfile: ^4.1.2
-  "@azure/msal-browser": ^5.31.2
+  "@azure/msal-browser": ^5.32.0
 
 catalogMode: strict
 
@@ -171,7 +171,7 @@ catalogs:
     react: ^18.3.1
     react-dom: ^18.3.1
   ts7:
-    typescript: ^7.0.2
+    typescript: ^7.1.2
 
 cleanupUnusedCatalogs: true
 
