@@ -4,6 +4,7 @@ import {
   type ComponentRef,
   type SyntheticEvent,
   useEffect,
+  useEffectEvent,
   useId,
   useRef,
   useState,
@@ -205,10 +206,11 @@ const SubjectSection = ({
           data-color="danger"
           data-size="sm"
           aria-haspopup="dialog"
+          aria-label={`Fjern fag ${subject}`}
           onClick={onRemove}
         >
           <TrashIcon aria-hidden />
-          Fjern fag<span className="ds-sr-only"> {subject}</span>
+          Fjern fag
         </Button>
       </div>
       <div className={classes.addSection}>
@@ -276,7 +278,7 @@ const SubjectSection = ({
                       {teacher.email}
                     </Table.Cell>
                     <Table.Cell>
-                      <Tooltip content="Rediger">
+                      <Tooltip content={`Rediger ${teacher.name}`}>
                         <Button
                           icon
                           variant="tertiary"
@@ -288,14 +290,11 @@ const SubjectSection = ({
                           }}
                         >
                           <NotePencilIcon aria-hidden />
-                          <span className="ds-sr-only">
-                            Rediger {teacher.name}
-                          </span>
                         </Button>
                       </Tooltip>
                     </Table.Cell>
                     <Table.Cell>
-                      <Tooltip content="Slett">
+                      <Tooltip content={`Slett ${teacher.name}`}>
                         <Button
                           icon
                           variant="tertiary"
@@ -303,9 +302,6 @@ const SubjectSection = ({
                           onClick={() => deleteTeacher(teacher)}
                         >
                           <TrashIcon aria-hidden />
-                          <span className="ds-sr-only">
-                            Slett {teacher.name}
-                          </span>
                         </Button>
                       </Tooltip>
                     </Table.Cell>
@@ -420,10 +416,12 @@ export const Preview = meta.story({
       resetStep,
     });
 
+    // Only move focus when the user presses send, not when the errors change.
+    const focusErrorSummary = useEffectEvent(() => {
+      if (errors.length > 0) errorSummaryRef.current?.focus();
+    });
     useEffect(() => {
-      if (attempt > 0 && errors.length > 0) errorSummaryRef.current?.focus();
-      // Only move focus when the user presses send, not when the errors change.
-      // eslint-disable-next-line react-hooks/exhaustive-deps
+      if (attempt > 0) focusErrorSummary();
     }, [attempt]);
 
     const available = subjects.filter(
@@ -1057,21 +1055,18 @@ export const EnOmGangen = meta.story({
                       <Table.Cell>{member.name}</Table.Cell>
                       <Table.Cell>{member.role}</Table.Cell>
                       <Table.Cell>
-                        <Tooltip content="Rediger">
+                        <Tooltip content={`Rediger ${member.name}`}>
                           <Button
                             icon
                             variant="tertiary"
                             onClick={() => showMember(member)}
                           >
                             <NotePencilIcon aria-hidden />
-                            <span className="ds-sr-only">
-                              Rediger {member.name}
-                            </span>
                           </Button>
                         </Tooltip>
                       </Table.Cell>
                       <Table.Cell>
-                        <Tooltip content="Slett">
+                        <Tooltip content={`Slett ${member.name}`}>
                           <Button
                             icon
                             variant="tertiary"
@@ -1083,9 +1078,6 @@ export const EnOmGangen = meta.story({
                             }}
                           >
                             <TrashIcon aria-hidden />
-                            <span className="ds-sr-only">
-                              Slett {member.name}
-                            </span>
                           </Button>
                         </Tooltip>
                       </Table.Cell>

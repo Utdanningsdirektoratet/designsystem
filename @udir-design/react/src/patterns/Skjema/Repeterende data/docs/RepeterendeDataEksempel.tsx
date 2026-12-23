@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import cl from 'clsx/lite';
 import {
   useEffect,
+  useEffectEvent,
   useId,
   useRef,
   useState,
@@ -130,7 +131,7 @@ type SendError<TStep extends string> = {
   focusId: string;
 };
 
-type DynamiskStegId = 'avdelinger' | 'send' | `avdeling-${string}`;
+type DynamiskStegId = 'avdelinger' | 'foreldre' | 'send' | `avdeling-${string}`;
 
 const avdelingStepId = (avdeling: Avdeling): DynamiskStegId =>
   `avdeling-${avdeling.id}`;
@@ -196,25 +197,27 @@ export function useInnsending<TStep extends string>({
 
   // Mark a step as completed when the user leaves it with all required data filled in.
   const previousStep = useRef(activeStep);
-  useEffect(() => {
-    const left = previousStep.current;
-    previousStep.current = activeStep;
-    if (left === activeStep || !steps.includes(left)) return;
+  const onStepLeft = useEffectEvent((left: TStep) => {
+    if (!steps.includes(left)) return;
     if (!errors.some((error) => error.step === left)) markCompleted(left);
     else if (submitted) markInvalid(left);
     else resetStep(left);
-    // Only run when the user changes step.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  });
+  useEffect(() => {
+    const left = previousStep.current;
+    previousStep.current = activeStep;
+    if (left !== activeStep) onStepLeft(left);
   }, [activeStep]);
 
   // Keep step states in sync with the errors once the user has tried to send.
-  useEffect(() => {
-    if (!submitted) return;
+  const syncSteps = useEffectEvent((stepsWithErrors: string[]) => {
     steps.forEach((step) => {
-      if (errors.some((error) => error.step === step)) markInvalid(step);
+      if (stepsWithErrors.includes(step)) markInvalid(step);
       else markCompleted(step);
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  });
+  useEffect(() => {
+    if (submitted) syncSteps(errorSteps.split(','));
   }, [submitted, errorSteps]);
 
   const submit = () => {
@@ -278,7 +281,6 @@ const AvdelingDialog = ({
           }}
         >
           <NotePencilIcon aria-hidden />
-          <span className="ds-sr-only">Rediger {avdeling.navn}</span>
         </Button>
       </Tooltip>
       <Dialog ref={dialogRef} closedby="any" className={classes.dialog}>
@@ -679,13 +681,14 @@ const AvdelingSection = ({
     (f) => f.id === request?.foresattId,
   );
 
-  useEffect(() => {
-    if (!foresattRequest) return;
-    if (!editDialogRef.current?.open) startEdit(foresattRequest);
+  // startEdit is recreated every render; only a new request should trigger this.
+  const openRequestedEdit = useEffectEvent((foresatt: Foresatt) => {
+    if (!editDialogRef.current?.open) startEdit(foresatt);
     onRequestHandled();
-    // startEdit is recreated every render; only a new request should trigger this.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [foresattRequest, onRequestHandled]);
+  });
+  useEffect(() => {
+    if (foresattRequest) openRequestedEdit(foresattRequest);
+  }, [foresattRequest]);
 
   // A row is quick to add again, so it's deleted without confirmation.
   const remove = (foresatt: Foresatt) => {
@@ -800,7 +803,7 @@ const AvdelingSection = ({
                 {avdeling.foresatte.map((foresatt) => (
                   <ForesattRow key={foresatt.id} foresatt={foresatt}>
                     <Table.Cell>
-                      <Tooltip content="Rediger">
+                      <Tooltip content={`Rediger ${foresattLabel(foresatt)}`}>
                         <Button
                           id={foresattEditId(foresatt.id)}
                           icon
@@ -809,14 +812,11 @@ const AvdelingSection = ({
                           onClick={() => startEdit(foresatt)}
                         >
                           <NotePencilIcon aria-hidden />
-                          <span className="ds-sr-only">
-                            Rediger {foresattLabel(foresatt)}
-                          </span>
                         </Button>
                       </Tooltip>
                     </Table.Cell>
                     <Table.Cell>
-                      <Tooltip content="Slett">
+                      <Tooltip content={`Slett ${foresattLabel(foresatt)}`}>
                         <Button
                           icon
                           variant="tertiary"
@@ -824,9 +824,6 @@ const AvdelingSection = ({
                           onClick={() => remove(foresatt)}
                         >
                           <TrashIcon aria-hidden />
-                          <span className="ds-sr-only">
-                            Slett {foresattLabel(foresatt)}
-                          </span>
                         </Button>
                       </Tooltip>
                     </Table.Cell>
@@ -1014,9 +1011,6 @@ const AvdelingRegistrering = ({
                           }}
                         >
                           <TrashIcon aria-hidden />
-                          <span className="ds-sr-only">
-                            Slett {avdeling.navn}
-                          </span>
                         </Button>
                       </Tooltip>
                     </Table.Cell>
@@ -1103,11 +1097,11 @@ const OppsummeringTabell = ({
           <Button
             variant="tertiary"
             data-size="sm"
+            aria-label={`Rediger ${avdeling.navn}`}
             onClick={() => onEdit({ avdelingId: avdeling.id })}
           >
             <NotePencilIcon aria-hidden />
             Rediger
-            <span className="ds-sr-only"> {avdeling.navn}</span>
           </Button>
         </div>
         {avdeling.foresatte.length === 0 ? (
@@ -1143,7 +1137,7 @@ const OppsummeringTabell = ({
                 {avdeling.foresatte.map((foresatt) => (
                   <ForesattRow key={foresatt.id} foresatt={foresatt}>
                     <Table.Cell>
-                      <Tooltip content="Rediger">
+                      <Tooltip content={`Rediger ${foresattLabel(foresatt)}`}>
                         <Button
                           icon
                           variant="tertiary"
@@ -1155,9 +1149,6 @@ const OppsummeringTabell = ({
                           }
                         >
                           <NotePencilIcon aria-hidden />
-                          <span className="ds-sr-only">
-                            Rediger {foresattLabel(foresatt)}
-                          </span>
                         </Button>
                       </Tooltip>
                     </Table.Cell>
@@ -1274,10 +1265,12 @@ function Innsending<TStep extends string>({
 }: InnsendingProps<TStep>) {
   const errorSummaryRef = useRef<ComponentRef<typeof ErrorSummary>>(null);
 
+  // Only move focus when the user presses send, not when the errors change.
+  const focusErrorSummary = useEffectEvent(() => {
+    if (errors.length > 0) errorSummaryRef.current?.focus();
+  });
   useEffect(() => {
-    if (attempt > 0 && errors.length > 0) errorSummaryRef.current?.focus();
-    // Only move focus when the user presses send, not when the errors change.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (attempt > 0) focusErrorSummary();
   }, [attempt]);
 
   if (sent) {
@@ -1402,6 +1395,8 @@ export const DynamiskeStegEksempel = ({
       prev.map((avdeling) => (avdeling.id === updated.id ? updated : avdeling)),
     );
   const avdelingSteps = avdelinger.map(avdelingStepId);
+  // Until there are avdelinger, the group is a single step that explains what comes next.
+  const visPlassholder = gruppert && avdelinger.length === 0;
   const {
     getStepProps,
     getGroupProps,
@@ -1417,7 +1412,11 @@ export const DynamiskeStegEksempel = ({
   } = useFormNavigation<DynamiskStegId>({
     value: 'avdelinger',
     // Explicit order, since the steps change as avdelinger are added and removed.
-    order: ['avdelinger', ...avdelingSteps, 'send'],
+    order: [
+      'avdelinger',
+      ...(visPlassholder ? (['foreldre'] as const) : avdelingSteps),
+      'send',
+    ],
     onChange: () => navDialogRef.current?.close(),
   });
   const errors = validate(avdelinger);
@@ -1436,9 +1435,11 @@ export const DynamiskeStegEksempel = ({
   const heading =
     id === 'avdelinger'
       ? 'Registrer avdelinger'
-      : id === 'send'
-        ? 'Send invitasjon'
-        : activeAvdeling && `Registrer foreldre i ${activeAvdeling.navn}`;
+      : id === 'foreldre'
+        ? 'Registrer foreldre'
+        : id === 'send'
+          ? 'Send invitasjon'
+          : activeAvdeling && `Registrer foreldre i ${activeAvdeling.navn}`;
 
   const avdelingStepElements = avdelinger.map((avdeling) => (
     <FormNavigation.Step
@@ -1454,7 +1455,11 @@ export const DynamiskeStegEksempel = ({
       <FormNavigation.Step {...getStepProps('avdelinger')}>
         Registrer avdelinger
       </FormNavigation.Step>
-      {avdelinger.length > 0 && (
+      {visPlassholder ? (
+        <FormNavigation.Step {...getStepProps('foreldre')}>
+          Registrer foreldre
+        </FormNavigation.Step>
+      ) : (
         <FormNavigation.Group
           title="Registrer foreldre"
           {...getGroupProps(avdelingSteps)}
@@ -1512,6 +1517,17 @@ export const DynamiskeStegEksempel = ({
           request={editRequest}
           onRequestHandled={clearEditRequest}
         />
+      )}
+      {id === 'foreldre' && (
+        <>
+          <Paragraph>
+            Du må registrere avdelinger før du kan registrere foreldre. Hver
+            avdeling får sitt eget steg her.
+          </Paragraph>
+          <Button variant="secondary" onClick={() => setId('avdelinger')}>
+            Gå til Registrer avdelinger
+          </Button>
+        </>
       )}
       {activeAvdeling && (
         <div className={classes.avdelinger}>

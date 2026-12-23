@@ -1,5 +1,5 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import { CssToggle } from '.storybook/docs/components';
+import { CodeToggle } from '.storybook/docs/components';
 
 import * as RepeterendeDataStories from './RepeterendeData.stories';
 import eksempelKilde from './docs/RepeterendeDataEksempel.tsx?raw';
@@ -25,7 +25,7 @@ Bruk dette mønsteret når
 - brukeren skal registrere flere oppføringer av samme type
 - brukeren selv bestemmer hvor mange oppføringer det er
 
-Mønsteret passer ikke når antallet er fast og lite, for eksempel to foresatte. Da er det enklere å vise feltene for hver av dem direkte i skjemaet.
+Mønsteret passer ikke når antallet er fast og lite. Da er det enklere å vise feltene for hver av dem direkte i skjemaet.
 
 ## Velg riktig løsning
 
@@ -62,7 +62,7 @@ Har hver oppføring bare noen få felt, kan skjemaet og tabellen ligge på samme
 
 Hører oppføringene til grupper, for eksempel fag eller avdelinger, får hver gruppe sin egen overskrift, sitt eget skjema og sin egen tabell. Da holdes dataene adskilt, og brukeren ser hvilken gruppe de fyller ut for. I eksempelet under søker en skoleeier om videreutdanning og legger til lærerne per fag, med bare navn og e-post for hver lærer.
 
-Løsningen fungerer best når hele siden er kort nok til at brukeren får oversikt. Blir det mange grupper, er det bedre å bruke [en side per gruppe](#en-side-per-gruppe).
+Løsningen fungerer best når hele siden er kort nok til at brukeren får oversikt. Blir det mange grupper, eller mye informasjon per gruppe, er det bedre å bruke [en side per gruppe](#en-side-per-gruppe).
 
 {/* Grunnlag: Aksel beskriver underskjema i modal som et eget lite steg med validering ved «Legg til». Gruppen har bare ett felt, så en Dialog avbryter flyten lite. https://aksel.nav.no/monster-maler/soknadsdialog/monster-for-skjemavalidering */}
 {/* Grunnlag: Gruppen velges med Select fordi fagene er en fast liste med mer enn sju valg, se Select-retningslinjene. Et fag fjernes alltid med bekreftelse, siden det også fjerner lærerne i faget, se «Endre og slette». */}
@@ -80,7 +80,7 @@ Begynner siden med grupper å bli lang, er det bedre å gi hver gruppe sitt eget
 Stegene opprettes og fjernes etter hvert som brukeren legger til og sletter grupper.
 
 - Brukeren oppretter, endrer og sletter gruppene i første steg.
-- Samle gruppestegene i en `FormNavigation.Group`, og vis gruppen når den første gruppen er opprettet. Da ser brukeren at det kommer ett steg per gruppe.
+- Samle gruppestegene i en `FormNavigation.Group`. Vis gruppen fra start, slik at brukeren ser hele skjemaet, for eksempel «Registrer avdelinger», «Registrer foreldre» og «Send invitasjon». Før det finnes grupper, er den et vanlig steg. Steget forklarer at gruppene må registreres først, og blir en gruppe med ett steg per gruppe når den første er opprettet.
 - Bruk navnet på gruppen som navn på steget, og i overskriften på siden, for eksempel «Registrer foreldre i Blåklokka».
 - Marker et steg som fullført når brukeren forlater det med alt utfylt. Etter et innsendingsforsøk markeres steg med feil, for eksempel en avdeling uten foresatte.
 - Husk hvordan brukeren valgte å legge til oppføringer, slik at de slipper å velge på nytt for hver gruppe.
@@ -112,6 +112,7 @@ Når brukeren har mange oppføringer, blir det tungvint å fylle ut ett og ett s
 Siste steg viser en oppsummering før brukeren sender inn. Eksempelet i [En side per gruppe](#en-side-per-gruppe) bruker én tabell per gruppe, siden de samme feltene gjentas for hver oppføring. «Rediger» sender brukeren til steget der oppføringen ble registrert, og åpner dialogen for den. Se [oppsummering](/docs/patterns-skjema-oppsummering--docs) for når du bør bruke tabell i stedet for `FormSummary`.
 
 {/* Kilde: GOV.UK check answers anbefaler summary cards når brukeren skal sjekke flere ting av samme type, og summary list fraråder tabelldata. Aksel FormSummary grupperer svar for «Legg til barn». Vi bruker tabell fordi alle oppføringene har de samme feltene, se Oppsummering-mønsteret. https://design-system.service.gov.uk/patterns/check-answers/ https://aksel.nav.no/komponenter/core/formsummary */}
+{/* TODO: Vurder DataList (#1074) i stedet for tabell når komponenten er klar. */}
 
 ## Retningslinjer
 
@@ -150,16 +151,17 @@ Siste steg viser en oppsummering før brukeren sender inn. Eksempelet i [En side
 
 ## Tilgjengelighet
 
-- Når skjema og tabell ligger på samme side, blir fokus i det første feltet etter at en oppføring er lagt til, så brukeren kan fortsette å legge til.
+- Når skjema og tabell ligger på samme side, flytter du fokus tilbake til det første feltet etter at en oppføring er lagt til, så brukeren kan fortsette å legge til.
 - Når hver oppføring har en egen side, flyttes fokus til overskriften på den nye siden.
 - Etter sletting forsvinner knappen som hadde fokus. Flytt fokus til overskriften over tabellen, som også leser opp det nye antallet. Slettes en hel gruppe, flytter du fokus til knappen for å legge til en ny.
 - Fortell skjermleserbrukere hva som ble lagt til, endret eller slettet, siden fokus ikke viser det. Bruk en `div` med `role="status"` og `aria-live="polite"` som finnes på siden før meldingen kommer, for eksempel «Kari Nordmann er lagt til.»
-- Hver knapp i tabellen må ha et unikt tilgjengelig navn, for eksempel «Rediger Kari Nordmann». Legg navnet i skjult tekst (`ds-sr-only`) inni knappen.
+- Hver knapp i tabellen må ha et unikt tilgjengelig navn, for eksempel «Rediger Kari Nordmann». Gi knappen navnet med `aria-label`. En ikonknapp med `Tooltip` får `aria-label` fra tooltipen, så bruk hele navnet som tekst i tooltipen. Har knappen synlig tekst, begynner navnet med den teksten, for eksempel «Rediger Blåklokka».
 - Gi hver tabell et navn, for eksempel med `aria-labelledby` som peker på overskriften over den.
 
 {/* Kilde: WCAG 2.4.3 fokusrekkefølge og 4.1.3 statusbeskjeder. https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html */}
 {/* Kilde: MoJ «Add another» flytter fokus til forrige oppføring etter sletting, slik at fokus ikke forsvinner. Vi bruker overskriften, fordi den alltid finnes, også når tabellen er tom. https://design-patterns.service.justice.gov.uk/components/add-another/ */}
-{/* Grunnlag: Live region med role="status" som finnes før teksten kommer, følger FileUpload-forbedringene i branchen feat/fileupload-item-improvements. */}
+{/* Grunnlag: Live region med role="status" som finnes før teksten kommer, følger FileUpload. Løsningen er ikke testet i VoiceOver, JAWS, NVDA og TalkBack, og den kan avbryte eller bli avbrutt av andre annonseringer. TODO: Bytt til hjelpefunksjonen for annonsering av status når den finnes, se DESIGN-746. https://udir.atlassian.net/browse/DESIGN-746 */}
+{/* Grunnlag: Vi bruker aria-label og ikke skjult tekst (ds-sr-only) i knappene. Skjult tekst med position: absolute kan bli lest som et eget stopp, for eksempel i NVDA med Firefox og VoiceOver på iOS, slik vi fant da vi testet FileUpload. WCAG 2.5.3 krever at navnet inneholder den synlige teksten. https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html */}
 
 ## Kode
 
@@ -171,8 +173,17 @@ Siste steg viser en oppsummering før brukeren sender inn. Eksempelet i [En side
 
 Eksemplene med steg ligger i en egen fil med skjemaer, validering og alle komponentene. Koden for «Én oppføring om gangen» og «Alle oppføringer på samme side» finner du under «Show code» i eksemplene. Importene peker på kildekoden i dette repoet, så bytt dem til `@udir-design/react` i din egen app.
 
-<CssToggle code={eksempelKilde} language="tsx" label="kildekode" />
-
-<br />
-
-<CssToggle code={css} />
+<CodeToggle
+  files={[
+    {
+      name: 'RepeterendeDataEksempel.tsx',
+      code: eksempelKilde,
+      language: 'tsx',
+    },
+    {
+      name: 'repeterendeData.stories.module.css',
+      code: css,
+      language: 'css',
+    },
+  ]}
+/>

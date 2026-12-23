@@ -546,6 +546,14 @@ exports[`Repeterende data i dynamiske steg med gruppe 1`] = `
           </button>
           <button
             data-state="idle"
+            data-variant="default"
+          >
+            <div>
+            </div>
+            Registrer foreldre
+          </button>
+          <button
+            data-state="idle"
             data-variant="submission"
           >
             <div>
@@ -610,6 +618,14 @@ exports[`Repeterende data i dynamiske steg med gruppe 1`] = `
                 <div>
                 </div>
                 Registrer avdelinger
+              </button>
+              <button
+                data-state="idle"
+                data-variant="default"
+              >
+                <div>
+                </div>
+                Registrer foreldre
               </button>
               <button
                 data-state="idle"
@@ -762,6 +778,14 @@ exports[`Repeterende data i dynamiske steg med gruppe og tabell 1`] = `
           </button>
           <button
             data-state="idle"
+            data-variant="default"
+          >
+            <div>
+            </div>
+            Registrer foreldre
+          </button>
+          <button
+            data-state="idle"
             data-variant="submission"
           >
             <div>
@@ -826,6 +850,14 @@ exports[`Repeterende data i dynamiske steg med gruppe og tabell 1`] = `
                 <div>
                 </div>
                 Registrer avdelinger
+              </button>
+              <button
+                data-state="idle"
+                data-variant="default"
+              >
+                <div>
+                </div>
+                Registrer foreldre
               </button>
               <button
                 data-state="idle"
