@@ -47,7 +47,7 @@ Varselfargene brukes til å formidle varsler av typen info, suksess, advarsel el
 
 ## Farger for datavisualisering
 
-Udir har egne farger ment til bruk av datavisualisering. Disse er laget spesielt for å sikre god kontrast og lesbarhet. Fargene har utgangspunkt i Udirs identitetsfarger, men er optimalisert for bruk i diagrammer og grafer.
+Udir har tre fargepaletter for datavisualisering som sikrer god kontrast, lesbarhet og et konsistent visuelt uttrykk. Fargene har utgangspunkt i Udirs identitetsfarger, men er optimalisert for bruk i diagrammer og grafer.
 
 <SimpleAlert type="tip">
   Vi tilbyr [hjelpefunksjoner for
@@ -56,21 +56,27 @@ Udir har egne farger ment til bruk av datavisualisering. Disse er laget spesielt
   lignende.
 </SimpleAlert>
 
+### Universell utforming
+
+Farger alene er ikke nok til å skille data fra hverandre. Mange har nedsatt fargesyn eller ser innholdet på skjermer med dårlig kontrast, og skjermleserbrukere får ikke med seg farger i det hele tatt. Informasjonen i et diagram må derfor alltid kunne forstås uten farge, for eksempel ved hjelp av tekstlig merking av dataene, geometriske figurer, eller lignende.
+
+Gi brukeren mulighet til å bytte mellom diagram og tabell for de samme dataene. En tabell gjør det lettere å lese nøyaktige verdier og fungerer godt med skjermleser. Gi også diagrammet en kort tittel og en tekstlig beskrivelse av hovedfunnet.
+
 ### Kategoriske data
 
-Kategoriske data bruker en fargepalett med tydelige fargeforskjeller for å skille distinkte kategorier av data som er likestilte, som for eksempel ulike elevgrupper eller fagområder.
+Når vi skal vise data for kategorier som ikke har en naturlig rekkefølge, bruker vi en fargepalett som består av ulike farger. Eksempler på kategoriske data kan være ulike fagområder eller elevgrupper.
 
 <DatavisValueColorDisplay />
 
-Rekkefølgen på fargene er ikke tilfeldig, og er designet slik at hver farge passer til fargene den står ved siden av, uten fare for at de forsveksles med hverandre. Rekkefølgen på fargene er også en rangering på hvor mye hver farge skal brukes. Det vil si at farge 1 og 2 skal brukes mest, og farge 7 og 8 brukes minst.
+Rekkefølgen på fargene er definert slik at hver farge passer til fargene den står ved siden av, uten fare for at de forveksles med hverandre. Rekkefølgen på fargene er også en rangering på hvor mye hver farge skal brukes. Det vil si at farge 1 og 2 skal brukes mest, og farge 7 og 8 brukes minst.
 
 <DatavisColorDisplay />
 
-##### Rekkefølge ved likestilte kategorier
+#### Rekkefølge ved likestilte kategorier
 
 Der rekkefølgen på kategoriene i diagrammet er likegyldig, velg kategorien med størst mengde til farge 1, nest størst til farge 2, osv. Dette sikrer mest bruk av de første fargene i profilen.
 
-##### Rekkefølge ved naturlig sortering
+#### Rekkefølge ved naturlig sortering
 
 For kategorier som allerede har en naturlig rekkefølge, for eksempel kvartaler, aldersgrupper, eller tidspunkt, så følger fargene denne rekkefølgen uavhengig av mengde. Fargene bruker fortsatt fast rekkefølge fra farge 1 til farge 8.
 
@@ -84,7 +90,7 @@ Vi tilbyr to paletter for sekvensielle data:
 
 For begge palettene er fargenyansene de samme i både light mode og dark mode.
 
-Fargenyansene kan enten være klart adskilt eller ha en jevn overgang avhgengig av hvor mange nyanser du velger å generere:
+Fargenyansene kan enten være klart adskilt eller ha en jevn overgang avhengig av hvor mange nyanser du velger å generere:
 jo flere nyanser, jo jevnere vil overgangen mellom dem være. Det er derfor ingen automatikk i at to nyanser har god nok kontrast
 til å stå ved siden av hverandre uten ekstra hjelpemidler som f.eks. skravering eller ledetekst.
 
@@ -108,15 +114,23 @@ Data med avvik over og under et midtpunkt bruker en divergerende palett med to m
 
 <DatavisDivGradient />
 
-### Bruksregler
+### Bruk av paletten i diagrammer
 
-#### Diagramtyper
+#### Stolpediagram
 
-**Stolpediagram:** Rekkefølgen på fargene er den samme uavhengig av om stolpediagrammet er stående, liggende eller stablet.
+Rekkefølgen på fargene er den samme uavhengig av om stolpediagrammet er stående, liggende eller stablet.
 
-**Kakediagram:** Følg den faste rekkefølgen for diagramfarger. Bruk hjelpestreker mellom forklaring og farge for bedre lesbarhet.
+Stolpene skal ha hver sin farge når de viser ulike kategorier eller serier. I grupperte og stablede stolper har samme kategori samme farge i alle gruppene. Plasser gjerne etiketter nært stolpene, så leseren slipper å sammenligne farger med forklaringen.
 
-**Linjediagram:** Bruk geometriske figurer (sirkler, trekanter, firkanter) knyttet til linjene i tillegg til farge for å gjøre det enklere å oppfatte forskjeller.
+#### Kakediagram
+
+Følg den faste rekkefølgen for diagramfarger. Bruk hjelpestreker mellom forklaring og farge for bedre lesbarhet.
+
+#### Linjediagram
+
+Følg den faste rekkefølgen for diagramfarger, slik at linje 1 får farge 1, linje 2 får farge 2, osv.
+
+Bruk også andre hjelpemidler, som for eksempel geometriske figurer (sirkler, trekanter, firkanter) knyttet til linjene i tillegg til farge for å gjøre det enklere å oppfatte forskjeller.
 
 </Unstyled>
 
